@@ -14,3 +14,17 @@ build/
 .streamlit/secrets.toml
 submission/Module_3_RAG_*.txt
 !submission/Module_3_RAG_TEMPLATE.txt
+
+# Local video scripts, recording guides, and recordings
+/docs/DEMO*.md
+/docs/VIDEO*.md
+/docs/*RECORDING*.md
+/videos/
+/recordings/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wmv
+*.m4v

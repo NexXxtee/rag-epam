@@ -151,7 +151,7 @@ uv run orbit evaluate --with-answers --output reports/end_to_end.json
 | 6 | LLM request–response | `src/orbit_rag/ollama.py`: `chat`; CLI `orbit ask --no-rag` |
 | 7 | UI | `app.py`, `src/orbit_rag/cli.py` |
 | 8 | Полная цепочка RAG | `src/orbit_rag/pipeline.py`: `retrieve`, `messages_for`, `ask`; реальные отчёты |
-| 9 | Видео 1–3 минуты с комментариями автора | **Не завершено:** подготовлен `docs/DEMO.md`, запись и публикация впереди |
+| 9 | Видео 1–3 минуты с комментариями автора | **Не завершено:** ссылка будет добавлена в раздел «Видео демонстрации» после публикации |
 
 Файлы базы и веса не следует коммитить: исходники, lock-файл, команды
 воспроизведения и отчёт сохраняют необходимые проверяемые артефакты.
