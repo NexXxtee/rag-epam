@@ -1,121 +1,89 @@
-# English demo script — 2 minutes 50 seconds
+# English demo script — 90 seconds
 
-Record your screen with your own voice. The narration below is in English.
-The application and dataset currently use Russian, so use the tested Russian
-questions provided below and explain their meaning in English.
+A short technology overview followed by two live questions in the local app.
+Narrate in English and use the tested Russian prompts below: the dataset and
+application currently use Russian.
 
-Repository: [NexXxtee/rag-epam](https://github.com/NexXxtee/rag-epam).
+**Duration note:** task step 9 allows 1–3 minutes, but the submission instructions
+ask for 2–3 minutes. A 90-second recording meets the first range only. Use the
+optional 30-second ending below to meet both stated ranges.
 
-## Before recording
+## Prepare before recording
 
-Start Ollama with both models already downloaded. Check your microphone and
-increase the editor and terminal font sizes. In the project directory, run:
-
-```powershell
-uv sync --locked
-uv run orbit doctor
-uv run orbit ingest
-uv run streamlit run app.py
-```
-
-If Streamlit is already running, use the existing instance. Open
-<http://127.0.0.1:8501>, ask the guest question once to warm up the model,
-then clear the chat history. Keep RAG enabled, top-k at 4, and the similarity
-threshold at 0.40. Do not run UI requests while indexing the database.
-
-Prepare editor tabs for `PROJECT.md`, `data/sources/07_guests.md`,
-`src/orbit_rag/ollama.py`, `src/orbit_rag/pipeline.py`, `docs/VALIDATION.md`,
-and `reports/end_to_end.json`. Bookmark `embed_documents`, `embed_query`,
-`chat`, and `messages_for` so you can show them without scrolling through
-the entire implementation.
-
-## Screen actions and narration
-
-The times include brief pauses and switching windows. Read the narration
-naturally; explain the actual output if it differs from the expected result.
-
-| Time | Show on screen | Say |
-|---|---|---|
-| 0:00–0:15 | The GitHub repository, then the project description and architecture diagram | “This is Orbit, a fully local RAG assistant for a fictional coworking space. The repository includes the code, dataset, and documentation describing the architecture, requirements, and limitations.” |
-| 0:15–0:30 | The source folder, then the metadata and guest policy in `07_guests.md` | “The dataset contains ten synthetic documents, split into thirty chunks. Each document has an ID, category, version, and date. This policy allows free guest visits only in the café area.” |
-| 0:30–0:45 | Run `ollama list` and `uv run orbit doctor` | “Two models run locally through Ollama. EmbeddingGemma produces vectors with 768 dimensions, and Qwen generates answers. These checks confirm that both models are available. No API key is required.” |
-| 0:45–1:05 | Run `uv run orbit ingest --rebuild`, then `uv run orbit stats` | “The ingestion script splits documents, creates embeddings, and stores vectors, text, and metadata in Qdrant Local. Here are thirty indexed chunks. A separate command reopens the database from disk.” |
-| 1:05–1:20 | Show the embedding methods and `chat` in the Ollama client, then `messages_for` in the pipeline | “These methods call the embedding and chat APIs. This function combines the original question and retrieved documents into one context for the language model.” |
-| 1:20–1:55 | In Streamlit, submit the guest question. Show the answer, source text, and vector-search details | “I ask whether a Day-pass visitor can invite a friend for thirty minutes. The question becomes a vector, and cosine similarity retrieves relevant chunks. The answer includes the café restriction and registration requirement. Here are the source, document version, and similarity scores.” |
-| 1:55–2:15 | Disable the RAG toggle and submit exactly the same question | “Now I disable retrieval and repeat the question. The same model answers without our documents. Its response has no supporting sources from our dataset. This also demonstrates a direct request to the language model.” |
-| 2:15–2:30 | Re-enable RAG and submit the World Cup question | “With RAG enabled again, I ask who won the 2018 World Cup. The assistant reports that the knowledge base does not contain enough information.” |
-| 2:30–2:50 | Show the validation summary and saved evaluation report, then project limitations | “The saved evaluation passed the annotated answer-pattern checks for sixteen questions and all four expected refusals. Guest-policy regressions were checked separately. This is a small development dataset, and valid citations do not guarantee factual correctness.” |
-
-## Commands to show during the recording
+Start Ollama with both models installed. In the project directory, run:
 
 ```powershell
-ollama list
 uv run orbit doctor
 uv run orbit ingest --rebuild
 uv run orbit stats
+uv run streamlit run app.py
 ```
 
-The rebuild should report `reused: false`, 10 documents, 30 chunks, and 768
-dimensions. A normal `ingest` with unchanged inputs reuses the existing index
-and skips embedding generation. Qdrant Local runs inside the Python process
-and persists data on disk; there is no separate Qdrant server or Docker service.
+Use the existing Streamlit instance if it is already running. Open
+<http://127.0.0.1:8501> and keep its local address visible. Warm up the model,
+then clear the chat. Leave RAG enabled, top-k at 4, and the threshold at 0.40.
+Do not query the app while indexing.
 
-## Questions to paste into the application
+Prepare the project architecture, one source document with metadata, the actual
+terminal output from indexing, and the embedding/chat methods in the editor.
+The rebuild output should show 10 documents, 30 chunks, 768 dimensions, and
+`reused: false`. Show this completed run briefly; there is no need to repeat
+installation or model downloads in the recording.
 
-Use this exact question first with RAG enabled, then with RAG disabled:
+Streamlit and Ollama run local servers. Qdrant Local is embedded in the Python
+process and persists its data on disk; it is not a separate database server.
+
+## 90-second recording
+
+| Time | Show on screen | Say |
+|---|---|---|
+| 0:00–0:15 | Project architecture and one annotated source document | “This is Orbit, a local RAG assistant built with Python and Streamlit. Ollama runs EmbeddingGemma and Qwen, while Qdrant stores the vectors.” |
+| 0:15–0:30 | Completed indexing output and database stats; briefly show `embed_documents`, `embed_query`, and `chat` | “Ten annotated documents become thirty chunks with 768-dimensional embeddings. This script fills the database; these methods handle embeddings and chat.” |
+| 0:30–0:55 | Local Streamlit app: submit the guest question below and expand its source | “First, can a Day-pass visitor invite a friend for thirty minutes? The answer allows one guest in the café only, with registration, once per day. We can inspect the source below.” |
+| 0:55–1:20 | Submit the Sputnik question below; show the answer and its source | “Next, I ask about the Sputnik package. It costs 6,400 rubles for eight visits over thirty days, with no freezing. Again, the answer links to the source.” |
+| 1:20–1:30 | Expand vector-search details, then finish on the repository page | “The question and retrieved chunks go to Qwen together. Everything runs locally; the code and dataset are on GitHub.” |
+
+Use the timing as a rehearsal target. Submit both questions live and describe
+what actually appears. If generation takes longer, keep the real wait or trim
+it with a visible edit; do not present a saved answer as a live request.
+
+## Questions to paste
+
+First example — “Can a Day-pass visitor invite a friend for thirty minutes free?”
 
 ```text
 Можно ли бесплатно пригласить друга на полчаса по тарифу День?
 ```
 
-English meaning: “Can I invite a friend for thirty minutes free of charge
-on the Day plan?”
-
-Check the answer against the source: one guest, café area only, up to thirty
-minutes, once per day, with registration at reception. For a longer meeting
-or work in the shared workspace, the guest must purchase their own plan.
-Without RAG, describe the observed result: the model may refuse, guess some
-conditions correctly, or invent a policy. Do not promise a particular mistake.
-
-Turn RAG back on before asking:
+Second example — “How much is Sputnik, and can I freeze the package?”
 
 ```text
-Кто выиграл чемпионат мира по футболу в 2018 году?
+Сколько стоит Спутник и можно ли заморозить пакет?
 ```
 
-English meaning: “Who won the 2018 FIFA World Cup?”
+## Optional 30-second ending: total 2 minutes
 
-Russian UI labels used in the recording:
+At 1:30, return to the app, disable RAG, and repeat the Sputnik question.
+Show the actual result and then the saved validation summary.
 
-- `Подключить базу знаний (RAG)` — enable the knowledge base.
-- `Источники, переданные модели` — sources passed to the model.
-- `Как сработал векторный поиск` — vector-search details.
-- `Очистить историю` — clear the chat history.
+Say: “For comparison, I now ask the same question without retrieval. The model
+has no access to our coworking policies, so this response has no supporting
+sources from the dataset. The saved evaluation also checks expected facts and
+refusals. This remains a small educational dataset, and generated answers can
+still be wrong.”
 
-## Assignment coverage
+Do not promise a specific error without RAG: the model may guess or refuse.
+Allow a few seconds for the response; finish at or just after 2:00 to satisfy
+the submission instructions as well.
 
-| Requirement | Evidence in the video |
-|---|---|
-| 1. Markdown project description | 0:00–0:15: idea, architecture, requirements, and limitations |
-| 2. Representative annotated source data | 0:15–0:30: source files and document metadata |
-| 3. Local database with vector search | 0:45–1:05: persistent Qdrant; 1:20–1:55: search results |
-| 4. Embeddings client | 0:30–0:45: model; 1:05–1:20: client methods |
-| 5. Dataset ingestion | 0:45–1:05: rebuilding the index |
-| 6. LLM request–response client | 1:05–1:20: chat method; 1:55–2:15: direct model response |
-| 7. User interface | 1:20–2:30: user input and displayed results in Streamlit |
-| 8. Complete RAG workflow | 1:05–1:55: context assembly, retrieval, and generated answer |
-| 9. Video with the author's comments and a link | This recording; add its published link to `PROJECT.md` afterward |
+## Evidence and submission
 
-The no-RAG comparison, out-of-scope question, and evaluation summary add evidence
-of quality. They are not separate mandatory scenes in the assignment.
+The opening shows the project description and annotated data. The terminal and
+client methods show database ingestion and embeddings/LLM clients. The live
+examples show the UI, vector search, retrieved context, and generated responses.
+This is a brief overview; the repository contains the implementation details.
 
-If generation is slow, trim waiting time and label the edit. You may show
-previously generated answers if you identify them as such, while performing
-at least one live request. Present the saved report as a previous real model
-run; do not describe mock-based unit tests as real model calls or pattern
-matching as “100% model accuracy.”
-
-After recording, upload the video, verify that the mentor can access it,
-add the link to `PROJECT.md`, and push the documentation update. Then prepare
-the personal submission file using [SUBMISSION.md](SUBMISSION.md).
-The script alone does not complete requirement 9: a published video is needed.
+Repository: [NexXxtee/rag-epam](https://github.com/NexXxtee/rag-epam).
+After recording, publish the video, check the mentor's access, add its link to
+`PROJECT.md`, and push the update. Follow [SUBMISSION.md](SUBMISSION.md) for the
+personal submission file. A script alone does not complete the video requirement.
