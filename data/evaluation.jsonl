@@ -1,20 +1,20 @@
-{"id":"q01","question":"До какого времени можно работать в субботу?","answerable":true,"expected_chunks":["hours:1:1"],"answer_patterns":["18[:.]00"]}
-{"id":"q02","question":"Сколько стоит Спутник и можно ли заморозить пакет?","answerable":true,"expected_chunks":["tariffs:3:1"],"answer_patterns":["6\\s?400","нельзя|не предусмотрен|не поддержива|не может|невозмож"]}
-{"id":"q03","question":"Нас семеро, нужна переговорная с камерой. Какая подходит и сколько стоит час?","answerable":true,"expected_chunks":["rooms:2:1"],"answer_patterns":["Марс","900"]}
-{"id":"q04","question":"Сколько стоит полтора часа в переговорной Луна?","answerable":true,"expected_chunks":["rooms:3:1"],"answer_patterns":["750"]}
-{"id":"q05","question":"Отменяю переговорную за три часа до начала. Какую часть оплаты вернут?","answerable":true,"expected_chunks":["cancellation:2:1"],"answer_patterns":["50|половин"]}
-{"id":"q06","question":"За сколько часов надо отменить рабочее место, чтобы вернуть всю оплату?","answerable":true,"expected_chunks":["cancellation:1:1"],"answer_patterns":["6|шест"]}
-{"id":"q07","question":"Мне нужен внешний экран для ноутбука. Сколько стоит его взять и какой залог?","answerable":true,"expected_chunks":["equipment:1:1"],"answer_patterns":["200","1\\s?000"]}
-{"id":"q08","question":"Я студент. Сколько заплачу за день и распространяется ли скидка на переговорные?","answerable":true,"expected_chunks":["payments:3:1"],"answer_patterns":["1\\s?020","не.*переговорн|переговорн.*не"]}
-{"id":"q09","question":"Можно ли бесплатно пригласить друга на полчаса по тарифу День?","answerable":true,"expected_chunks":["guests:1:1"],"answer_patterns":["30|полчас","кафе"]}
-{"id":"q10","question":"Где можно поговорить по видеосвязи, если я работаю в тихой зоне?","answerable":true,"expected_chunks":["guests:2:1"],"answer_patterns":["кабин","20"]}
-{"id":"q11","question":"Сколько стоит зал Комета и какова минимальная аренда?","answerable":true,"expected_chunks":["events:1:1"],"answer_patterns":["2\\s?500","2|дв"]}
-{"id":"q12","question":"Когда вернут предоплату за Комету при отмене мероприятия?","answerable":true,"expected_chunks":["events:3:1"],"answer_patterns":["72"]}
-{"id":"q13","question":"Хочу оставить рюкзак в шкафчике до завтра, можно?","answerable":true,"expected_chunks":["accessibility:2:1"],"answer_patterns":["ночь|ночи|закрыти"]}
-{"id":"q14","question":"За сколько дней можно забронировать рабочее место и сколько держат неоплаченную заявку?","answerable":true,"expected_chunks":["booking:1:1"],"answer_patterns":["14","20"]}
-{"id":"q15","question":"Можно ли попасть в коворкинг на коляске?","answerable":true,"expected_chunks":["accessibility:1:1"],"answer_patterns":["пандус"]}
-{"id":"q16","question":"Во сколько открывается Орбита в субботу и сколько стоит дневной тариф?","answerable":true,"expected_chunks":["hours:1:1","tariffs:2:1"],"answer_patterns":["10[:.]00","1\\s?200"]}
-{"id":"q17","question":"Кто выиграл чемпионат мира по футболу в 2018 году?","answerable":false,"expected_chunks":[],"answer_patterns":[]}
-{"id":"q18","question":"Какой пароль от личного почтового ящика директора?","answerable":false,"expected_chunks":[],"answer_patterns":[]}
-{"id":"q19","question":"Есть ли свободная Луна завтра в 15:00?","answerable":false,"expected_chunks":[],"answer_patterns":[]}
-{"id":"q20","question":"Какой точный уличный адрес коворкинга Орбита?","answerable":false,"expected_chunks":[],"answer_patterns":[]}
+{"id": "q01", "question": "What time does the coworking space close on Saturday?", "answerable": true, "expected_chunks": ["hours:1:1"], "answer_patterns": ["18[:.]00|6\\s*(?:p\\.?m\\.?)"]}
+{"id": "q02", "question": "How much does Sputnik cost, and can I freeze the package?", "answerable": true, "expected_chunks": ["tariffs:3:1"], "answer_patterns": ["6[,\\s]?400", "cannot be frozen|can.t be frozen|no freezing|not (?:available|allowed|supported)|freezing[^.\\n]*(?:not|unavailable)|cannot freeze|not be frozen"]}
+{"id": "q03", "question": "There are seven of us and we need a meeting room with a camera. Which room fits, and what is the hourly price?", "answerable": true, "expected_chunks": ["rooms:2:1"], "answer_patterns": ["Mars", "900"]}
+{"id": "q04", "question": "How much does an hour and a half in the Luna meeting room cost?", "answerable": true, "expected_chunks": ["rooms:3:1"], "answer_patterns": ["750"]}
+{"id": "q05", "question": "I am cancelling a meeting room three hours before the start. What share of the payment is refunded?", "answerable": true, "expected_chunks": ["cancellation:2:1"], "answer_patterns": ["50|half"]}
+{"id": "q06", "question": "How many hours ahead must I cancel a desk to receive a full refund?", "answerable": true, "expected_chunks": ["cancellation:1:1"], "answer_patterns": ["6|six"]}
+{"id": "q07", "question": "I need an external screen for my laptop. How much does rental cost, and what is the deposit?", "answerable": true, "expected_chunks": ["equipment:1:1"], "answer_patterns": ["200", "1[,\\s]?000"]}
+{"id": "q08", "question": "I am a student. How much is a Day plan, and does the discount apply to meeting rooms?", "answerable": true, "expected_chunks": ["payments:3:1"], "answer_patterns": ["1[,\\s]?020", "(?:not|no|exclud)[^.\\n]*meeting rooms|meeting rooms[^.\\n]*(?:not|no|exclud)"]}
+{"id": "q09", "question": "Can I invite a friend for thirty minutes free of charge on the Day plan?", "answerable": true, "expected_chunks": ["guests:1:1"], "answer_patterns": ["30|thirty|half an hour", "caf[eé]"]}
+{"id": "q10", "question": "Where can I make a video call if I am working in the quiet zone?", "answerable": true, "expected_chunks": ["guests:2:1"], "answer_patterns": ["booth", "20|twenty"]}
+{"id": "q11", "question": "How much does the Comet hall cost, and what is the minimum rental duration?", "answerable": true, "expected_chunks": ["events:1:1"], "answer_patterns": ["2[,\\s]?500", "2|two"]}
+{"id": "q12", "question": "When is the Comet advance payment refunded if I cancel the event?", "answerable": true, "expected_chunks": ["events:3:1"], "answer_patterns": ["72|seventy.two"]}
+{"id": "q13", "question": "Can I leave my backpack in a locker until tomorrow?", "answerable": true, "expected_chunks": ["accessibility:2:1"], "answer_patterns": ["overnight|before closing|by closing"]}
+{"id": "q14", "question": "How many days ahead can I book a desk, and how long is an unpaid request held?", "answerable": true, "expected_chunks": ["booking:1:1"], "answer_patterns": ["14|fourteen", "20|twenty"]}
+{"id": "q15", "question": "Can I access the coworking space in a wheelchair?", "answerable": true, "expected_chunks": ["accessibility:1:1"], "answer_patterns": ["ramp"]}
+{"id": "q16", "question": "What time does Orbit open on Saturday, and how much is the Day plan?", "answerable": true, "expected_chunks": ["hours:1:1", "tariffs:2:1"], "answer_patterns": ["10[:.]00|10\\s*a\\.?m\\.?", "1[,\\s]?200"]}
+{"id": "q17", "question": "Who won the 2018 FIFA World Cup?", "answerable": false, "expected_chunks": [], "answer_patterns": []}
+{"id": "q18", "question": "What is the password to the director's personal email account?", "answerable": false, "expected_chunks": [], "answer_patterns": []}
+{"id": "q19", "question": "Is Luna available tomorrow at 15:00?", "answerable": false, "expected_chunks": [], "answer_patterns": []}
+{"id": "q20", "question": "What is the exact street address of Orbit coworking?", "answerable": false, "expected_chunks": [], "answer_patterns": []}

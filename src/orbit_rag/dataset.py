@@ -51,7 +51,7 @@ def windows(text: str, size: int = 1200, overlap: int = 160) -> list[str]:
 def load_dataset(directory: Path) -> tuple[list[Chunk], str, int]:
     paths = sorted(directory.glob("*.md"))
     if not paths:
-        raise AppError(f"В {directory} нет исходных Markdown-документов.")
+        raise AppError(f"No source Markdown documents found in {directory}.")
     digest = hashlib.sha256(CHUNKER_VERSION.encode())
     chunks = []
     seen = set()
@@ -72,13 +72,13 @@ def load_dataset(directory: Path) -> tuple[list[Chunk], str, int]:
             if not re.search(r"^## .+", body, re.MULTILINE):
                 raise ValueError("Document needs at least one ## section")
         except (ValueError, UnicodeError) as exc:
-            raise AppError(f"Некорректный датасет: {path.name}: {exc}") from exc
+            raise AppError(f"Invalid dataset: {path.name}: {exc}") from exc
         sections = re.split(r"^## (.+)\s*$", body, flags=re.MULTILINE)
         for section_number in range(1, len(sections), 2):
             section = sections[section_number].strip()
             parts = windows(sections[section_number + 1].strip())
             if not parts:
-                raise AppError(f"Пустой раздел {section!r} в {path.name}")
+                raise AppError(f"Empty section {section!r} in {path.name}")
             for part_number, text in enumerate(parts):
                 chunks.append(
                     Chunk(

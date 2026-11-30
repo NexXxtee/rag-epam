@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-11-30T11:40:35.529995+00:00",
+  "created_at": "2026-11-30T12:46:08.937252+00:00",
   "settings": {
     "data_dir": "data\\sources",
     "db_path": ".local\\qdrant",
@@ -11,23 +11,23 @@
     "timeout": 180.0
   },
   "index": {
-    "dataset_hash": "8d528c30407814ad48d00eace494e1acd36f00c28359d78e4bf4ad084463306b",
+    "dataset_hash": "755a19b0f2efea0a98df06d3406523c6a12485a66d259538544878d4f34b617d",
     "documents": 10,
     "embedding_model": "embeddinggemma:300m",
     "embedding_digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
-    "created_at": "2026-11-30T11:38:51.203976+00:00",
-    "collection": "orbit_b9a29aa04c1b46efb213beefe94e4706",
+    "created_at": "2026-11-30T12:45:33.964298+00:00",
+    "collection": "orbit_bfecc80bf8544a5c878ec256c79a25d4",
     "dimensions": 768,
     "chunks": 30
   },
   "chat_digest": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
-  "prompt_hash": "2601514b38ca6c63e2c34d63a579642db47a5f8a125bdeaaf366c24500471df8",
-  "evaluation_hash": "39991624adada8fa790252e4db5113fecb6d6e47a372ef46c788540f49136a40",
+  "prompt_hash": "835fbf5d2769443a7274a520b7377b1ec051a92d02a09ec06fe71e25bf26eef5",
+  "evaluation_hash": "fc4688ce1075a8173c6a7fb7a9727b75c6df9cf98c3f4d937f0eb4879aec5fef",
   "with_answers": true,
   "metrics": {
     "hit_at_k": 1.0,
     "mean_recall_at_k": 1.0,
-    "mrr_at_k": 1.0,
+    "mrr_at_k": 0.875,
     "negative_no_context_rate": null,
     "positive_answer_pattern_rate": 1.0,
     "negative_abstention_rate": null,
@@ -36,304 +36,379 @@
   "cases": [
     {
       "id": "guest01",
-      "question": "Можно ли бесплатно пригласить друга на полчаса по тарифу День?",
+      "question": "Can I invite a friend for thirty minutes free of charge on the Day plan?",
       "answerable": true,
       "expected_chunks": [
         "guests:1:1"
       ],
       "answer_patterns": [
-        "кафе",
-        "30|полчас"
-      ],
-      "retrieved_chunks": [
-        "guests:1:1"
-      ],
-      "scores": [
-        0.5614
-      ],
-      "sources": [
-        {
-          "id": "guests:1:1",
-          "doc_id": "guests",
-          "title": "Гости и правила общения",
-          "section": "Бесплатная встреча с гостем",
-          "text": "Бесплатный гостевой визит разрешён только в зоне кафе. Все условия действуют одновременно:\n\n- Место встречи: только зона кафе.\n- Кто может пригласить: посетитель с оплаченным дневным тарифом «День» или посещением по пакету «Спутник».\n- Количество: один гость.\n- Длительность: до 30 минут.\n- Частота: один раз в день.\n- Регистрация: гость регистрируется у администратора.\n- Исключение: на тарифе «Старт» бесплатный гостевой визит недоступен.\n- Для более долгой встречи или работы в общей зоне гость оплачивает собственный тариф.",
-          "source": "data/sources/07_guests.md",
-          "category": "community",
-          "version": "1.1",
-          "updated": "2026-11-30",
-          "score": 0.5614036884503908,
-          "citation": 1
-        }
-      ],
-      "candidates": [
-        {
-          "id": "guests:1:1",
-          "score": 0.5614036884503908
-        },
-        {
-          "id": "tariffs:2:1",
-          "score": 0.3914922838049593
-        },
-        {
-          "id": "tariffs:1:1",
-          "score": 0.3831674331694063
-        },
-        {
-          "id": "payments:3:1",
-          "score": 0.34829008433700137
-        }
-      ],
-      "seconds": 2.751,
-      "recall_at_k": 1.0,
-      "hit_at_k": true,
-      "reciprocal_rank": 1.0,
-      "no_context": false,
-      "answer": "Да, пригласить друга бесплатно можно, но только при соблюдении следующих условий [1]:\n\n*   **Тариф:** Приглашающий должен быть на дневном тарифе «День» (тариф «Старт» не подходит) [1].\n*   **Место:** Встреча должна проходить исключительно в зоне кафе [1].\n*   **Длительность:** Максимум 30 минут [1].\n*   **Частота:** Один раз в день [1].\n*   **Регистрация:** Гость должен зарегистрироваться у администратора [1].\n\nЕсли вы хотите встретиться дольше или работать в общей зоне, гостю придется оплатить свой тариф [1].",
-      "warnings": [],
-      "abstained": false,
-      "answer_patterns_matched": true
-    },
-    {
-      "id": "guest02",
-      "question": "У меня тариф День. Хочу привести коллегу на короткую бесплатную встречу. Какие условия?",
-      "answerable": true,
-      "expected_chunks": [
-        "guests:1:1"
-      ],
-      "answer_patterns": [
-        "кафе",
-        "30|полчас",
-        "раз в день",
-        "администратор"
-      ],
-      "retrieved_chunks": [
-        "guests:1:1",
-        "tariffs:2:1",
-        "payments:3:1"
-      ],
-      "scores": [
-        0.5403,
-        0.4268,
-        0.4017
-      ],
-      "sources": [
-        {
-          "id": "guests:1:1",
-          "doc_id": "guests",
-          "title": "Гости и правила общения",
-          "section": "Бесплатная встреча с гостем",
-          "text": "Бесплатный гостевой визит разрешён только в зоне кафе. Все условия действуют одновременно:\n\n- Место встречи: только зона кафе.\n- Кто может пригласить: посетитель с оплаченным дневным тарифом «День» или посещением по пакету «Спутник».\n- Количество: один гость.\n- Длительность: до 30 минут.\n- Частота: один раз в день.\n- Регистрация: гость регистрируется у администратора.\n- Исключение: на тарифе «Старт» бесплатный гостевой визит недоступен.\n- Для более долгой встречи или работы в общей зоне гость оплачивает собственный тариф.",
-          "source": "data/sources/07_guests.md",
-          "category": "community",
-          "version": "1.1",
-          "updated": "2026-11-30",
-          "score": 0.5402902822793564,
-          "citation": 1
-        },
-        {
-          "id": "tariffs:2:1",
-          "doc_id": "tariffs",
-          "title": "Тарифы учебного коворкинга Орбита",
-          "section": "Дневной абонемент",
-          "text": "Тариф «День» стоит 1200 рублей и действует от момента входа до закрытия в тот же день. Можно выйти и вернуться по своему QR-пропуску. В стоимость входят общая зона, Wi-Fi, вода, чай и кофе. Бронирование переговорных не включено.",
-          "source": "data/sources/02_tariffs.md",
-          "category": "pricing",
-          "version": "1.0",
-          "updated": "2026-11-01",
-          "score": 0.4267723880897657,
-          "citation": 2
-        },
-        {
-          "id": "payments:3:1",
-          "doc_id": "payments",
-          "title": "Оплата, документы и скидки",
-          "section": "Студенческая скидка",
-          "text": "При предъявлении действующего студенческого билета предоставляется скидка 15% только на тариф «День». Цена со скидкой — 1020 рублей вместо 1200. Скидка не действует на «Старт», пакет «Спутник», переговорные, оборудование и мероприятия. С другими акциями скидка не суммируется.",
-          "source": "data/sources/09_payments.md",
-          "category": "payments",
-          "version": "1.0",
-          "updated": "2026-11-01",
-          "score": 0.40166478895454455,
-          "citation": 3
-        }
-      ],
-      "candidates": [
-        {
-          "id": "guests:1:1",
-          "score": 0.5402902822793564
-        },
-        {
-          "id": "tariffs:2:1",
-          "score": 0.4267723880897657
-        },
-        {
-          "id": "payments:3:1",
-          "score": 0.40166478895454455
-        },
-        {
-          "id": "tariffs:1:1",
-          "score": 0.3842922857643447
-        }
-      ],
-      "seconds": 3.079,
-      "recall_at_k": 1.0,
-      "hit_at_k": true,
-      "reciprocal_rank": 1.0,
-      "no_context": false,
-      "answer": "Для бесплатной встречи с коллегой при тарифе «День» действуют следующие условия:\n\n*   **Место:** Встреча возможна только в зоне кафе [1].\n*   **Ограничения по времени и количеству:** Максимальная длительность — 30 минут, один гость, один раз в день [1].\n*   **Регистрация:** Гость должен зарегистрироваться у администратора [1].\n*   **Исключения:** Бесплатный визит недоступен на тарифе «Старт» [1]. Для более долгой встречи или работы в общей зоне гостю необходимо оплатить собственный тариф [1].\n\nДополнительная информация о тарифе: стоимость «Дня» составляет 1200 рублей (или 1020 рублей со студенческой скидкой), но бронирование переговорных не входит в него [2].",
-      "warnings": [],
-      "abstained": false,
-      "answer_patterns_matched": true
-    },
-    {
-      "id": "guest03",
-      "question": "Могу я пригласить друга бесплатно, если у меня пакет Спутник?",
-      "answerable": true,
-      "expected_chunks": [
-        "guests:1:1"
-      ],
-      "answer_patterns": [
-        "кафе",
-        "30|полчас",
-        "раз в день"
-      ],
-      "retrieved_chunks": [
-        "guests:1:1",
-        "tariffs:3:1"
-      ],
-      "scores": [
-        0.5331,
-        0.5186
-      ],
-      "sources": [
-        {
-          "id": "guests:1:1",
-          "doc_id": "guests",
-          "title": "Гости и правила общения",
-          "section": "Бесплатная встреча с гостем",
-          "text": "Бесплатный гостевой визит разрешён только в зоне кафе. Все условия действуют одновременно:\n\n- Место встречи: только зона кафе.\n- Кто может пригласить: посетитель с оплаченным дневным тарифом «День» или посещением по пакету «Спутник».\n- Количество: один гость.\n- Длительность: до 30 минут.\n- Частота: один раз в день.\n- Регистрация: гость регистрируется у администратора.\n- Исключение: на тарифе «Старт» бесплатный гостевой визит недоступен.\n- Для более долгой встречи или работы в общей зоне гость оплачивает собственный тариф.",
-          "source": "data/sources/07_guests.md",
-          "category": "community",
-          "version": "1.1",
-          "updated": "2026-11-30",
-          "score": 0.5330916062491619,
-          "citation": 1
-        },
-        {
-          "id": "tariffs:3:1",
-          "doc_id": "tariffs",
-          "title": "Тарифы учебного коворкинга Орбита",
-          "section": "Пакет Спутник",
-          "text": "Пакет «Спутник» стоит 6400 рублей и включает 8 дневных посещений. Срок действия — 30 календарных дней с первого посещения. Неиспользованные посещения сгорают, заморозка пакета не предусмотрена. Пакет именной, делить его между людьми нельзя. За каждый день списывается одно посещение независимо от числа проведённых часов. Переговорные оплачиваются отдельно.",
-          "source": "data/sources/02_tariffs.md",
-          "category": "pricing",
-          "version": "1.0",
-          "updated": "2026-11-01",
-          "score": 0.5186154260665119,
-          "citation": 2
-        }
-      ],
-      "candidates": [
-        {
-          "id": "guests:1:1",
-          "score": 0.5330916062491619
-        },
-        {
-          "id": "tariffs:3:1",
-          "score": 0.5186154260665119
-        },
-        {
-          "id": "cancellation:1:1",
-          "score": 0.3944858927465219
-        },
-        {
-          "id": "booking:2:1",
-          "score": 0.3716748137021091
-        }
-      ],
-      "seconds": 2.334,
-      "recall_at_k": 1.0,
-      "hit_at_k": true,
-      "reciprocal_rank": 1.0,
-      "no_context": false,
-      "answer": "Да, вы можете пригласить друга бесплатно, если у вас пакет «Спутник», но с соблюдением следующих условий:\n\n*   **Место встречи:** только в зоне кафе [1].\n*   **Количество гостей:** один человек [1].\n*   **Длительность визита:** до 30 минут [1].\n*   **Частота:** один раз в день [1].\n*   **Регистрация:** гость должен зарегистрироваться у администратора [1].\n\nДля более долгой встречи или работы в общей зоне гостю придется оплачивать собственный тариф [1].",
-      "warnings": [],
-      "abstained": false,
-      "answer_patterns_matched": true
-    },
-    {
-      "id": "guest04",
-      "question": "Можно ли гостю бесплатно работать в общей зоне по моему тарифу День?",
-      "answerable": true,
-      "expected_chunks": [
-        "guests:1:1"
-      ],
-      "answer_patterns": [
-        "нет|нельзя|не может|не разреш|невозмож",
-        "кафе",
-        "оплат|собственн|свой тариф|отдельн"
+        "caf[eé]",
+        "30|thirty|half an hour"
       ],
       "retrieved_chunks": [
         "guests:1:1",
         "tariffs:2:1"
       ],
       "scores": [
-        0.6268,
-        0.4228
+        0.5273,
+        0.4331
       ],
       "sources": [
         {
           "id": "guests:1:1",
           "doc_id": "guests",
-          "title": "Гости и правила общения",
-          "section": "Бесплатная встреча с гостем",
-          "text": "Бесплатный гостевой визит разрешён только в зоне кафе. Все условия действуют одновременно:\n\n- Место встречи: только зона кафе.\n- Кто может пригласить: посетитель с оплаченным дневным тарифом «День» или посещением по пакету «Спутник».\n- Количество: один гость.\n- Длительность: до 30 минут.\n- Частота: один раз в день.\n- Регистрация: гость регистрируется у администратора.\n- Исключение: на тарифе «Старт» бесплатный гостевой визит недоступен.\n- Для более долгой встречи или работы в общей зоне гость оплачивает собственный тариф.",
+          "title": "Guests and community rules",
+          "section": "Free guest meeting",
+          "text": "A free guest visit is allowed only in the cafe area. All of the following conditions apply together:\n\n- Location: the cafe area only.\n- Eligible host: a visitor with a paid Day plan or a visit under the Sputnik package.\n- Number of guests: one guest.\n- Duration: up to 30 minutes.\n- Frequency: once per day.\n- Registration: the guest must register with the administrator at reception.\n- Exception: the Start plan does not include a free guest visit.\n- For a longer meeting or work in the shared workspace, the guest must pay for their own plan.",
           "source": "data/sources/07_guests.md",
           "category": "community",
-          "version": "1.1",
+          "version": "2.0",
           "updated": "2026-11-30",
-          "score": 0.6267615990937832,
+          "score": 0.5272853577932222,
           "citation": 1
         },
         {
           "id": "tariffs:2:1",
           "doc_id": "tariffs",
-          "title": "Тарифы учебного коворкинга Орбита",
-          "section": "Дневной абонемент",
-          "text": "Тариф «День» стоит 1200 рублей и действует от момента входа до закрытия в тот же день. Можно выйти и вернуться по своему QR-пропуску. В стоимость входят общая зона, Wi-Fi, вода, чай и кофе. Бронирование переговорных не включено.",
+          "title": "Orbit coworking plans and prices",
+          "section": "Day plan",
+          "text": "The Day plan costs 1200 rubles and is valid from entry until closing on the same day. You may leave and return using your personal QR pass. The price includes the shared workspace, Wi-Fi, water, tea, and coffee. Meeting room bookings are not included.",
           "source": "data/sources/02_tariffs.md",
           "category": "pricing",
-          "version": "1.0",
-          "updated": "2026-11-01",
-          "score": 0.4227533679011682,
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.4331027672620857,
           "citation": 2
         }
       ],
       "candidates": [
         {
           "id": "guests:1:1",
-          "score": 0.6267615990937832
+          "score": 0.5272853577932222
         },
         {
           "id": "tariffs:2:1",
-          "score": 0.4227533679011682
+          "score": 0.4331027672620857
         },
         {
-          "id": "cancellation:1:1",
-          "score": 0.3957889417966771
+          "id": "payments:3:1",
+          "score": 0.3809323738845572
         },
         {
-          "id": "booking:2:1",
-          "score": 0.38957385657610266
+          "id": "tariffs:1:1",
+          "score": 0.3530790340153539
         }
       ],
-      "seconds": 1.244,
+      "seconds": 1.8,
       "recall_at_k": 1.0,
       "hit_at_k": true,
       "reciprocal_rank": 1.0,
       "no_context": false,
-      "answer": "Нет, гостю бесплатно работать в общей зоне по вашему тарифу «День» нельзя. Бесплатный гостевой визит разрешён только в зоне кафе, а не в общей зоне [1]. Для работы в общей зоне гость должен оплатить собственный тариф [1].",
+      "answer": "Yes, you can invite a friend for thirty minutes free of charge on the Day plan, provided all conditions are met: the meeting must be in the cafe area only, your friend must register with the administrator at reception, and this is allowed once per day [1]. The Day plan includes shared workspace and Wi-Fi but does not include meeting room bookings; for longer meetings or work in the shared workspace, the guest would need to pay for their own plan [2].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "guest02",
+      "question": "I have a Day plan and want to invite a colleague for a short free meeting. What are the conditions?",
+      "answerable": true,
+      "expected_chunks": [
+        "guests:1:1"
+      ],
+      "answer_patterns": [
+        "caf[eé]",
+        "30|thirty|half an hour",
+        "once (?:a|per) day|one time (?:a|per) day",
+        "administrator|reception"
+      ],
+      "retrieved_chunks": [
+        "guests:1:1",
+        "booking:1:1",
+        "tariffs:2:1"
+      ],
+      "scores": [
+        0.5378,
+        0.4228,
+        0.4184
+      ],
+      "sources": [
+        {
+          "id": "guests:1:1",
+          "doc_id": "guests",
+          "title": "Guests and community rules",
+          "section": "Free guest meeting",
+          "text": "A free guest visit is allowed only in the cafe area. All of the following conditions apply together:\n\n- Location: the cafe area only.\n- Eligible host: a visitor with a paid Day plan or a visit under the Sputnik package.\n- Number of guests: one guest.\n- Duration: up to 30 minutes.\n- Frequency: once per day.\n- Registration: the guest must register with the administrator at reception.\n- Exception: the Start plan does not include a free guest visit.\n- For a longer meeting or work in the shared workspace, the guest must pay for their own plan.",
+          "source": "data/sources/07_guests.md",
+          "category": "community",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5378427188848964,
+          "citation": 1
+        },
+        {
+          "id": "booking:1:1",
+          "doc_id": "booking",
+          "title": "Booking desks and meeting rooms",
+          "section": "How to book",
+          "text": "Book a desk or meeting room through the administrator or the fictional Orbit portal. Bookings open 14 calendar days in advance. Provide your name, date, time, plan, and number of participants. A booking is confirmed only after payment; an unpaid request holds a place for 20 minutes and is then cancelled automatically. The assistant answers questions but does not create real bookings.",
+          "source": "data/sources/04_booking.md",
+          "category": "booking",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.4227900177795514,
+          "citation": 2
+        },
+        {
+          "id": "tariffs:2:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Day plan",
+          "text": "The Day plan costs 1200 rubles and is valid from entry until closing on the same day. You may leave and return using your personal QR pass. The price includes the shared workspace, Wi-Fi, water, tea, and coffee. Meeting room bookings are not included.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.4184451212476853,
+          "citation": 3
+        }
+      ],
+      "candidates": [
+        {
+          "id": "guests:1:1",
+          "score": 0.5378427188848964
+        },
+        {
+          "id": "booking:1:1",
+          "score": 0.4227900177795514
+        },
+        {
+          "id": "tariffs:2:1",
+          "score": 0.4184451212476853
+        },
+        {
+          "id": "booking:3:1",
+          "score": 0.33171880710091206
+        }
+      ],
+      "seconds": 3.838,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "To invite a colleague for a short free meeting under your Day plan, the following conditions must be met simultaneously:\n\n*   **Location:** The meeting must take place in the cafe area only [1].\n*   **Eligible Host:** You (the host) must have a paid Day plan or a visit under the Sputnik package [1].\n*   **Guest Limit:** Only one guest is allowed per free visit [1].\n*   **Duration:** The meeting must last up to 30 minutes [1].\n*   **Frequency:** This can happen only once per day [1].\n*   **Registration:** The guest must register with the administrator at reception [1].\n\n**Missing Information:**\nThe sources do not specify if a colleague with a Day plan can host another guest for free, nor do they confirm if the \"Start plan\" (which excludes free guests) affects your ability to host. Additionally, there is no information regarding whether meeting room bookings are included in the Day plan or how to book them [3].\n\nIf you require a longer meeting or work in the shared workspace, the guest must pay for their own plan [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "guest03",
+      "question": "Can I invite a friend for free if I have the Sputnik package?",
+      "answerable": true,
+      "expected_chunks": [
+        "guests:1:1"
+      ],
+      "answer_patterns": [
+        "caf[eé]",
+        "30|thirty|half an hour",
+        "once (?:a|per) day|one time (?:a|per) day"
+      ],
+      "retrieved_chunks": [
+        "tariffs:3:1",
+        "guests:1:1",
+        "cancellation:1:1",
+        "payments:3:1"
+      ],
+      "scores": [
+        0.6034,
+        0.5565,
+        0.447,
+        0.4086
+      ],
+      "sources": [
+        {
+          "id": "tariffs:3:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Sputnik package",
+          "text": "The Sputnik package costs 6400 rubles and includes 8 day visits. It is valid for 30 calendar days from the first visit. Unused visits expire; the package cannot be frozen. The package is personal and cannot be shared. One visit is deducted for each day of attendance, regardless of the number of hours spent there. Meeting rooms are charged separately.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.6033650640719972,
+          "citation": 1
+        },
+        {
+          "id": "guests:1:1",
+          "doc_id": "guests",
+          "title": "Guests and community rules",
+          "section": "Free guest meeting",
+          "text": "A free guest visit is allowed only in the cafe area. All of the following conditions apply together:\n\n- Location: the cafe area only.\n- Eligible host: a visitor with a paid Day plan or a visit under the Sputnik package.\n- Number of guests: one guest.\n- Duration: up to 30 minutes.\n- Frequency: once per day.\n- Registration: the guest must register with the administrator at reception.\n- Exception: the Start plan does not include a free guest visit.\n- For a longer meeting or work in the shared workspace, the guest must pay for their own plan.",
+          "source": "data/sources/07_guests.md",
+          "category": "community",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5564714490735236,
+          "citation": 2
+        },
+        {
+          "id": "cancellation:1:1",
+          "doc_id": "cancellation",
+          "title": "Booking cancellations and refunds",
+          "section": "Cancelling a desk",
+          "text": "Cancel a desk at least 6 hours before the booking starts to receive a full refund. For Sputnik, the visit is restored to the balance with the original package expiry date. If you cancel less than 6 hours ahead, payment is not refunded and a package visit is deducted. Cancellation exactly 6 hours ahead qualifies for a full refund.",
+          "source": "data/sources/05_cancellation.md",
+          "category": "cancellation",
+          "version": "2.1",
+          "updated": "2026-11-30",
+          "score": 0.4470422317001876,
+          "citation": 3
+        },
+        {
+          "id": "payments:3:1",
+          "doc_id": "payments",
+          "title": "Payments, documents, and discounts",
+          "section": "Student discount",
+          "text": "A valid student ID gives a 15% discount on the Day plan only. The discounted price is 1020 rubles instead of 1200. The discount does not apply to Start, the Sputnik package, meeting rooms, equipment, or events. It cannot be combined with other promotions.",
+          "source": "data/sources/09_payments.md",
+          "category": "payments",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.4086389189310391,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "tariffs:3:1",
+          "score": 0.6033650640719972
+        },
+        {
+          "id": "guests:1:1",
+          "score": 0.5564714490735236
+        },
+        {
+          "id": "cancellation:1:1",
+          "score": 0.4470422317001876
+        },
+        {
+          "id": "payments:3:1",
+          "score": 0.4086389189310391
+        }
+      ],
+      "seconds": 2.765,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 0.5,
+      "no_context": false,
+      "answer": "Yes, you can invite a friend for free if you have the Sputnik package, but only under specific conditions:\n\n*   **Location:** The guest must visit in the cafe area only [2].\n*   **Eligibility:** You (the host) must be using the Sputnik package [2].\n*   **Guest Limit:** Only one guest is allowed per day [2].\n*   **Duration:** The visit lasts up to 30 minutes [2].\n*   **Frequency:** This can happen once per day [2].\n*   **Registration:** The guest must register with the administrator at reception [2].\n\nFor longer meetings or work in the shared workspace, the guest must pay for their own plan [2].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "guest04",
+      "question": "Can my guest work in the shared workspace for free under my Day plan?",
+      "answerable": true,
+      "expected_chunks": [
+        "guests:1:1"
+      ],
+      "answer_patterns": [
+        "no|cannot|can.t|not allowed|not permitted",
+        "caf[eé]",
+        "pay|own plan|separate plan"
+      ],
+      "retrieved_chunks": [
+        "guests:1:1",
+        "tariffs:2:1",
+        "tariffs:1:1",
+        "tariffs:3:1"
+      ],
+      "scores": [
+        0.6266,
+        0.534,
+        0.4722,
+        0.4367
+      ],
+      "sources": [
+        {
+          "id": "guests:1:1",
+          "doc_id": "guests",
+          "title": "Guests and community rules",
+          "section": "Free guest meeting",
+          "text": "A free guest visit is allowed only in the cafe area. All of the following conditions apply together:\n\n- Location: the cafe area only.\n- Eligible host: a visitor with a paid Day plan or a visit under the Sputnik package.\n- Number of guests: one guest.\n- Duration: up to 30 minutes.\n- Frequency: once per day.\n- Registration: the guest must register with the administrator at reception.\n- Exception: the Start plan does not include a free guest visit.\n- For a longer meeting or work in the shared workspace, the guest must pay for their own plan.",
+          "source": "data/sources/07_guests.md",
+          "category": "community",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.6266240425124248,
+          "citation": 1
+        },
+        {
+          "id": "tariffs:2:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Day plan",
+          "text": "The Day plan costs 1200 rubles and is valid from entry until closing on the same day. You may leave and return using your personal QR pass. The price includes the shared workspace, Wi-Fi, water, tea, and coffee. Meeting room bookings are not included.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5339517920701389,
+          "citation": 2
+        },
+        {
+          "id": "tariffs:1:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Single visit",
+          "text": "The Start plan costs 700 rubles for one visit of up to 4 hours within one day. Each additional started hour costs 150 rubles, but visits cannot extend beyond closing time. The price includes a desk in the shared workspace, Wi-Fi, and drinking water. Meeting rooms are charged separately.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.47216722986428594,
+          "citation": 3
+        },
+        {
+          "id": "tariffs:3:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Sputnik package",
+          "text": "The Sputnik package costs 6400 rubles and includes 8 day visits. It is valid for 30 calendar days from the first visit. Unused visits expire; the package cannot be frozen. The package is personal and cannot be shared. One visit is deducted for each day of attendance, regardless of the number of hours spent there. Meeting rooms are charged separately.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.43666663710064413,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "guests:1:1",
+          "score": 0.6266240425124248
+        },
+        {
+          "id": "tariffs:2:1",
+          "score": 0.5339517920701389
+        },
+        {
+          "id": "tariffs:1:1",
+          "score": 0.47216722986428594
+        },
+        {
+          "id": "tariffs:3:1",
+          "score": 0.43666663710064413
+        }
+      ],
+      "seconds": 1.309,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "No, your guest cannot work in the shared workspace for free under your Day plan. According to the rules, a free guest visit is allowed only in the cafe area [1]. For a longer meeting or work in the shared workspace, the guest must pay for their own plan [1].",
       "warnings": [],
       "abstained": false,
       "answer_patterns_matched": true

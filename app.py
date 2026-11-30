@@ -7,7 +7,7 @@ from orbit_rag.ollama import OllamaClient
 from orbit_rag.pipeline import ask, ingest
 from orbit_rag.store import IndexStore
 
-st.set_page_config(page_title="Орбита · Local RAG", page_icon="🪐", layout="wide")
+st.set_page_config(page_title="Orbit · Local RAG", page_icon="🪐", layout="wide")
 
 try:
     settings = Settings.from_env()
@@ -16,61 +16,59 @@ except AppError as exc:
     st.stop()
 
 with st.sidebar:
-    st.title("🪐 Орбита")
-    st.caption("Локальный справочный помощник")
-    use_rag = st.toggle("Подключить базу знаний (RAG)", value=True)
-    st.caption("Отключите базу, чтобы сравнить ответ той же модели без документов.")
-    with st.expander("Параметры поиска"):
-        top_k = st.slider("Число фрагментов", 1, 8, settings.top_k)
-        min_score = st.slider("Порог сходства", 0.0, 1.0, settings.min_score, 0.05)
-        st.caption("Сходство — не вероятность правильного ответа.")
+    st.title("🪐 Orbit")
+    st.caption("Local knowledge assistant")
+    use_rag = st.toggle("Enable knowledge base (RAG)", value=True)
+    st.caption("Disable retrieval to compare the same model without documents.")
+    with st.expander("Search settings"):
+        top_k = st.slider("Number of chunks", 1, 8, settings.top_k)
+        min_score = st.slider("Similarity threshold", 0.0, 1.0, settings.min_score, 0.05)
+        st.caption("Similarity is not the probability of a correct answer.")
     settings = replace(settings, top_k=top_k, min_score=min_score)
-    with st.expander("Компоненты демонстрации"):
+    with st.expander("Demo components"):
         st.text(
             f"LLM: {settings.chat_model}\nEmbeddings: {settings.embedding_model}\nDB: Qdrant Local"
         )
-        if st.button("Проверить Ollama"):
+        if st.button("Check Ollama"):
             try:
                 with OllamaClient(settings) as client:
                     client.model_digest(settings.chat_model)
                     client.model_digest(settings.embedding_model)
-                st.success("Ollama и обе модели доступны")
+                st.success("Ollama and both models are available")
             except AppError as exc:
                 st.error(str(exc))
-        if st.button("Подготовить / обновить индекс"):
+        if st.button("Build / update index"):
             try:
-                with st.spinner("Создаём embeddings и сохраняем в Qdrant…"):
+                with st.spinner("Creating embeddings and saving them to Qdrant…"):
                     result = ingest(settings)
-                st.success(
-                    f"Готово: {result['documents']} документов, {result['chunks']} фрагментов"
-                )
+                st.success(f"Ready: {result['documents']} documents, {result['chunks']} chunks")
             except (AppError, OSError) as exc:
                 st.error(str(exc))
-        if st.button("Показать состояние БД"):
+        if st.button("Show database status"):
             try:
                 with IndexStore(settings.db_path) as store:
                     st.json(store.manifest())
             except (AppError, OSError) as exc:
                 st.error(str(exc))
-    if st.button("Очистить историю"):
+    if st.button("Clear history"):
         st.session_state.messages = []
     st.divider()
-    st.caption("Без API-ключей · Все модели локально")
+    st.caption("No API keys · All models run locally")
 
-st.title("Ответы, которые можно проверить")
-st.write("Спросите о тарифах, бронировании и правилах коворкинга «Орбита».")
+st.title("Answers you can verify")
+st.write("Ask about plans, bookings, and policies at Orbit coworking.")
 st.caption(
-    "Учебный проект. Все документы и организация вымышлены. "
-    "Каждый вопрос независим: история показана для удобства и не передаётся модели."
+    "Educational project. All documents and the organization are fictional. "
+    "Each question is independent: the displayed history is not sent to the model."
 )
 
 if not use_rag:
-    st.warning("Режим без RAG: модель не видит документы коворкинга и может выдумать правила.")
+    st.warning("Without RAG, the model cannot see the coworking documents and may invent policies.")
 
 examples = [
-    "Сколько стоит Спутник и можно ли заморозить пакет?",
-    "Отменяю переговорную за три часа. Сколько вернут?",
-    "Кто выиграл чемпионат мира по футболу в 2018 году?",
+    "How much does Sputnik cost, and can I freeze the package?",
+    "I am cancelling a meeting room three hours ahead. What is the refund?",
+    "Who won the 2018 FIFA World Cup?",
 ]
 selected = None
 for column, example in zip(st.columns(3), examples, strict=True):
@@ -81,34 +79,34 @@ for column, example in zip(st.columns(3), examples, strict=True):
 def show_result(result):
     st.markdown(result["answer"])
     st.caption(
-        f"{'RAG' if result['mode'] == 'rag' else 'Без RAG'} · "
-        f"{result['total_seconds']:.1f} с · источников: {len(result['sources'])}"
+        f"{'RAG' if result['mode'] == 'rag' else 'Without RAG'} · "
+        f"{result['total_seconds']:.1f} s · sources: {len(result['sources'])}"
     )
     for warning in result["warnings"]:
         st.warning(warning)
     if result["sources"]:
-        with st.expander("Источники, переданные модели", expanded=True):
+        with st.expander("Sources passed to the model", expanded=True):
             for source in result["sources"]:
                 st.markdown(f"**[{source['citation']}] {source['title']} — {source['section']}**")
                 st.caption(
-                    f"{source['source']} · версия {source['version']} · "
+                    f"{source['source']} · version {source['version']} · "
                     f"cosine {source['score']:.3f}"
                 )
                 st.write(source["text"])
     if result.get("candidates"):
-        with st.expander("Как сработал векторный поиск"):
+        with st.expander("Vector search details"):
             st.caption(
-                f"Вектор вопроса: {result['dimensions']} чисел. "
-                f"Поиск: {result['retrieval_seconds']:.2f} с."
+                f"Query vector: {result['dimensions']} dimensions. "
+                f"Retrieval: {result['retrieval_seconds']:.2f} s."
             )
             included = {source["id"] for source in result["sources"]}
             st.dataframe(
                 [
                     {
-                        "Фрагмент": item["id"],
-                        "Раздел": item["section"],
+                        "Chunk": item["id"],
+                        "Section": item["section"],
                         "Cosine": round(item["score"], 4),
-                        "В контексте": item["id"] in included,
+                        "In context": item["id"] in included,
                     }
                     for item in result["candidates"]
                 ],
@@ -125,7 +123,7 @@ for message in st.session_state.messages:
     with st.chat_message("assistant"):
         show_result(message)
 
-typed = st.chat_input("Например: можно ли отменить переговорную за три часа?", max_chars=1500)
+typed = st.chat_input("For example: can I cancel a meeting room three hours ahead?", max_chars=1500)
 question = selected or typed
 if question:
     with st.chat_message("user"):
@@ -133,7 +131,9 @@ if question:
     try:
         with st.chat_message("assistant"):
             with st.spinner(
-                "Ищем источники и готовим ответ…" if use_rag else "Готовим ответ без базы…"
+                "Retrieving sources and generating an answer…"
+                if use_rag
+                else "Generating an answer without retrieval…"
             ):
                 result = ask(question, settings, use_rag=use_rag)
             show_result(result)

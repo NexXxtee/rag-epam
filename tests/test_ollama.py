@@ -12,18 +12,18 @@ def test_embeddings_use_actual_http_api_contract():
         data = json.loads(request.content)
         assert request.url.path == "/api/embed"
         assert data["truncate"] is False
-        assert data["input"] == ["task: search result | query: тест"]
+        assert data["input"] == ["task: search result | query: test"]
         return httpx.Response(200, json={"embeddings": [[0.2, 0.8]]})
 
     with OllamaClient(Settings(), transport=httpx.MockTransport(handler)) as client:
-        assert client.embed_query("тест") == [0.2, 0.8]
+        assert client.embed_query("test") == [0.2, 0.8]
 
 
 @pytest.mark.parametrize("vectors", [[], [[0, 0]], [[1, 2], [1]], [["bad"]]])
 def test_invalid_embedding_response(vectors):
     transport = httpx.MockTransport(lambda _: httpx.Response(200, json={"embeddings": vectors}))
     with OllamaClient(Settings(), transport=transport) as client:
-        with pytest.raises(AppError, match="некорректные embeddings"):
+        with pytest.raises(AppError, match="invalid embeddings"):
             client.embed(["text"])
 
 
@@ -45,5 +45,5 @@ def test_truncated_chat_is_not_presented_as_complete():
         )
     )
     with OllamaClient(Settings(), transport=transport) as client:
-        with pytest.raises(AppError, match="обрезан"):
+        with pytest.raises(AppError, match="truncated"):
             client.chat([])

@@ -22,10 +22,10 @@ def test_no_context_does_not_call_generator(monkeypatch):
         raise AssertionError("Generator must not run without context")
 
     monkeypatch.setattr(pipeline, "OllamaClient", forbidden)
-    assert pipeline.ask("Тест", Settings())["answer"] == pipeline.ABSTENTION
+    assert pipeline.ask("Test", Settings())["answer"] == pipeline.ABSTENTION
 
 
-@pytest.mark.parametrize("reply", ["Цена — 50 [99].", "Цена — 50."])
+@pytest.mark.parametrize("reply", ["The price is 50 [99].", "The price is 50."])
 def test_invalid_or_missing_citation_is_rejected(monkeypatch, reply):
     chunks, _, _ = load_dataset(Settings().data_dir)
     sources = [{**chunks[0].payload(), "citation": 1, "score": 0.9}]
@@ -43,11 +43,11 @@ def test_invalid_or_missing_citation_is_rejected(monkeypatch, reply):
 
         def chat(self, messages):
             assert "08:00" in messages[1]["content"]
-            assert "Тест" in messages[1]["content"]
+            assert "Test" in messages[1]["content"]
             return reply
 
     monkeypatch.setattr(pipeline, "OllamaClient", FakeOllama)
-    result = pipeline.ask("Тест", Settings())
+    result = pipeline.ask("Test", Settings())
     assert result["answer"] == pipeline.ABSTENTION
     assert result["warnings"]
 

@@ -1,20 +1,20 @@
 +++
 id = "hours"
-title = "Режим работы и доступ в Орбиту"
+title = "Opening hours and access to Orbit"
 category = "access"
-version = "1.0"
-updated = "2026-11-01"
+version = "2.0"
+updated = "2026-11-30"
 source = "synthetic"
 license = "CC0-1.0"
-language = "ru"
+language = "en"
 +++
-# Режим работы и доступ
+# Opening hours and access
 
-## Часы работы
-Учебный коворкинг «Орбита» открыт по будням с 08:00 до 22:00, по субботам с 10:00 до 18:00. В воскресенье коворкинг закрыт. Время местное. Ночного и круглосуточного доступа нет ни на одном тарифе. Отдельное расписание праздничных дней в этой базе не опубликовано.
+## Opening hours
+The fictional Orbit coworking space is open on weekdays from 08:00 to 22:00 and on Saturdays from 10:00 to 18:00. It is closed on Sundays. All times are local. No plan includes overnight or 24-hour access. A separate public-holiday schedule has not been published in this knowledge base.
 
-## Первый визит и пропуск
-При первом визите посетитель показывает администратору удостоверение личности и номер бронирования. Администратор выдаёт именной QR-пропуск. Передавать пропуск другим людям запрещено. При потере доступа к QR-пропуску нужно обратиться на стойку администратора; перевыпуск бесплатный.
+## First visit and access pass
+On the first visit, visitors show their ID and booking number at reception. The administrator issues a personal QR access pass. Sharing the pass with anyone else is prohibited. If you lose access to your QR pass, contact reception; replacement is free.
 
-## Последний вход
-Последний вход в коворкинг разрешён за 30 минут до закрытия: в 21:30 по будням и в 17:30 по субботам. Завершить работу и покинуть помещение нужно к закрытию, даже если оплаченный пакет часов ещё не использован.
+## Last entry
+Last entry is 30 minutes before closing: 21:30 on weekdays and 17:30 on Saturdays. You must finish work and leave by closing time, even if some of your prepaid hours remain unused.

@@ -1,20 +1,20 @@
 +++
 id = "booking"
-title = "Бронирование рабочих мест и переговорных"
+title = "Booking desks and meeting rooms"
 category = "booking"
-version = "1.0"
-updated = "2026-11-01"
+version = "2.0"
+updated = "2026-11-30"
 source = "synthetic"
 license = "CC0-1.0"
-language = "ru"
+language = "en"
 +++
-# Бронирование
+# Booking
 
-## Как забронировать
-Рабочее место или переговорную бронируют через администратора либо учебный портал «Орбита». Бронирование открывается за 14 календарных дней. Нужны имя, дата, время, тариф и число участников. Бронь подтверждается только после оплаты; неоплаченная заявка удерживает место 20 минут, затем автоматически отменяется. Ассистент отвечает на вопросы, но не создаёт реальные брони.
+## How to book
+Book a desk or meeting room through the administrator or the fictional Orbit portal. Bookings open 14 calendar days in advance. Provide your name, date, time, plan, and number of participants. A booking is confirmed only after payment; an unpaid request holds a place for 20 minutes and is then cancelled automatically. The assistant answers questions but does not create real bookings.
 
-## Опоздание на рабочее место
-Оплаченное рабочее место сохраняется 45 минут после времени начала брони. Если посетитель не пришёл и не предупредил администратора, бронь считается неявкой. При неявке разовый визит не возвращается, а по пакету «Спутник» списывается одно посещение.
+## Late arrival for a desk
+A paid desk is held for 45 minutes after the booking start time. If the visitor has not arrived or notified the administrator, the booking is treated as a no-show. A single visit is not refunded for a no-show; one visit is deducted from a Sputnik package.
 
-## Опоздание в переговорную
-При опоздании в переговорную забронированный интервал не сдвигается, стоимость не уменьшается. Продлить бронь можно только при свободном следующем интервале и с дополнительной оплатой. Информации о текущих свободных слотах в статической базе знаний нет.
+## Late arrival for a meeting room
+Arriving late for a meeting room does not shift the booked interval or reduce the price. An extension is possible only if the next interval is available and an additional payment is made. The static knowledge base does not contain current availability.

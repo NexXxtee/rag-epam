@@ -1,20 +1,20 @@
 +++
 id = "tariffs"
-title = "Тарифы учебного коворкинга Орбита"
+title = "Orbit coworking plans and prices"
 category = "pricing"
-version = "1.0"
-updated = "2026-11-01"
+version = "2.0"
+updated = "2026-11-30"
 source = "synthetic"
 license = "CC0-1.0"
-language = "ru"
+language = "en"
 +++
-# Тарифы
+# Plans and prices
 
-## Разовый визит
-Тариф «Старт» стоит 700 рублей за один визит продолжительностью до 4 часов в течение одного дня. Продление стоит 150 рублей за каждый начатый дополнительный час, но не позже закрытия. В стоимость включены рабочее место в общей зоне, Wi-Fi и питьевая вода. Переговорные оплачиваются отдельно.
+## Single visit
+The Start plan costs 700 rubles for one visit of up to 4 hours within one day. Each additional started hour costs 150 rubles, but visits cannot extend beyond closing time. The price includes a desk in the shared workspace, Wi-Fi, and drinking water. Meeting rooms are charged separately.
 
-## Дневной абонемент
-Тариф «День» стоит 1200 рублей и действует от момента входа до закрытия в тот же день. Можно выйти и вернуться по своему QR-пропуску. В стоимость входят общая зона, Wi-Fi, вода, чай и кофе. Бронирование переговорных не включено.
+## Day plan
+The Day plan costs 1200 rubles and is valid from entry until closing on the same day. You may leave and return using your personal QR pass. The price includes the shared workspace, Wi-Fi, water, tea, and coffee. Meeting room bookings are not included.
 
-## Пакет Спутник
-Пакет «Спутник» стоит 6400 рублей и включает 8 дневных посещений. Срок действия — 30 календарных дней с первого посещения. Неиспользованные посещения сгорают, заморозка пакета не предусмотрена. Пакет именной, делить его между людьми нельзя. За каждый день списывается одно посещение независимо от числа проведённых часов. Переговорные оплачиваются отдельно.
+## Sputnik package
+The Sputnik package costs 6400 rubles and includes 8 day visits. It is valid for 30 calendar days from the first visit. Unused visits expire; the package cannot be frozen. The package is personal and cannot be shared. One visit is deducted for each day of attendance, regardless of the number of hours spent there. Meeting rooms are charged separately.

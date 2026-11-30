@@ -1,82 +1,81 @@
-# Паспорт датасета Orbit Policies v1.1
+# Dataset card: Orbit Policies v2.0
 
-**Тип:** синтетический русскоязычный справочник вымышленного коворкинга.
-**Создан:** 30 ноября 2026 года с помощью LLM специально для учебного проекта.
-**Версия правил:** 1.0, условная дата действия — 1 ноября 2026 года.
-**Редакция разметки:** документ `guests` — 1.1 от 30 ноября 2026 года;
-условия гостевого визита представлены отдельными пунктами, включая зону кафе.
-Остальные документы — 1.0.
-**Объём:** 10 документов, 30 смысловых разделов; 20 исходных размеченных
-вопросов и 4 дополнительных регрессионных вопроса о гостевых визитах.
-**Лицензия текста датасета:** CC0-1.0; данные можно копировать и адаптировать.
-Лицензии моделей и библиотек действуют отдельно.
+**Type:** synthetic English knowledge base for a fictional coworking space.
+**Created and translated:** November 30, 2026, with LLM assistance for this course project.
+**Document versions:** 2.0, except cancellation 2.1; updated 2026-11-30, with
+`language = "en"` in every source.
+**Size:** 10 documents, 30 semantic sections, 20 evaluation questions, and four
+additional guest-policy regression questions.
+**Dataset text license:** CC0-1.0. Model and library licenses apply separately.
 
-## Происхождение и назначение
+## Provenance and purpose
 
-Данные созданы с нуля, не скопированы из документов компаний и не содержат
-реальных персональных данных, секретов, платёжных реквизитов или паролей.
-Идея — имитировать типичный справочник с ценами, сроками, исключениями и
-пересекающимися темами. Термины «Луна», «Марс», «Комета», «Спутник» специально
-сочетают похожий контекст с разными правилами для проверки retrieval.
+The content was created from scratch and is not copied from company documents.
+It contains no real personal information, passwords, or payment credentials.
+Prices, deadlines, and exceptions simulate a small policy handbook. The names
+Luna, Mars, Comet, and Sputnik share a theme but have distinct rules, which makes
+retrieval errors visible. These are not EPAM policies or a real commercial offer.
 
-Это не действующая оферта, не правила EPAM и не источник советов о реальных
-организациях. Числа и условия заданы авторами учебного примера.
+Version 2.0 translates the earlier Russian dataset into English. Document IDs,
+section order, amounts, time limits, and exceptions are preserved. The structured
+guest policy retains all conditions, including the cafe-only restriction.
+Cancellation revision 2.1 lists refund intervals and their boundaries explicitly
+without changing the original policy. Evaluation questions and regex checks
+are translated; retrieval relevance labels
+are unchanged. English results must be measured again rather than inferred from
+previous-language reports.
 
-## Состав
+## Contents
 
-| ID | Тема | Примеры проверяемых фактов |
+| ID | Topic | Example facts |
 |---|---|---|
-| hours | Режим и доступ | суббота 10:00–18:00, последний вход за 30 минут |
-| tariffs | Тарифы | Старт 700 ₽, День 1200 ₽, Спутник 6400 ₽ / 8 визитов |
-| rooms | Переговорные | Луна 4 места / 500 ₽, Марс 8 мест / 900 ₽ |
-| booking | Бронирование | за 14 дней, удержание неоплаченной заявки 20 минут |
-| cancellation | Отмены | рабочее место 6 часов, переговорная 12 / 2 часа |
-| equipment | Техника и печать | монитор 200 ₽ + залог 1000 ₽ |
-| guests | Гости и общение | гость в кафе на 30 минут, кабина на 20 минут |
-| events | Мероприятия | Комета 2500 ₽/ч, отмена за 72 часа |
-| payments | Оплата и скидки | студенту 15% только на День, итого 1020 ₽ |
-| accessibility | Удобства | пандус, шкафчик до закрытия, забытые вещи 14 дней |
+| hours | Opening hours and access | Saturday 10:00–18:00; last entry 30 minutes before closing |
+| tariffs | Plans | Start 700 rubles; Day 1200; Sputnik 6400 for eight visits |
+| rooms | Meeting rooms | Luna: four seats, 500/hour; Mars: eight seats, 900/hour |
+| booking | Reservations | 14 days ahead; unpaid request held for 20 minutes |
+| cancellation | Refunds | Desk: six-hour boundary; rooms: 12-hour and two-hour boundaries |
+| equipment | Equipment and printing | Monitor 200/day, refundable deposit 1000 |
+| guests | Guest visits and calls | Guest in cafe for 30 minutes; phone booth for 20 minutes |
+| events | Events | Comet 2500/hour; advance-payment refund at least 72 hours ahead |
+| payments | Payment and discounts | Student discount only on Day: 15%, price 1020 |
+| accessibility | Facilities | Ramp, lockers until closing, lost property kept for 14 days |
 
-## Аннотации
+## Annotations
 
-Каждый `.md` начинается блоком TOML между строками `+++`:
+Every document begins with TOML front matter between `+++` lines:
 
 ```toml
 id = "rooms"
-title = "Переговорные Луна и Марс"
+title = "Luna and Mars meeting rooms"
 category = "rooms"
-version = "1.0"
-updated = "2026-11-01"
+version = "2.0"
+updated = "2026-11-30"
 source = "synthetic"
 license = "CC0-1.0"
-language = "ru"
+language = "en"
 ```
 
-`id` уникален и стабилен для документа; даты хранятся строкой ISO 8601.
-Заголовки `##` задают границы смысловых единиц. Chunk ID имеет вид
-`document_id:section_number:part_number`, например `rooms:2:1`.
-Нумерация может измениться при перестановке разделов — в таком случае обновите
-`expected_chunks` в контрольных вопросах.
+Document IDs are unique and stable. Dates are ISO 8601 strings. Level-two headings
+mark semantic sections. Chunk IDs follow `document_id:section_number:part_number`,
+for example `rooms:2:1`. Reordering sections changes IDs; update the evaluation
+`expected_chunks` if the document structure changes.
 
-## Контроль качества и оценка
+## Quality control and evaluation
 
-- Валидация требует обязательные поля, уникальные ID, корректную дату и
-  непустые разделы. Unit-тест проверяет ссылки всех контрольных вопросов.
-- Цены, вместимость и сроки согласованы между документами; разделы явно
-  различают рабочие места, переговорные и зал мероприятий.
-- 16 положительных вопросов содержат `expected_chunks` и `answer_patterns`.
-- 4 отрицательных вопроса проверяют внешние знания, частный пароль,
-  текущую доступность комнаты и отсутствующий точный адрес.
-- Q16 требует совместить часы работы и дневной тариф из разных документов.
-- В `guest_regressions.jsonl` отдельно проверяются зона кафе, тариф «Спутник»
-  и необходимость оплаты для работы гостя в общей зоне. Эти четыре вопроса
-  не заменяют исходные 20 и не входят в их метрики.
-- Метрики считаются по источникам **после** порога: top-k = 4, cosine >= 0.40.
-- Это открытый development/demo set. На нём допускается отладка, поэтому
-  высокий результат нельзя выдавать за качество на независимых данных.
-- `answer_patterns` проверяют только наличие чисел или слов и могут пропустить
-  ошибочное отрицание, противоречие или лишнее утверждение. Нужна ручная сверка.
+- Validation requires metadata, unique IDs, valid dates, and nonempty sections.
+  Tests check every evaluation question's source references.
+- Prices, capacities, and deadlines are consistent across documents. Policies
+  distinguish desk bookings, meeting rooms, and the event hall.
+- Sixteen answerable questions include `expected_chunks` and `answer_patterns`.
+- Four unanswerable questions cover outside knowledge, a private password,
+  live room availability, and an unpublished exact street address.
+- Q16 combines opening hours and the Day price from two documents.
+- The four guest regressions separately check the cafe restriction, Sputnik
+  eligibility, and paid access for guests working in the shared workspace.
+- Retrieval metrics use sources after filtering: top-k = 4, cosine >= 0.40.
+- This is an open development set, also used for tuning. It is not a held-out benchmark.
+- Pattern checks can miss incorrect negation, contradictions, extra claims, or
+  omitted conditions. Manual comparison with sources remains necessary.
 
-При добавлении реальных материалов потребуется отдельно проверить право на
-их использование, актуальность и отсутствие личных сведений. Для этой
-демонстрации такие материалы не нужны.
+Real materials would require separate review of usage rights, currency, and
+personal information. They are not needed for this synthetic demonstration.

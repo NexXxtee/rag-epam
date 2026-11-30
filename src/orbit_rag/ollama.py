@@ -31,15 +31,13 @@ class OllamaClient:
             return result
         except httpx.HTTPStatusError as exc:
             detail = exc.response.text[:400]
-            raise AppError(f"Ollama вернул HTTP {exc.response.status_code}: {detail}") from exc
+            raise AppError(f"Ollama returned HTTP {exc.response.status_code}: {detail}") from exc
         except httpx.TimeoutException as exc:
-            raise AppError("Ollama не ответил вовремя. Увеличьте ORBIT_TIMEOUT.") from exc
+            raise AppError("Ollama timed out. Increase ORBIT_TIMEOUT.") from exc
         except httpx.RequestError as exc:
-            raise AppError(
-                "Нет связи с Ollama. Запустите Ollama или команду ollama serve."
-            ) from exc
+            raise AppError("Cannot connect to Ollama. Start Ollama or run ollama serve.") from exc
         except ValueError as exc:
-            raise AppError("Ollama вернул некорректный JSON.") from exc
+            raise AppError("Ollama returned invalid JSON.") from exc
 
     def models(self) -> dict[str, str]:
         result = self.request("GET", "/api/tags")
@@ -51,7 +49,7 @@ class OllamaClient:
         for candidate in candidates:
             if candidate in available:
                 return available[candidate]
-        raise AppError(f"Модель {name} не найдена. Выполните: ollama pull {name}")
+        raise AppError(f"Model {name} was not found. Run: ollama pull {name}")
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         if not texts:
@@ -78,7 +76,7 @@ class OllamaClient:
                 if not any(x != 0 for x in vector):
                     raise ValueError("Zero vector")
         except (ValueError, TypeError, IndexError) as exc:
-            raise AppError("Ollama вернул некорректные embeddings.") from exc
+            raise AppError("Ollama returned invalid embeddings.") from exc
         return vectors
 
     def embed_documents(self, chunks) -> list[list[float]]:
@@ -103,7 +101,9 @@ class OllamaClient:
         )
         answer = result.get("message", {}).get("content", "").strip()
         if not answer:
-            raise AppError("LLM вернула пустой ответ.")
+            raise AppError("The LLM returned an empty answer.")
         if result.get("done_reason") == "length":
-            raise AppError("Ответ LLM обрезан лимитом генерации. Сформулируйте вопрос короче.")
+            raise AppError(
+                "The LLM answer was truncated by the generation limit. Shorten your question."
+            )
         return answer

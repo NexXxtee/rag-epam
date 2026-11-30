@@ -1,30 +1,30 @@
-# Отчёты реальных запусков
+# Real model evaluation reports
 
-Это результаты запросов к локальному Ollama и персистентной Qdrant, а не
-ответы unit-test заглушек. `end_to_end.json` — актуальный рекомендуемый запуск.
-Другие файлы сохраняют эксперименты, описанные в `docs/VALIDATION.md`.
+These reports come from actual requests to local Ollama and persistent Qdrant,
+not unit-test mocks. `end_to_end.json` is the current English evaluation of the
+20-question development set. `guest_regressions.json` separately covers four
+guest-policy cases, including the cafe-only restriction. `english_initial.json`
+preserves the first English run, where Q05 misapplied the cancellation interval;
+it is historical evidence, not the current result.
 
-В актуальном отчёте сохранены параметры, digest моделей, хеш датасета,
-хеш системной инструкции, хеш набора вопросов, найденные фрагменты целиком,
-оценки сходства, ответы, предупреждения и задержка каждого вопроса.
+Each report records settings, model digests, dataset hash, system-prompt hash,
+question-set hash, complete retrieved sources, similarity scores, raw answers,
+warnings, and per-question latency. See [validation notes](../docs/VALIDATION.md).
 
-Метрики поиска считаются на 16 положительных вопросах. Четыре отрицательных
-вопроса оцениваются отдельно. Числовые и текстовые шаблоны ответов — только
-диагностика: они не обнаруживают все пропуски условий и ошибки пересказа.
-Набор доступен при разработке и используется для настройки порога. Эти
-метрики нельзя представлять как результат независимого тестирования.
+Retrieval metrics use the 16 answerable questions. The four unanswerable cases
+are scored separately. Answer patterns only check selected words or numbers;
+they do not prove that every statement is correct. This is a development set,
+not independent evidence of generalization.
 
-Повторить актуальный прогон:
+Reproduce the current reports:
 
 ```powershell
+uv run orbit ingest
 uv run orbit evaluate --with-answers --output reports/end_to_end.json
 uv run orbit evaluate --with-answers --questions data/guest_regressions.jsonl --output reports/guest_regressions.json
 ```
 
-`guest_regressions.json` содержит отдельный прогон четырёх вопросов про
-гостевые визиты после исправления пропуска условия «только в зоне кафе».
-Исходные 20 вопросов и их шаблоны проверки остались без изменений.
-
-`retrieval_candidates.json` получен с порогом 0 и предназначен для анализа
-оценок кандидатов, а не для оценки режима отказа. Исторические отчёты могут
-иметь более раннюю схему полей. Пути к данным в отчётах приведены к путям проекта.
+Previous Russian evaluation reports are not current English evidence. They were
+archived unchanged under the ignored local directory
+`.local/reports-before-english-20261130/` and remain available in Git history.
+Raw model outputs were not translated or relabeled as new executions.

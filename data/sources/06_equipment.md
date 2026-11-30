@@ -1,20 +1,20 @@
 +++
 id = "equipment"
-title = "Оборудование, печать и интернет"
+title = "Equipment, printing, and internet"
 category = "equipment"
-version = "1.0"
-updated = "2026-11-01"
+version = "2.0"
+updated = "2026-11-30"
 source = "synthetic"
 license = "CC0-1.0"
-language = "ru"
+language = "en"
 +++
-# Оборудование
+# Equipment
 
-## Монитор напрокат
-В «Орбите» можно арендовать монитор 24 дюйма за 200 рублей на день. Залог — 1000 рублей; он возвращается после проверки исправности монитора. HDMI-кабель включён. Переходник USB-C нужно принести самостоятельно. Мониторов всего 5, наличие уточняют у администратора. Ноутбуки в аренду не выдаются.
+## Monitor rental
+At Orbit, you can rent a 24-inch monitor for 200 rubles per day. The deposit is 1000 rubles and is returned after the monitor is checked for damage. An HDMI cable is included. Bring your own USB-C adapter. There are only 5 monitors; ask the administrator about availability. Laptops are not available for rental.
 
-## Печать документов
-Чёрно-белая печать A4 стоит 10 рублей за сторону листа. Цветная печать A4 стоит 35 рублей за сторону. Сканирование в PDF бесплатно в пределах 20 страниц в день на посетителя. Печать A3 и фотопечать не предоставляются. Файлы передаются администратору на стойке, после печати локальная копия удаляется.
+## Document printing
+Black-and-white A4 printing costs 10 rubles per side. Color A4 printing costs 35 rubles per side. Scanning to PDF is free for up to 20 pages per visitor per day. A3 printing and photo printing are not available. Files are given to the administrator at reception; the local copy is deleted after printing.
 
-## Wi-Fi и поддержка
-Всем оплачивающим визит доступна сеть «Orbita-Guest». Пароль выдаётся на стойке администратора и меняется каждый понедельник. Пароль намеренно не хранится в базе знаний. При проблемах с подключением нужно обратиться к администратору. Скорость и бесперебойность интернета не гарантируются условиями учебного датасета.
+## Wi-Fi and support
+All paying visitors can use the Orbita-Guest network. The password is provided at reception and changes every Monday. The password is intentionally absent from the knowledge base. Contact the administrator if you have connection problems. Internet speed and uninterrupted service are not guaranteed by this educational dataset.

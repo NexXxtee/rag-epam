@@ -25,8 +25,8 @@ class IndexStore:
         except Exception as exc:
             _LOCK.release()
             raise AppError(
-                "Не удалось открыть Qdrant. Проверьте путь и права; "
-                "завершите другую операцию с этой локальной БД."
+                "Cannot open Qdrant. Check the path and permissions; "
+                "wait for any other operation on this local database to finish."
             ) from exc
         return self
 
@@ -38,7 +38,7 @@ class IndexStore:
 
     def manifest(self) -> dict:
         if not self.manifest_path.exists():
-            raise AppError("Индекс ещё не создан. Выполните: uv run orbit ingest")
+            raise AppError("The index does not exist. Run: uv run orbit ingest")
         try:
             data = json.loads(self.manifest_path.read_text(encoding="utf-8"))
             required = {
@@ -59,15 +59,15 @@ class IndexStore:
                 raise ValueError("Point count mismatch")
             return data
         except (ValueError, TypeError, KeyError) as exc:
-            raise AppError("Индекс повреждён. Выполните: uv run orbit ingest --rebuild") from exc
+            raise AppError("The index is corrupted. Run: uv run orbit ingest --rebuild") from exc
 
     def replace(self, chunks, vectors, metadata: dict) -> dict:
         """Publish a complete new collection; failures leave the active index intact."""
         if not vectors or len(chunks) != len(vectors):
-            raise AppError("Число embeddings не совпадает с числом фрагментов.")
+            raise AppError("The embedding count does not match the chunk count.")
         dimensions = len(vectors[0])
         if not dimensions or any(len(vector) != dimensions for vector in vectors):
-            raise AppError("Размерность embeddings непостоянна.")
+            raise AppError("Embedding dimensions are inconsistent.")
         name = f"orbit_{uuid.uuid4().hex}"
         self.db.create_collection(
             name,
@@ -90,7 +90,7 @@ class IndexStore:
                 wait=True,
             )
             if self.db.count(name, exact=True).count != len(chunks):
-                raise AppError("Не все фрагменты сохранены в БД.")
+                raise AppError("Not all chunks were saved to the database.")
             manifest = {
                 **metadata,
                 "collection": name,
@@ -110,7 +110,7 @@ class IndexStore:
 
     def search(self, manifest: dict, vector: list[float], limit: int) -> list[dict]:
         if len(vector) != manifest["dimensions"]:
-            raise AppError("Изменилась размерность embeddings. Пересоздайте индекс.")
+            raise AppError("Embedding dimensions have changed. Rebuild the index.")
         result = self.db.query_points(
             collection_name=manifest["collection"],
             query=vector,

@@ -1,171 +1,161 @@
-# Orbit RAG: справочный ассистент коворкинга «Орбита»
+# Orbit RAG: a coworking knowledge assistant
 
-Репозиторий: [NexXxtee/rag-epam](https://github.com/NexXxtee/rag-epam) (публичный).
+Repository: [NexXxtee/rag-epam](https://github.com/NexXxtee/rag-epam), public.
 
-## Идея
+## Idea
 
-Локальное приложение отвечает на вопросы посетителей вымышленного учебного
-коворкинга: сколько стоит визит, как отменить переговорную, где проводить звонки,
-какую технику можно взять. Источник истины — небольшой набор размеченных документов.
-LLM получает найденные фрагменты вместе с вопросом и указывает их номера в ответе.
-Можно отключить RAG и сравнить поведение той же модели без этих документов.
+A local application answers questions about a fictional coworking space: prices,
+meeting room cancellations, guest visits, calls, equipment, and accessibility.
+A small annotated document collection is the source of truth. The LLM receives
+retrieved chunks alongside the question and cites their numbers in its answer.
+Users can disable RAG to compare the same model without those documents.
 
-Цель — продемонстрировать весь процесс RAG, а не создать реальную систему
-бронирования. Названия, цены и правила синтетические; это не сведения об EPAM
-или существующей организации. Необычные названия пакетов и конкретные условия
-позволяют проверить, откуда модель получила знания.
+The goal is to demonstrate a complete RAG workflow, not to operate a real booking
+service. Names, prices, and policies are synthetic; they do not describe EPAM or
+an existing organization. Distinctive plan names and specific conditions help
+show where the model obtained its information. All active project content and
+model responses use English.
 
-## Концепции и архитектура
+## Concepts and architecture
 
 ```mermaid
 flowchart LR
-    D["10 Markdown-документов"] --> C["30 фрагментов по разделам"]
-    C --> E["EmbeddingGemma в Ollama"]
-    E --> V["Qdrant Local: векторы + метаданные"]
-    U["Вопрос в Streamlit / CLI"] --> Q["Embedding вопроса"]
-    Q --> S["Cosine search, top-k, порог"]
+    D["10 Markdown documents"] --> C["30 section-based chunks"]
+    C --> E["EmbeddingGemma in Ollama"]
+    E --> V["Qdrant Local: vectors and metadata"]
+    U["Question in Streamlit / CLI"] --> Q["Query embedding"]
+    Q --> S["Cosine search, top-k, threshold"]
     V --> S
-    S --> P["Вопрос + найденные фрагменты"]
-    P --> L["Qwen в локальном Ollama"]
-    L --> A["Ответ + номера источников"]
-    S --> N["Нет контекста: явный отказ"]
+    S --> P["Question and retrieved chunks"]
+    P --> L["Qwen in local Ollama"]
+    L --> A["Answer with source numbers"]
+    S --> N["No context: explicit refusal"]
 ```
 
-- **Retrieval:** реальная нейросетевая векторизация и поиск по cosine similarity.
-  Полнотекстового поиска и подмены embeddings хешами в приложении нет.
-- **Augmentation:** исходный вопрос и отобранные фрагменты с заголовками, версиями
-  и путями объединяются в один запрос. Результаты поиска видны пользователю.
-- **Generation:** локальная LLM формулирует ответ по этому контексту.
-- **Grounding:** системная инструкция ограничивает ответ источниками. При отсутствии
-  релевантного контекста LLM не вызывается. Неверные номера ссылок или отсутствие
-  ссылок в содержательном ответе приводят к отказу. Это проверка формата ссылок,
-  а не доказательство истинности каждого утверждения.
+- **Retrieval:** real neural embeddings and cosine vector search. There is no
+  full-text search or hashing used as a substitute for embeddings.
+- **Augmentation:** the original question and selected chunks, including their
+  titles, versions, and source paths, are combined in one model request.
+- **Generation:** a local LLM writes an answer using that context.
+- **Grounding:** a system instruction restricts the answer to sources. Without
+  relevant context, the generator is not called. Invalid source numbers or a
+  substantive answer without citations trigger a refusal. This checks citation
+  format, not the truth of every statement.
 
-## Датасет
+## Dataset
 
-В `data/sources/` находятся 10 исходных Markdown-файлов на русском языке,
-по 3 смысловых раздела в каждом. Темы: доступ, тарифы, переговорные,
-бронирование, отмены, техника, гости, мероприятия, оплата, доступная среда.
+`data/sources/` contains ten English Markdown files, each with three semantic
+sections. Topics cover access, plans, rooms, booking, cancellations, equipment,
+guests, events, payments, and accessibility. Version 2.0 translates the original
+synthetic policies while preserving document IDs, section order, prices, and
+conditions, including the cafe-only guest restriction. Cancellation revision 2.1
+clarifies interval boundaries without changing refund amounts or eligibility.
 
-TOML front matter содержит `id`, `title`, `category`, `version`, `updated`,
-`source`, `license`, `language`. Векторная запись сохраняет текст, ID документа,
-ID фрагмента, раздел, исходный путь, категорию, дату и версию. Все 30 разделов
-текущего датасета короче лимита; при расширении длинные разделы автоматически
-делятся на окна до 1200 символов с перекрытием 160 символов. Это символьное,
-не токенное ограничение; `truncate=false` запрещает тихое усечение Ollama.
+TOML front matter includes `id`, `title`, `category`, `version`, `updated`,
+`source`, `license`, and `language`. Vector payloads store text, document and
+chunk IDs, section, source path, category, date, and version. Each current section
+fits in one chunk. Longer sections are split into windows of at most 1200
+characters with a 160-character overlap. These are character limits, not token
+limits; `truncate=false` prevents Ollama from silently truncating embeddings.
 
-В `data/evaluation.jsonl` — 16 вопросов с размеченными целевыми фрагментами
-и 4 вопроса без ответа в базе. Есть перефразировки, числовые условия, исключения
-и вопрос, требующий двух документов. Детали: [паспорт датасета](data/DATASET_CARD.md).
-Отдельный набор `data/guest_regressions.jsonl` содержит 4 регрессионных вопроса
-о гостевых визитах; его метрики не смешиваются с исходными 20 вопросами.
+`data/evaluation.jsonl` contains 16 answerable questions with target chunks and
+four unanswerable questions. It includes paraphrases, numeric conditions,
+exceptions, and one question requiring two documents. Four separate guest-policy
+regressions are in `data/guest_regressions.jsonl`. Their metrics are reported
+separately. See the [dataset card](data/DATASET_CARD.md).
 
-## Технические решения
+## Technical choices
 
-| Компонент | Реализация и причина выбора |
+| Component | Implementation and rationale |
 |---|---|
-| Язык | Python 3.12; поддерживаемый диапазон 3.11–3.14 |
-| Embeddings | `embeddinggemma:300m`, 768 измерений; мультиязычный локальный encoder |
-| Генератор | `qwen3.5:4b`, доступен в установленном Ollama; можно заменить переменной окружения |
-| База | `qdrant-client` в persistent Local mode, путь `.local/qdrant` |
-| Метрика | Cosine similarity, top-k = 4, порог = 0.40 |
-| HTTP | `httpx`, явные тайм-ауты и понятные ошибки; запросы на loopback |
-| UI | Streamlit + CLI для запуска отдельных этапов |
-| Повторяемость | `uv.lock`, `.python-version`, `temperature=0`, seed=42, fingerprints данных и модели |
+| Language | Python 3.12; supported range 3.11–3.14 |
+| Embeddings | `embeddinggemma:300m`, 768 dimensions, local multilingual encoder |
+| Generator | `qwen3.5:4b` in Ollama; configurable through an environment variable |
+| Database | Persistent `qdrant-client` Local mode at `.local/qdrant` |
+| Search | Cosine similarity, top-k = 4, minimum score = 0.40 |
+| HTTP | `httpx`, explicit timeouts and actionable errors, loopback endpoints |
+| UI | Streamlit, with a CLI for individual pipeline stages |
+| Reproducibility | `uv.lock`, `.python-version`, temperature 0, seed 42, data/model fingerprints |
 
-Для документов применяется префикс `title: … | text: …`, для запросов —
-`task: search result | query: …`. Embeddings документов и вопросов создаются
-одной и той же моделью. Размерность определяется по реальному ответу сервера.
-Для 30 векторов float32 по 768 координат требуется около 90 КиБ без учёта
-текстов, метаданных и накладных расходов БД.
+Document embeddings use `title: … | text: …`; query embeddings use
+`task: search result | query: …`. Both use the same model. Dimensions come from
+the actual server response. Thirty float32 vectors with 768 coordinates need
+about 90 KiB before text, metadata, and database overhead.
 
-В отличие от Qdrant Server, выбранный Local mode считает сходство в процессе
-Python. Для 30 записей этого достаточно; это не демонстрация масштабируемого
-ANN-индекса. Docker и WSL для данного решения не нужны.
+Qdrant Local computes similarity in the Python process. This is sufficient for
+30 records and does not demonstrate a scalable ANN deployment. Docker and WSL
+are not required.
 
-Индексация сначала создаёт новое поколение коллекции. Указатель активного
-индекса атомарно меняется только после загрузки всех векторов. При ошибке
-предыдущий индекс остаётся доступен. Повторный запуск без изменения данных,
-модели или алгоритма chunking использует существующий индекс. Старые поколения
-сохраняются локально и занимают место. Проверка хеша датасета и digest весов
-запрещает запросы к устаревшему индексу.
+Ingestion creates a new collection generation, then atomically switches the
+active manifest after every vector has been saved. A failed ingestion leaves
+the previous index available. Unchanged inputs reuse the existing generation.
+Old generations remain on disk. Dataset hashes and embedding-weight digests
+prevent retrieval from a stale index.
 
-В вызове LLM используются контекст 8192 токена и лимит ответа 700 токенов.
-Вопрос ограничен 1500 символами, число найденных фрагментов — максимум восемью.
-Обрезанный по лимиту ответ не показывается как завершённый.
+LLM requests use an 8192-token context and a 700-token generation limit. Questions
+are limited to 1500 characters and retrieval to eight chunks. An answer stopped
+by the generation limit is rejected rather than presented as complete.
 
-## Требования и ограничения
+## Requirements and limitations
 
-Нужны Python, uv и работающий Ollama с двумя моделями. Для комфортной
-демонстрации ориентир — 16 ГБ RAM; это рекомендация, а не измеренный минимум.
-GPU необязателен, но влияет на задержку. Первоначальные загрузки зависимостей
-и весов требуют интернета и нескольких гигабайт свободного диска. После
-подготовки запросы работают локально, без облачного API. Телеметрия Streamlit
-отключена, UI привязан к `127.0.0.1`.
+Python, uv, and a running Ollama instance with both models are required. About
+16 GB RAM is a practical target, not a measured minimum. A GPU is optional but
+affects latency. Initial installation needs internet access and several GB of
+disk space. After setup, queries run locally without a cloud API. Streamlit
+telemetry is disabled and the UI binds to `127.0.0.1`.
 
-- Синтетическая база мала и не описывает все реальные ситуации.
-- Нет актуального календаря, авторизации, платежей и операций бронирования.
-- Каждое обращение независимо. История UI не участвует в retrieval или prompt.
-- Порог similarity — эвристика; близкий текст может не содержать ответа.
-- LLM способна ошибиться и с правильной ссылкой. Для оценки нужно прочитать
-  текст ответа и источники; regex-проверки не заменяют экспертный просмотр.
-- Prompt injection снижается инструкциями и ограниченным датасетом, но не
-  устраняется формально. Загрузка произвольных документов через UI не реализована.
-- Qdrant Local допускает один процесс на каталог. Внутри процесса операции
-  сериализованы; для полноценной многопользовательской системы нужен сервер БД.
-- Совпадение seed не гарантирует побитовую воспроизводимость разных устройств.
-  Теги Ollama могут меняться; проверяйте digest из `orbit doctor` и манифеста.
-- Префиксы embeddings настроены под EmbeddingGemma. При переходе на другую
-  семью моделей нужно проверить их формат и заново оценить порог.
+- The synthetic dataset is small and does not cover every real situation.
+- There is no live availability calendar, authentication, payment, or booking action.
+- Each request is independent; displayed chat history is not included in retrieval or prompts.
+- Similarity is a heuristic: related text may not answer the question.
+- An LLM may make mistakes even with valid citations; source text remains visible.
+- Qdrant Local permits one process per database directory, unsuitable for a multiuser service.
+- Generation settings improve repeatability but do not guarantee identical results on all hardware.
+- Development-set metrics are not estimates of performance on unseen questions.
 
-## Проверки
-
-`uv run pytest` проверяет чтение и разметку датасета, chunking, HTTP-контракт
-Ollama, реальное сохранение и поиск Qdrant, сохранение старого индекса при
-ошибке, отказ без контекста, проверку ссылок и интерфейс Streamlit.
-HTTP в unit-тестах заменён MockTransport; это не свидетельство работы LLM.
-
-Реальные проверки выполняются отдельно:
+## Evaluation
 
 ```powershell
 uv run orbit doctor
 uv run orbit ingest
 uv run orbit evaluate --with-answers --output reports/end_to_end.json
+uv run orbit evaluate --with-answers --questions data/guest_regressions.jsonl --output reports/guest_regressions.json
 ```
 
-Отчёт содержит сырые ответы и источники, Hit@k, mean Recall@k и MRR@k.
-Для отрицательных вопросов отдельно измеряются доля пустого контекста и доля
-отказов LLM. Regex-проверки ключевых фактов — вспомогательная диагностика.
-Это небольшой открытый набор для разработки и демонстрации, не независимый
-бенчмарк. Результаты конкретного запуска описаны в [VALIDATION.md](docs/VALIDATION.md).
+Reports contain raw answers, complete sources, Hit@k, mean Recall@k, and MRR@k.
+Unanswerable questions have separate empty-context and refusal metrics. Answer
+patterns are diagnostic checks, not proof of factual accuracy. See the measured
+English results in [VALIDATION.md](docs/VALIDATION.md).
 
-## Соответствие заданию
+## Assignment mapping
 
-| № | Требование | Артефакт |
+| Step | Requirement | Artifact |
 |---|---|---|
-| 1 | Идея, концепции, дизайн, требования и ограничения | `PROJECT.md` |
-| 2 | Исходный репрезентативный размеченный датасет | `data/sources/*.md`, `data/DATASET_CARD.md`, `data/evaluation.jsonl` |
-| 3 | Запущенная локальная БД с vector search | `src/orbit_rag/store.py`, команда `orbit stats`; БД воспроизводится через ingest |
-| 4 | Embeddings-клиент | `src/orbit_rag/ollama.py`: `embed_documents`, `embed_query` |
-| 5 | Загрузка данных в БД | `src/orbit_rag/pipeline.py`: `ingest`; CLI `orbit ingest` |
-| 6 | LLM request–response | `src/orbit_rag/ollama.py`: `chat`; CLI `orbit ask --no-rag` |
-| 7 | UI | `app.py`, `src/orbit_rag/cli.py` |
-| 8 | Полная цепочка RAG | `src/orbit_rag/pipeline.py`: `retrieve`, `messages_for`, `ask`; реальные отчёты |
-| 9 | Видео 1–3 минуты с комментариями автора | **Не завершено:** ссылка будет добавлена в раздел «Видео демонстрации» после публикации |
+| 1 | Idea, concepts, design, requirements, and limitations | `PROJECT.md` |
+| 2 | Representative annotated source dataset | `data/sources/*.md`, dataset card, evaluation JSONL |
+| 3 | Local database with vector search | `src/orbit_rag/store.py`; `orbit stats`; reproducible ingestion |
+| 4 | Embeddings client | `src/orbit_rag/ollama.py`: `embed_documents`, `embed_query` |
+| 5 | Dataset ingestion | `src/orbit_rag/pipeline.py`: `ingest`; `orbit ingest` |
+| 6 | LLM request–response client | `src/orbit_rag/ollama.py`: `chat`; `orbit ask --no-rag` |
+| 7 | User interface | `app.py`, `src/orbit_rag/cli.py` |
+| 8 | Complete RAG workflow | `retrieve`, `messages_for`, `ask`, and real evaluation reports |
+| 9 | Video with the author's comments | Pending: add the published link below |
 
-Файлы базы и веса не следует коммитить: исходники, lock-файл, команды
-воспроизведения и отчёт сохраняют необходимые проверяемые артефакты.
+Database files and model weights are not committed. Source data, the dependency
+lock file, reproduction commands, and reports provide reviewable artifacts.
+Video preparation materials and recordings remain local and are ignored by Git.
 
-## Видео демонстрации
+## Demonstration video
 
-**Ссылка: ещё не добавлена.** После записи ролика на 2–3 минуты замените эту
-строку доступной наставнику ссылкой. Не сдавайте работу с этим placeholder.
+**Link: not added yet.** Replace this line with a link accessible to the mentor.
+Step 9 allows 1–3 minutes, while the submission instructions request 2–3 minutes;
+a 2–3 minute recording satisfies both ranges. Do not submit with this placeholder.
 
-## Первичные технические источники
+## Primary technical references
 
 - [Qdrant Python Client: Local mode](https://github.com/qdrant/qdrant-client#local-mode).
-- [Ollama: API embeddings](https://docs.ollama.com/api/embed).
-- [Ollama: API chat](https://docs.ollama.com/api/chat).
-- [EmbeddingGemma: карточка модели](https://ollama.com/library/embeddinggemma).
-- [Qwen 3.5 4B: карточка модели](https://ollama.com/library/qwen3.5:4b).
-- [Streamlit: AppTest](https://docs.streamlit.io/develop/api-reference/app-testing/st.testing.v1.apptest).
+- [Ollama embeddings API](https://docs.ollama.com/api/embed).
+- [Ollama chat API](https://docs.ollama.com/api/chat).
+- [EmbeddingGemma model card](https://ollama.com/library/embeddinggemma).
+- [Qwen 3.5 4B model card](https://ollama.com/library/qwen3.5:4b).
+- [Streamlit AppTest](https://docs.streamlit.io/develop/api-reference/app-testing/st.testing.v1.apptest).

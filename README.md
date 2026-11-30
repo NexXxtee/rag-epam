@@ -1,13 +1,14 @@
-# Орбита — полностью локальный RAG
+# Orbit — fully local RAG
 
-Учебный ассистент по правилам **вымышленного** коворкинга. Python, Qdrant Local,
-Ollama (EmbeddingGemma + Qwen), Streamlit и CLI. Все запросы после загрузки
-зависимостей и моделей выполняются на компьютере, без API-ключей.
+An educational assistant for a **fictional** coworking space. Built with Python,
+Qdrant Local, Ollama (EmbeddingGemma + Qwen), Streamlit, and a CLI. After installing
+dependencies and downloading models, all requests run locally without API keys.
+The interface, dataset, model instructions, and project documentation are in English.
 
-## Быстрый запуск (PowerShell)
+## Quick start (PowerShell)
 
-Нужны Python 3.11–3.14, [uv](https://docs.astral.sh/uv/getting-started/installation/)
-и [Ollama](https://ollama.com/download). Запустите приложение Ollama.
+Install Python 3.11–3.14, [uv](https://docs.astral.sh/uv/getting-started/installation/),
+and [Ollama](https://ollama.com/download). Start the Ollama application.
 
 ```powershell
 uv sync --locked
@@ -18,15 +19,15 @@ uv run orbit ingest
 uv run streamlit run app.py
 ```
 
-Откройте <http://127.0.0.1:8501>. При первом запуске загрузка моделей может занять
-время. Если нужная модель уже установлена, повторная загрузка не требуется.
+Open <http://127.0.0.1:8501>. Downloading models may take some time on the first
+run. Already installed models do not need to be downloaded again.
 
-CLI доступен независимо от Streamlit:
+The CLI also works independently of Streamlit:
 
 ```powershell
-uv run orbit ask "Сколько стоит Спутник и можно ли его заморозить?"
-uv run orbit search "Можно ли отменить переговорную за три часа?"
-uv run orbit ask "Сколько стоит Спутник в коворкинге Орбита?" --no-rag
+uv run orbit ask "How much does Sputnik cost, and can I freeze the package?"
+uv run orbit search "Can I cancel a meeting room three hours ahead?"
+uv run orbit ask "How much does Sputnik cost at Orbit coworking?" --no-rag
 uv run orbit stats
 uv run orbit evaluate --output reports/retrieval.json
 uv run orbit evaluate --with-answers --output reports/end_to_end.json
@@ -35,58 +36,63 @@ uv run pytest
 uv run ruff check .
 ```
 
-## Что показать на курсе
+## Project artifacts
 
-- [Описание проекта и соответствие 9 пунктам](PROJECT.md).
-- [Паспорт датасета](data/DATASET_CARD.md), [исходные документы](data/sources).
-- [Подготовка сдачи](docs/SUBMISSION.md).
+- [Project description and assignment mapping](PROJECT.md).
+- [Dataset card](data/DATASET_CARD.md) and [source documents](data/sources).
+- [Validation results](docs/VALIDATION.md) and [real model reports](reports/README.md).
+- [Submission instructions](docs/SUBMISSION.md).
 
-Видео ещё предстоит записать владельцу проекта и добавить ссылку в `PROJECT.md`.
-Код опубликован в [публичном Git-репозитории](https://github.com/NexXxtee/rag-epam).
-Персональный файл сдачи нужно заполнить после публикации видео.
+The code is published in the [public repository](https://github.com/NexXxtee/rag-epam).
+The owner still needs to publish the demonstration video, add its link to
+`PROJECT.md`, and complete the personal submission file. Video scripts, recording
+guides, and recordings are kept locally and excluded from Git.
 
-## Настройки
+## Configuration
 
-Переменные окружения читаются при запуске; `.env` автоматически не загружается.
+Environment variables are read at startup; `.env` is not loaded automatically.
 
-| Переменная | По умолчанию | Назначение |
+| Variable | Default | Purpose |
 |---|---|---|
-| `ORBIT_OLLAMA_URL` | `http://127.0.0.1:11434` | Адрес локального Ollama |
-| `ORBIT_EMBED_MODEL` | `embeddinggemma:300m` | Модель векторизации |
-| `ORBIT_CHAT_MODEL` | `qwen3.5:4b` | Генерация ответов |
-| `ORBIT_TOP_K` | `4` | Число кандидатов (1–8) |
-| `ORBIT_MIN_SCORE` | `0.40` | Минимальное cosine similarity |
-| `ORBIT_TIMEOUT` | `180` | Тайм-аут каждого HTTP-запроса, секунды |
-| `ORBIT_DATA_DIR` | `data/sources` в проекте | Исходные `.md` |
-| `ORBIT_DB_PATH` | `.local/qdrant` в проекте | Персистентная база |
+| `ORBIT_OLLAMA_URL` | `http://127.0.0.1:11434` | Local Ollama URL |
+| `ORBIT_EMBED_MODEL` | `embeddinggemma:300m` | Embedding model |
+| `ORBIT_CHAT_MODEL` | `qwen3.5:4b` | Answer generation model |
+| `ORBIT_TOP_K` | `4` | Candidate count, from 1 to 8 |
+| `ORBIT_MIN_SCORE` | `0.40` | Minimum cosine similarity |
+| `ORBIT_TIMEOUT` | `180` | Timeout per HTTP request, in seconds |
+| `ORBIT_DATA_DIR` | Project `data/sources` | Source Markdown documents |
+| `ORBIT_DB_PATH` | Project `.local/qdrant` | Persistent database directory |
 
-Пример смены генератора на другую уже установленную модель:
+To use another already installed generator:
 
 ```powershell
 $env:ORBIT_CHAT_MODEL = "qwen2.5:7b-instruct"
-uv run orbit ask "Какая скидка у студентов?"
+uv run orbit ask "What student discount is available?"
 ```
 
-Смена генератора не требует индексации. Смена embeddings или документов требует
-`uv run orbit ingest`. Команда идемпотентна: неизменённый индекс переиспользуется.
-`--rebuild` создаёт новое поколение индекса. Предыдущие поколения остаются на диске;
-активный индекс переключается только после успешного сохранения всех векторов.
+Changing the generator does not require reindexing. Changing source documents or
+the embedding model requires `uv run orbit ingest`. This command reuses an
+unchanged index. `--rebuild` creates a new collection generation and switches
+the active index only after all vectors have been saved successfully. Previous
+generations remain on disk.
 
-## Если что-то не запускается
+## Troubleshooting
 
-- **Нет связи с Ollama:** откройте Ollama или выполните `ollama serve` в отдельном
-  терминале. `ollama list` должен показать обе модели.
-- **Модель отсутствует:** выполните указанную в ошибке команду `ollama pull`.
-- **Индекс отсутствует / устарел:** `uv run orbit ingest`.
-- **БД занята:** дождитесь завершения текущей индексации или запроса. Qdrant Local
-  допускает один процесс на каталог БД. Открытый, но не обрабатывающий запрос UI
-  не удерживает БД. Для нескольких процессов нужен Qdrant Server.
-- **Медленная генерация:** дайте модели прогреться, увеличьте `ORBIT_TIMEOUT` или
-  выберите меньшую совместимую модель. GPU полезен, но не обязателен.
-- **Пустой результат:** проверьте исходники и оценки через `orbit search`.
-  Порог — эвристика, а не вероятность правильного ответа.
+- **Cannot connect to Ollama:** start the application or run `ollama serve` in a
+  separate terminal. `ollama list` should show both models.
+- **Missing model:** run the `ollama pull` command shown in the error.
+- **Missing or stale index:** run `uv run orbit ingest`.
+- **Old response language after updating:** restart the Streamlit server and clear
+  the chat history so imported model instructions are reloaded.
+- **Database busy:** wait for the current request or indexing operation. Qdrant
+  Local allows one process per database directory. An idle UI does not hold the
+  database open. Use Qdrant Server for multiple simultaneous processes.
+- **Slow generation:** warm up the model, increase `ORBIT_TIMEOUT`, or select a
+  smaller compatible model. A GPU helps but is not required.
+- **No retrieved context:** inspect sources and scores with `orbit search`.
+  The threshold is a heuristic, not a probability that an answer is correct.
 
-База, модели, виртуальное окружение и журналы не включаются в Git. `uv.lock`
-фиксирует Python-зависимости. Дигест embedding-модели сохраняется в индексе;
-обновление весов требует повторной индексации. Теги Ollama изменяемы, поэтому
-результаты на другом компьютере могут отличаться.
+The database, model weights, virtual environment, and logs are excluded from Git.
+`uv.lock` pins Python dependencies. The index records the embedding model digest;
+updated weights require reindexing. Ollama tags can change, so results may differ
+on another machine or model revision.

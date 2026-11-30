@@ -1,20 +1,20 @@
 +++
 id = "accessibility"
-title = "Доступная среда и хранение вещей"
+title = "Accessibility and personal storage"
 category = "facilities"
-version = "1.0"
-updated = "2026-11-01"
+version = "2.0"
+updated = "2026-11-30"
 source = "synthetic"
 license = "CC0-1.0"
-language = "ru"
+language = "en"
 +++
-# Удобства
+# Facilities
 
-## Безбарьерный доступ
-Коворкинг «Орбита» находится на первом этаже. Вход оборудован пандусом, порогов между общей зоной, кафе и переговорными нет. Есть доступный санузел. Для подготовки рабочего места посетитель может заранее сообщить администратору о необходимых условиях. Специализированное медицинское сопровождение не предоставляется.
+## Step-free access
+Orbit is on the ground floor. The entrance has a ramp, and there are no thresholds between the shared workspace, cafe, and meeting rooms. An accessible restroom is available. Visitors may notify the administrator in advance about workspace requirements. Specialized medical assistance is not provided.
 
-## Шкафчики
-Посетителю доступен один шкафчик бесплатно на время оплаченного визита при наличии свободных шкафчиков. Вещи нужно забрать до закрытия. Хранение вещей на ночь запрещено. Ключ возвращается администратору при выходе. Плата за потерю ключа — 300 рублей.
+## Lockers
+One locker is free during a paid visit, subject to availability. Remove your belongings before closing. Overnight storage is prohibited. Return the key to the administrator when leaving. The fee for a lost key is 300 rubles.
 
-## Забытые вещи
-Найденные вещи передаются администратору и хранятся 14 календарных дней. Чтобы получить вещь, нужно описать её отличительные признаки и назвать дату визита. Доставку забытых вещей коворкинг не организует. Сведения о конкретных найденных вещах в статической базе знаний отсутствуют.
+## Lost property
+Found items are handed to the administrator and kept for 14 calendar days. To collect an item, describe its distinguishing features and state your visit date. The coworking space does not deliver lost items. The static knowledge base does not contain information about individual found items.

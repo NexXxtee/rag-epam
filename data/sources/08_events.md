@@ -1,20 +1,20 @@
 +++
 id = "events"
-title = "Учебные мероприятия и групповая аренда"
+title = "Educational events and group rentals"
 category = "events"
-version = "1.0"
-updated = "2026-11-01"
+version = "2.0"
+updated = "2026-11-30"
 source = "synthetic"
 license = "CC0-1.0"
-language = "ru"
+language = "en"
 +++
-# Мероприятия
+# Events
 
-## Учебный зал Комета
-Зал «Комета» вмещает 20 человек и сдаётся для учебных мероприятий по субботам с 10:00 до 18:00. Стоимость — 2500 рублей в час, минимальная аренда — 2 часа. Включены проектор, экран, 20 стульев и Wi-Fi. Индивидуальные рабочие места участников вне зала в стоимость не включены.
+## Comet event hall
+The Comet hall seats 20 people and is available for educational events on Saturdays from 10:00 to 18:00. It costs 2500 rubles per hour with a minimum rental of 2 hours. A projector, screen, 20 chairs, and Wi-Fi are included. Individual workspaces outside the hall are not included for participants.
 
-## Заявка на мероприятие
-Заявку на аренду «Кометы» подают администратору минимум за 5 календарных дней. Нужно указать тему мероприятия, количество участников и необходимую технику. Для подтверждения вносится предоплата 50%, остаток оплачивается не позднее дня перед мероприятием. Продажа алкоголя и мероприятия с открытым огнём запрещены.
+## Event application
+Apply to the administrator to rent Comet at least 5 calendar days in advance. Provide the event topic, participant count, and required equipment. A 50% advance payment confirms the booking; the balance is due no later than the day before the event. Alcohol sales and events involving open flames are prohibited.
 
-## Отмена мероприятия
-При отмене аренды «Кометы» не менее чем за 72 часа до начала предоплата возвращается полностью. При более поздней отмене предоплата не возвращается. Правила отмены обычных переговорных к залу «Комета» не применяются.
+## Event cancellation
+If Comet is cancelled at least 72 hours before the event, the advance payment is refunded in full. For a later cancellation, the advance payment is not refunded. The cancellation rules for ordinary meeting rooms do not apply to the Comet hall.

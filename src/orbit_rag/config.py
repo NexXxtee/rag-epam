@@ -34,7 +34,11 @@ class Settings:
                 timeout=float(os.getenv("ORBIT_TIMEOUT", str(cls.timeout))),
             )
         except ValueError as exc:
-            raise AppError("Проверьте числовые значения переменных ORBIT_*.") from exc
+            raise AppError(
+                "Check the numeric values of the ORBIT_* environment variables."
+            ) from exc
         if not 1 <= value.top_k <= 8 or not -1 <= value.min_score <= 1 or value.timeout <= 0:
-            raise AppError("Нужны TOP_K от 1 до 8, MIN_SCORE от -1 до 1 и TIMEOUT > 0.")
+            raise AppError(
+                "TOP_K must be 1–8, MIN_SCORE must be -1 to 1, and TIMEOUT must be positive."
+            )
         return value

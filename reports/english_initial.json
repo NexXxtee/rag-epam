@@ -1,0 +1,1762 @@
+{
+  "created_at": "2026-11-30T12:42:53.646184+00:00",
+  "settings": {
+    "data_dir": "data\\sources",
+    "db_path": ".local\\qdrant",
+    "ollama_url": "http://127.0.0.1:11434",
+    "embedding_model": "embeddinggemma:300m",
+    "chat_model": "qwen3.5:4b",
+    "top_k": 4,
+    "min_score": 0.4,
+    "timeout": 180.0
+  },
+  "index": {
+    "dataset_hash": "1d8cc7cadfaf30c2f13db89ee3f81cf3fdb3d3a1129ae8d73154ae4343c7af29",
+    "documents": 10,
+    "embedding_model": "embeddinggemma:300m",
+    "embedding_digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+    "created_at": "2026-11-30T12:42:22.875509+00:00",
+    "collection": "orbit_9d715dfce4204c2fba0550b738aa8d07",
+    "dimensions": 768,
+    "chunks": 30
+  },
+  "chat_digest": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+  "prompt_hash": "99905fce87b181b2cf9bad755b59a13967e4ab8b74214330cc92815e9b1d9ad8",
+  "evaluation_hash": "235f8736975decacacf26c8f04974efc2a8ff94be1fa5b2086471f907759d3b0",
+  "with_answers": true,
+  "metrics": {
+    "hit_at_k": 1.0,
+    "mean_recall_at_k": 1.0,
+    "mrr_at_k": 0.9688,
+    "negative_no_context_rate": 0.5,
+    "positive_answer_pattern_rate": 0.9375,
+    "negative_abstention_rate": 1.0,
+    "positive_abstention_rate": 0.0
+  },
+  "cases": [
+    {
+      "id": "q01",
+      "question": "What time does the coworking space close on Saturday?",
+      "answerable": true,
+      "expected_chunks": [
+        "hours:1:1"
+      ],
+      "answer_patterns": [
+        "18[:.]00|6\\s*(?:p\\.?m\\.?)"
+      ],
+      "retrieved_chunks": [
+        "hours:1:1",
+        "hours:3:1",
+        "tariffs:2:1",
+        "tariffs:1:1"
+      ],
+      "scores": [
+        0.6543,
+        0.5056,
+        0.4645,
+        0.4642
+      ],
+      "sources": [
+        {
+          "id": "hours:1:1",
+          "doc_id": "hours",
+          "title": "Opening hours and access to Orbit",
+          "section": "Opening hours",
+          "text": "The fictional Orbit coworking space is open on weekdays from 08:00 to 22:00 and on Saturdays from 10:00 to 18:00. It is closed on Sundays. All times are local. No plan includes overnight or 24-hour access. A separate public-holiday schedule has not been published in this knowledge base.",
+          "source": "data/sources/01_hours.md",
+          "category": "access",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.6542876785065781,
+          "citation": 1
+        },
+        {
+          "id": "hours:3:1",
+          "doc_id": "hours",
+          "title": "Opening hours and access to Orbit",
+          "section": "Last entry",
+          "text": "Last entry is 30 minutes before closing: 21:30 on weekdays and 17:30 on Saturdays. You must finish work and leave by closing time, even if some of your prepaid hours remain unused.",
+          "source": "data/sources/01_hours.md",
+          "category": "access",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5055984075262772,
+          "citation": 2
+        },
+        {
+          "id": "tariffs:2:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Day plan",
+          "text": "The Day plan costs 1200 rubles and is valid from entry until closing on the same day. You may leave and return using your personal QR pass. The price includes the shared workspace, Wi-Fi, water, tea, and coffee. Meeting room bookings are not included.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.4645037818229886,
+          "citation": 3
+        },
+        {
+          "id": "tariffs:1:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Single visit",
+          "text": "The Start plan costs 700 rubles for one visit of up to 4 hours within one day. Each additional started hour costs 150 rubles, but visits cannot extend beyond closing time. The price includes a desk in the shared workspace, Wi-Fi, and drinking water. Meeting rooms are charged separately.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.4641611065541384,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "hours:1:1",
+          "score": 0.6542876785065781
+        },
+        {
+          "id": "hours:3:1",
+          "score": 0.5055984075262772
+        },
+        {
+          "id": "tariffs:2:1",
+          "score": 0.4645037818229886
+        },
+        {
+          "id": "tariffs:1:1",
+          "score": 0.4641611065541384
+        }
+      ],
+      "seconds": 4.849,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "The coworking space closes on Saturdays at 18:00 [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q02",
+      "question": "How much does Sputnik cost, and can I freeze the package?",
+      "answerable": true,
+      "expected_chunks": [
+        "tariffs:3:1"
+      ],
+      "answer_patterns": [
+        "6[,\\s]?400",
+        "cannot be frozen|can.t be frozen|no freezing|not (?:available|allowed|supported)|freezing[^.\\n]*(?:not|unavailable)|cannot freeze|not be frozen"
+      ],
+      "retrieved_chunks": [
+        "tariffs:3:1",
+        "cancellation:1:1"
+      ],
+      "scores": [
+        0.6117,
+        0.4395
+      ],
+      "sources": [
+        {
+          "id": "tariffs:3:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Sputnik package",
+          "text": "The Sputnik package costs 6400 rubles and includes 8 day visits. It is valid for 30 calendar days from the first visit. Unused visits expire; the package cannot be frozen. The package is personal and cannot be shared. One visit is deducted for each day of attendance, regardless of the number of hours spent there. Meeting rooms are charged separately.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.6116573096817095,
+          "citation": 1
+        },
+        {
+          "id": "cancellation:1:1",
+          "doc_id": "cancellation",
+          "title": "Booking cancellations and refunds",
+          "section": "Cancelling a desk",
+          "text": "Cancel a desk at least 6 hours before the booking starts to receive a full refund. For Sputnik, the visit is restored to the balance with the original package expiry date. If you cancel less than 6 hours ahead, payment is not refunded and a package visit is deducted. Cancellation exactly 6 hours ahead qualifies for a full refund.",
+          "source": "data/sources/05_cancellation.md",
+          "category": "cancellation",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.43952004575136483,
+          "citation": 2
+        }
+      ],
+      "candidates": [
+        {
+          "id": "tariffs:3:1",
+          "score": 0.6116573096817095
+        },
+        {
+          "id": "cancellation:1:1",
+          "score": 0.43952004575136483
+        },
+        {
+          "id": "payments:3:1",
+          "score": 0.36693082750230677
+        },
+        {
+          "id": "payments:1:1",
+          "score": 0.3637795932626786
+        }
+      ],
+      "seconds": 1.339,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "The Sputnik package costs 6400 rubles [1]. You cannot freeze the package; unused visits expire [1]. If you cancel at least 6 hours before the booking starts, the visit is restored to your balance with the original expiry date [2]; otherwise, no payment is refunded and a visit is deducted [2].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q03",
+      "question": "There are seven of us and we need a meeting room with a camera. Which room fits, and what is the hourly price?",
+      "answerable": true,
+      "expected_chunks": [
+        "rooms:2:1"
+      ],
+      "answer_patterns": [
+        "Mars",
+        "900"
+      ],
+      "retrieved_chunks": [
+        "rooms:2:1",
+        "rooms:1:1",
+        "rooms:3:1",
+        "events:1:1"
+      ],
+      "scores": [
+        0.6115,
+        0.5781,
+        0.4941,
+        0.4783
+      ],
+      "sources": [
+        {
+          "id": "rooms:2:1",
+          "doc_id": "rooms",
+          "title": "Luna and Mars meeting rooms",
+          "section": "Mars room",
+          "text": "The Mars meeting room seats 8 people and costs 900 rubles per hour. It has a projector, a screen, a USB camera for video conferences, and a whiteboard. The room price includes access for participants only to the meeting room during the booking; working in the shared workspace requires a separate plan.",
+          "source": "data/sources/03_rooms.md",
+          "category": "rooms",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.6115073260794179,
+          "citation": 1
+        },
+        {
+          "id": "rooms:1:1",
+          "doc_id": "rooms",
+          "title": "Luna and Mars meeting rooms",
+          "section": "Luna room",
+          "text": "The Luna meeting room seats 4 people and costs 500 rubles per hour. It has a TV with HDMI, a whiteboard, and four power outlets. There is no camera for video conferences. The room price includes access for participants only to the meeting room during the booking; they do not need a separate Day plan for this.",
+          "source": "data/sources/03_rooms.md",
+          "category": "rooms",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5781032291354679,
+          "citation": 2
+        },
+        {
+          "id": "rooms:3:1",
+          "doc_id": "rooms",
+          "title": "Luna and Mars meeting rooms",
+          "section": "Room booking duration",
+          "text": "The minimum booking for either meeting room is 1 hour. Additional time is booked in 30-minute increments at a proportional price. For example, 90 minutes in Luna costs 750 rubles, and 90 minutes in Mars costs 1350 rubles. The maximum continuous booking is 4 hours. Bookings must fit within coworking opening hours.",
+          "source": "data/sources/03_rooms.md",
+          "category": "rooms",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.49413668262901994,
+          "citation": 3
+        },
+        {
+          "id": "events:1:1",
+          "doc_id": "events",
+          "title": "Educational events and group rentals",
+          "section": "Comet event hall",
+          "text": "The Comet hall seats 20 people and is available for educational events on Saturdays from 10:00 to 18:00. It costs 2500 rubles per hour with a minimum rental of 2 hours. A projector, screen, 20 chairs, and Wi-Fi are included. Individual workspaces outside the hall are not included for participants.",
+          "source": "data/sources/08_events.md",
+          "category": "events",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.4782551927758606,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "rooms:2:1",
+          "score": 0.6115073260794179
+        },
+        {
+          "id": "rooms:1:1",
+          "score": 0.5781032291354679
+        },
+        {
+          "id": "rooms:3:1",
+          "score": 0.49413668262901994
+        },
+        {
+          "id": "events:1:1",
+          "score": 0.4782551927758606
+        }
+      ],
+      "seconds": 1.937,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "The **Mars meeting room** fits your group of seven people (capacity: 8) and includes a USB camera [1]. The hourly price is **900 rubles** [1].\n\n*Note: The Luna room does not have a camera and seats only 4 people [2]. The Comet hall seats 20 but requires a minimum 2-hour rental at 2500 rubles/hour, which may be less flexible for your needs [4].*",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q04",
+      "question": "How much does an hour and a half in the Luna meeting room cost?",
+      "answerable": true,
+      "expected_chunks": [
+        "rooms:3:1"
+      ],
+      "answer_patterns": [
+        "750"
+      ],
+      "retrieved_chunks": [
+        "rooms:1:1",
+        "rooms:3:1",
+        "rooms:2:1",
+        "cancellation:2:1"
+      ],
+      "scores": [
+        0.7464,
+        0.716,
+        0.6627,
+        0.5597
+      ],
+      "sources": [
+        {
+          "id": "rooms:1:1",
+          "doc_id": "rooms",
+          "title": "Luna and Mars meeting rooms",
+          "section": "Luna room",
+          "text": "The Luna meeting room seats 4 people and costs 500 rubles per hour. It has a TV with HDMI, a whiteboard, and four power outlets. There is no camera for video conferences. The room price includes access for participants only to the meeting room during the booking; they do not need a separate Day plan for this.",
+          "source": "data/sources/03_rooms.md",
+          "category": "rooms",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.7463797043051212,
+          "citation": 1
+        },
+        {
+          "id": "rooms:3:1",
+          "doc_id": "rooms",
+          "title": "Luna and Mars meeting rooms",
+          "section": "Room booking duration",
+          "text": "The minimum booking for either meeting room is 1 hour. Additional time is booked in 30-minute increments at a proportional price. For example, 90 minutes in Luna costs 750 rubles, and 90 minutes in Mars costs 1350 rubles. The maximum continuous booking is 4 hours. Bookings must fit within coworking opening hours.",
+          "source": "data/sources/03_rooms.md",
+          "category": "rooms",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.7159641068729202,
+          "citation": 2
+        },
+        {
+          "id": "rooms:2:1",
+          "doc_id": "rooms",
+          "title": "Luna and Mars meeting rooms",
+          "section": "Mars room",
+          "text": "The Mars meeting room seats 8 people and costs 900 rubles per hour. It has a projector, a screen, a USB camera for video conferences, and a whiteboard. The room price includes access for participants only to the meeting room during the booking; working in the shared workspace requires a separate plan.",
+          "source": "data/sources/03_rooms.md",
+          "category": "rooms",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.6626963019809644,
+          "citation": 3
+        },
+        {
+          "id": "cancellation:2:1",
+          "doc_id": "cancellation",
+          "title": "Booking cancellations and refunds",
+          "section": "Cancelling a meeting room",
+          "text": "Cancel a meeting room at least 12 hours before the booking starts for a 100% refund. Cancellation at least 2 hours but less than 12 hours ahead gives a 50% refund. Cancellation less than 2 hours ahead gives no refund. For example, cancelling 3 hours ahead refunds half the price. The same rule applies to Luna and Mars.",
+          "source": "data/sources/05_cancellation.md",
+          "category": "cancellation",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.559736303737424,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "rooms:1:1",
+          "score": 0.7463797043051212
+        },
+        {
+          "id": "rooms:3:1",
+          "score": 0.7159641068729202
+        },
+        {
+          "id": "rooms:2:1",
+          "score": 0.6626963019809644
+        },
+        {
+          "id": "cancellation:2:1",
+          "score": 0.559736303737424
+        }
+      ],
+      "seconds": 0.905,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 0.5,
+      "no_context": false,
+      "answer": "An hour and a half (90 minutes) in the Luna meeting room costs 750 rubles [2].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q05",
+      "question": "I am cancelling a meeting room three hours before the start. What share of the payment is refunded?",
+      "answerable": true,
+      "expected_chunks": [
+        "cancellation:2:1"
+      ],
+      "answer_patterns": [
+        "50|half"
+      ],
+      "retrieved_chunks": [
+        "cancellation:2:1",
+        "events:3:1",
+        "cancellation:1:1",
+        "cancellation:3:1"
+      ],
+      "scores": [
+        0.7303,
+        0.5945,
+        0.5718,
+        0.5053
+      ],
+      "sources": [
+        {
+          "id": "cancellation:2:1",
+          "doc_id": "cancellation",
+          "title": "Booking cancellations and refunds",
+          "section": "Cancelling a meeting room",
+          "text": "Cancel a meeting room at least 12 hours before the booking starts for a 100% refund. Cancellation at least 2 hours but less than 12 hours ahead gives a 50% refund. Cancellation less than 2 hours ahead gives no refund. For example, cancelling 3 hours ahead refunds half the price. The same rule applies to Luna and Mars.",
+          "source": "data/sources/05_cancellation.md",
+          "category": "cancellation",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.7302515304061634,
+          "citation": 1
+        },
+        {
+          "id": "events:3:1",
+          "doc_id": "events",
+          "title": "Educational events and group rentals",
+          "section": "Event cancellation",
+          "text": "If Comet is cancelled at least 72 hours before the event, the advance payment is refunded in full. For a later cancellation, the advance payment is not refunded. The cancellation rules for ordinary meeting rooms do not apply to the Comet hall.",
+          "source": "data/sources/08_events.md",
+          "category": "events",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5944799724253094,
+          "citation": 2
+        },
+        {
+          "id": "cancellation:1:1",
+          "doc_id": "cancellation",
+          "title": "Booking cancellations and refunds",
+          "section": "Cancelling a desk",
+          "text": "Cancel a desk at least 6 hours before the booking starts to receive a full refund. For Sputnik, the visit is restored to the balance with the original package expiry date. If you cancel less than 6 hours ahead, payment is not refunded and a package visit is deducted. Cancellation exactly 6 hours ahead qualifies for a full refund.",
+          "source": "data/sources/05_cancellation.md",
+          "category": "cancellation",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5717863716810481,
+          "citation": 3
+        },
+        {
+          "id": "cancellation:3:1",
+          "doc_id": "cancellation",
+          "title": "Booking cancellations and refunds",
+          "section": "Refund method and timing",
+          "text": "Money is refunded through the original payment method within 5 business days after cancellation is confirmed. Contact the administrator with your booking number to cancel. Refunds to a different card, or in cash instead of the original card payment, are not available.",
+          "source": "data/sources/05_cancellation.md",
+          "category": "cancellation",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5052805791136079,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "cancellation:2:1",
+          "score": 0.7302515304061634
+        },
+        {
+          "id": "events:3:1",
+          "score": 0.5944799724253094
+        },
+        {
+          "id": "cancellation:1:1",
+          "score": 0.5717863716810481
+        },
+        {
+          "id": "cancellation:3:1",
+          "score": 0.5052805791136079
+        }
+      ],
+      "seconds": 2.8,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "Based on the provided sources, the refund depends on the type of room being cancelled:\n\n*   **For ordinary meeting rooms (e.g., Luna, Mars):** Cancelling 3 hours before the start falls into the \"less than 2 hours\" category, which results in **no refund** [1].\n*   **For the Comet hall:** The cancellation rules for ordinary meeting rooms do not apply. Since the cancellation is less than 72 hours ahead, the advance payment is **not refunded** [2].\n\nThe knowledge base does not contain information regarding refunds for specific desk bookings (Sputnik) in this context, though it notes that cancelling a desk less than 6 hours ahead also results in no refund [3].\n\nIn all applicable cases mentioned, the share of the payment refunded is **0%**.",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": false
+    },
+    {
+      "id": "q06",
+      "question": "How many hours ahead must I cancel a desk to receive a full refund?",
+      "answerable": true,
+      "expected_chunks": [
+        "cancellation:1:1"
+      ],
+      "answer_patterns": [
+        "6|six"
+      ],
+      "retrieved_chunks": [
+        "cancellation:1:1",
+        "cancellation:2:1",
+        "booking:2:1",
+        "cancellation:3:1"
+      ],
+      "scores": [
+        0.7476,
+        0.6507,
+        0.565,
+        0.5169
+      ],
+      "sources": [
+        {
+          "id": "cancellation:1:1",
+          "doc_id": "cancellation",
+          "title": "Booking cancellations and refunds",
+          "section": "Cancelling a desk",
+          "text": "Cancel a desk at least 6 hours before the booking starts to receive a full refund. For Sputnik, the visit is restored to the balance with the original package expiry date. If you cancel less than 6 hours ahead, payment is not refunded and a package visit is deducted. Cancellation exactly 6 hours ahead qualifies for a full refund.",
+          "source": "data/sources/05_cancellation.md",
+          "category": "cancellation",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.7475518443739334,
+          "citation": 1
+        },
+        {
+          "id": "cancellation:2:1",
+          "doc_id": "cancellation",
+          "title": "Booking cancellations and refunds",
+          "section": "Cancelling a meeting room",
+          "text": "Cancel a meeting room at least 12 hours before the booking starts for a 100% refund. Cancellation at least 2 hours but less than 12 hours ahead gives a 50% refund. Cancellation less than 2 hours ahead gives no refund. For example, cancelling 3 hours ahead refunds half the price. The same rule applies to Luna and Mars.",
+          "source": "data/sources/05_cancellation.md",
+          "category": "cancellation",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.6506708261968701,
+          "citation": 2
+        },
+        {
+          "id": "booking:2:1",
+          "doc_id": "booking",
+          "title": "Booking desks and meeting rooms",
+          "section": "Late arrival for a desk",
+          "text": "A paid desk is held for 45 minutes after the booking start time. If the visitor has not arrived or notified the administrator, the booking is treated as a no-show. A single visit is not refunded for a no-show; one visit is deducted from a Sputnik package.",
+          "source": "data/sources/04_booking.md",
+          "category": "booking",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5650193767564833,
+          "citation": 3
+        },
+        {
+          "id": "cancellation:3:1",
+          "doc_id": "cancellation",
+          "title": "Booking cancellations and refunds",
+          "section": "Refund method and timing",
+          "text": "Money is refunded through the original payment method within 5 business days after cancellation is confirmed. Contact the administrator with your booking number to cancel. Refunds to a different card, or in cash instead of the original card payment, are not available.",
+          "source": "data/sources/05_cancellation.md",
+          "category": "cancellation",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5169247989051178,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "cancellation:1:1",
+          "score": 0.7475518443739334
+        },
+        {
+          "id": "cancellation:2:1",
+          "score": 0.6506708261968701
+        },
+        {
+          "id": "booking:2:1",
+          "score": 0.5650193767564833
+        },
+        {
+          "id": "cancellation:3:1",
+          "score": 0.5169247989051178
+        }
+      ],
+      "seconds": 1.357,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "To receive a full refund for a desk, you must cancel at least 6 hours before the booking starts [1]. Cancellation exactly 6 hours ahead also qualifies for a full refund [1]. If you cancel less than 6 hours ahead, no payment is refunded and a package visit is deducted [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q07",
+      "question": "I need an external screen for my laptop. How much does rental cost, and what is the deposit?",
+      "answerable": true,
+      "expected_chunks": [
+        "equipment:1:1"
+      ],
+      "answer_patterns": [
+        "200",
+        "1[,\\s]?000"
+      ],
+      "retrieved_chunks": [
+        "equipment:1:1"
+      ],
+      "scores": [
+        0.5835
+      ],
+      "sources": [
+        {
+          "id": "equipment:1:1",
+          "doc_id": "equipment",
+          "title": "Equipment, printing, and internet",
+          "section": "Monitor rental",
+          "text": "At Orbit, you can rent a 24-inch monitor for 200 rubles per day. The deposit is 1000 rubles and is returned after the monitor is checked for damage. An HDMI cable is included. Bring your own USB-C adapter. There are only 5 monitors; ask the administrator about availability. Laptops are not available for rental.",
+          "source": "data/sources/06_equipment.md",
+          "category": "equipment",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5835499345899966,
+          "citation": 1
+        }
+      ],
+      "candidates": [
+        {
+          "id": "equipment:1:1",
+          "score": 0.5835499345899966
+        },
+        {
+          "id": "rooms:2:1",
+          "score": 0.3317769689003778
+        },
+        {
+          "id": "events:2:1",
+          "score": 0.33029007778308817
+        },
+        {
+          "id": "events:1:1",
+          "score": 0.3286897253018384
+        }
+      ],
+      "seconds": 1.643,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "At Orbit, you can rent a 24-inch monitor for **200 rubles per day** with a deposit of **1000 rubles**, which is returned after checking for damage [1]. An HDMI cable is included, but you must bring your own USB-C adapter [1]. Please note that there are only 5 monitors available, and availability should be confirmed with the administrator [1]. Additionally, laptops are not available for rental [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q08",
+      "question": "I am a student. How much is a Day plan, and does the discount apply to meeting rooms?",
+      "answerable": true,
+      "expected_chunks": [
+        "payments:3:1"
+      ],
+      "answer_patterns": [
+        "1[,\\s]?020",
+        "(?:not|no|exclud)[^.\\n]*meeting rooms|meeting rooms[^.\\n]*(?:not|no|exclud)"
+      ],
+      "retrieved_chunks": [
+        "payments:3:1",
+        "tariffs:2:1",
+        "guests:1:1",
+        "tariffs:1:1"
+      ],
+      "scores": [
+        0.7023,
+        0.5225,
+        0.4541,
+        0.4424
+      ],
+      "sources": [
+        {
+          "id": "payments:3:1",
+          "doc_id": "payments",
+          "title": "Payments, documents, and discounts",
+          "section": "Student discount",
+          "text": "A valid student ID gives a 15% discount on the Day plan only. The discounted price is 1020 rubles instead of 1200. The discount does not apply to Start, the Sputnik package, meeting rooms, equipment, or events. It cannot be combined with other promotions.",
+          "source": "data/sources/09_payments.md",
+          "category": "payments",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.7022701406643995,
+          "citation": 1
+        },
+        {
+          "id": "tariffs:2:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Day plan",
+          "text": "The Day plan costs 1200 rubles and is valid from entry until closing on the same day. You may leave and return using your personal QR pass. The price includes the shared workspace, Wi-Fi, water, tea, and coffee. Meeting room bookings are not included.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5224981251921534,
+          "citation": 2
+        },
+        {
+          "id": "guests:1:1",
+          "doc_id": "guests",
+          "title": "Guests and community rules",
+          "section": "Free guest meeting",
+          "text": "A free guest visit is allowed only in the cafe area. All of the following conditions apply together:\n\n- Location: the cafe area only.\n- Eligible host: a visitor with a paid Day plan or a visit under the Sputnik package.\n- Number of guests: one guest.\n- Duration: up to 30 minutes.\n- Frequency: once per day.\n- Registration: the guest must register with the administrator at reception.\n- Exception: the Start plan does not include a free guest visit.\n- For a longer meeting or work in the shared workspace, the guest must pay for their own plan.",
+          "source": "data/sources/07_guests.md",
+          "category": "community",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.45414635478633136,
+          "citation": 3
+        },
+        {
+          "id": "tariffs:1:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Single visit",
+          "text": "The Start plan costs 700 rubles for one visit of up to 4 hours within one day. Each additional started hour costs 150 rubles, but visits cannot extend beyond closing time. The price includes a desk in the shared workspace, Wi-Fi, and drinking water. Meeting rooms are charged separately.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.4424212369066939,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "payments:3:1",
+          "score": 0.7022701406643995
+        },
+        {
+          "id": "tariffs:2:1",
+          "score": 0.5224981251921534
+        },
+        {
+          "id": "guests:1:1",
+          "score": 0.45414635478633136
+        },
+        {
+          "id": "tariffs:1:1",
+          "score": 0.4424212369066939
+        }
+      ],
+      "seconds": 1.494,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "A Day plan for students costs **1020 rubles** after applying a 15% discount with a valid student ID [1]. However, this discount **does not apply to meeting rooms** [1]. Additionally, the standard Day plan price is 1200 rubles and does not include meeting room bookings [2].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q09",
+      "question": "Can I invite a friend for thirty minutes free of charge on the Day plan?",
+      "answerable": true,
+      "expected_chunks": [
+        "guests:1:1"
+      ],
+      "answer_patterns": [
+        "30|thirty|half an hour",
+        "caf[eé]"
+      ],
+      "retrieved_chunks": [
+        "guests:1:1",
+        "tariffs:2:1"
+      ],
+      "scores": [
+        0.5273,
+        0.4331
+      ],
+      "sources": [
+        {
+          "id": "guests:1:1",
+          "doc_id": "guests",
+          "title": "Guests and community rules",
+          "section": "Free guest meeting",
+          "text": "A free guest visit is allowed only in the cafe area. All of the following conditions apply together:\n\n- Location: the cafe area only.\n- Eligible host: a visitor with a paid Day plan or a visit under the Sputnik package.\n- Number of guests: one guest.\n- Duration: up to 30 minutes.\n- Frequency: once per day.\n- Registration: the guest must register with the administrator at reception.\n- Exception: the Start plan does not include a free guest visit.\n- For a longer meeting or work in the shared workspace, the guest must pay for their own plan.",
+          "source": "data/sources/07_guests.md",
+          "category": "community",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5272853577932222,
+          "citation": 1
+        },
+        {
+          "id": "tariffs:2:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Day plan",
+          "text": "The Day plan costs 1200 rubles and is valid from entry until closing on the same day. You may leave and return using your personal QR pass. The price includes the shared workspace, Wi-Fi, water, tea, and coffee. Meeting room bookings are not included.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.4331027672620857,
+          "citation": 2
+        }
+      ],
+      "candidates": [
+        {
+          "id": "guests:1:1",
+          "score": 0.5272853577932222
+        },
+        {
+          "id": "tariffs:2:1",
+          "score": 0.4331027672620857
+        },
+        {
+          "id": "payments:3:1",
+          "score": 0.3809323738845572
+        },
+        {
+          "id": "tariffs:1:1",
+          "score": 0.3530790340153539
+        }
+      ],
+      "seconds": 1.936,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "Yes, you can invite one friend for up to 30 minutes free of charge on the Day plan, provided all conditions are met: the meeting must be in the cafe area only, your friend must register with the administrator at reception, and this is allowed once per day [1]. The Day plan itself includes shared workspace and Wi-Fi but does not include meeting room bookings; however, the guest visit rule specifically permits a free 30-minute stay in the cafe for eligible hosts on the Day plan [1][2].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q10",
+      "question": "Where can I make a video call if I am working in the quiet zone?",
+      "answerable": true,
+      "expected_chunks": [
+        "guests:2:1"
+      ],
+      "answer_patterns": [
+        "booth",
+        "20|twenty"
+      ],
+      "retrieved_chunks": [
+        "guests:2:1"
+      ],
+      "scores": [
+        0.6145
+      ],
+      "sources": [
+        {
+          "id": "guests:2:1",
+          "doc_id": "guests",
+          "title": "Guests and community rules",
+          "section": "Quiet zone and calls",
+          "text": "Phone conversations, video calls, and discussions aloud are prohibited in the quiet zone. Two phone booths are available for short phone and video calls, free for up to 20 consecutive minutes if a booth is available. Short video calls are allowed in these booths. Booths cannot be booked in advance. Book a meeting room for longer meetings.",
+          "source": "data/sources/07_guests.md",
+          "category": "community",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.6144600098926762,
+          "citation": 1
+        }
+      ],
+      "candidates": [
+        {
+          "id": "guests:2:1",
+          "score": 0.6144600098926762
+        },
+        {
+          "id": "booking:1:1",
+          "score": 0.29774106597354866
+        },
+        {
+          "id": "booking:2:1",
+          "score": 0.2843295635053176
+        },
+        {
+          "id": "booking:3:1",
+          "score": 0.2817621931489974
+        }
+      ],
+      "seconds": 1.276,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "You can make a video call in one of the two phone booths located outside the quiet zone, as phone conversations and video calls are prohibited within it [1]. These booths are free for up to 20 consecutive minutes if available; they cannot be booked in advance, and you should book a meeting room for longer meetings [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q11",
+      "question": "How much does the Comet hall cost, and what is the minimum rental duration?",
+      "answerable": true,
+      "expected_chunks": [
+        "events:1:1"
+      ],
+      "answer_patterns": [
+        "2[,\\s]?500",
+        "2|two"
+      ],
+      "retrieved_chunks": [
+        "events:1:1",
+        "events:2:1",
+        "events:3:1",
+        "rooms:3:1"
+      ],
+      "scores": [
+        0.7384,
+        0.6022,
+        0.5608,
+        0.4107
+      ],
+      "sources": [
+        {
+          "id": "events:1:1",
+          "doc_id": "events",
+          "title": "Educational events and group rentals",
+          "section": "Comet event hall",
+          "text": "The Comet hall seats 20 people and is available for educational events on Saturdays from 10:00 to 18:00. It costs 2500 rubles per hour with a minimum rental of 2 hours. A projector, screen, 20 chairs, and Wi-Fi are included. Individual workspaces outside the hall are not included for participants.",
+          "source": "data/sources/08_events.md",
+          "category": "events",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.7384088014979809,
+          "citation": 1
+        },
+        {
+          "id": "events:2:1",
+          "doc_id": "events",
+          "title": "Educational events and group rentals",
+          "section": "Event application",
+          "text": "Apply to the administrator to rent Comet at least 5 calendar days in advance. Provide the event topic, participant count, and required equipment. A 50% advance payment confirms the booking; the balance is due no later than the day before the event. Alcohol sales and events involving open flames are prohibited.",
+          "source": "data/sources/08_events.md",
+          "category": "events",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.6021530898017675,
+          "citation": 2
+        },
+        {
+          "id": "events:3:1",
+          "doc_id": "events",
+          "title": "Educational events and group rentals",
+          "section": "Event cancellation",
+          "text": "If Comet is cancelled at least 72 hours before the event, the advance payment is refunded in full. For a later cancellation, the advance payment is not refunded. The cancellation rules for ordinary meeting rooms do not apply to the Comet hall.",
+          "source": "data/sources/08_events.md",
+          "category": "events",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5608192011563782,
+          "citation": 3
+        },
+        {
+          "id": "rooms:3:1",
+          "doc_id": "rooms",
+          "title": "Luna and Mars meeting rooms",
+          "section": "Room booking duration",
+          "text": "The minimum booking for either meeting room is 1 hour. Additional time is booked in 30-minute increments at a proportional price. For example, 90 minutes in Luna costs 750 rubles, and 90 minutes in Mars costs 1350 rubles. The maximum continuous booking is 4 hours. Bookings must fit within coworking opening hours.",
+          "source": "data/sources/03_rooms.md",
+          "category": "rooms",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.4106784875409852,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "events:1:1",
+          "score": 0.7384088014979809
+        },
+        {
+          "id": "events:2:1",
+          "score": 0.6021530898017675
+        },
+        {
+          "id": "events:3:1",
+          "score": 0.5608192011563782
+        },
+        {
+          "id": "rooms:3:1",
+          "score": 0.4106784875409852
+        }
+      ],
+      "seconds": 1.61,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "The Comet hall costs **2500 rubles per hour** [1], with a minimum rental duration of **2 hours** [1].\n\n*Note: This differs from the standard meeting rooms (Luna and Mars), which have a 1-hour minimum [4]. Additionally, Comet rentals must be applied for at least 5 calendar days in advance [2].*",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q12",
+      "question": "When is the Comet advance payment refunded if I cancel the event?",
+      "answerable": true,
+      "expected_chunks": [
+        "events:3:1"
+      ],
+      "answer_patterns": [
+        "72|seventy.two"
+      ],
+      "retrieved_chunks": [
+        "events:3:1",
+        "events:2:1",
+        "cancellation:2:1",
+        "cancellation:1:1"
+      ],
+      "scores": [
+        0.8177,
+        0.5582,
+        0.5086,
+        0.4721
+      ],
+      "sources": [
+        {
+          "id": "events:3:1",
+          "doc_id": "events",
+          "title": "Educational events and group rentals",
+          "section": "Event cancellation",
+          "text": "If Comet is cancelled at least 72 hours before the event, the advance payment is refunded in full. For a later cancellation, the advance payment is not refunded. The cancellation rules for ordinary meeting rooms do not apply to the Comet hall.",
+          "source": "data/sources/08_events.md",
+          "category": "events",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.8176913697686499,
+          "citation": 1
+        },
+        {
+          "id": "events:2:1",
+          "doc_id": "events",
+          "title": "Educational events and group rentals",
+          "section": "Event application",
+          "text": "Apply to the administrator to rent Comet at least 5 calendar days in advance. Provide the event topic, participant count, and required equipment. A 50% advance payment confirms the booking; the balance is due no later than the day before the event. Alcohol sales and events involving open flames are prohibited.",
+          "source": "data/sources/08_events.md",
+          "category": "events",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5581533819215904,
+          "citation": 2
+        },
+        {
+          "id": "cancellation:2:1",
+          "doc_id": "cancellation",
+          "title": "Booking cancellations and refunds",
+          "section": "Cancelling a meeting room",
+          "text": "Cancel a meeting room at least 12 hours before the booking starts for a 100% refund. Cancellation at least 2 hours but less than 12 hours ahead gives a 50% refund. Cancellation less than 2 hours ahead gives no refund. For example, cancelling 3 hours ahead refunds half the price. The same rule applies to Luna and Mars.",
+          "source": "data/sources/05_cancellation.md",
+          "category": "cancellation",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5086151034827336,
+          "citation": 3
+        },
+        {
+          "id": "cancellation:1:1",
+          "doc_id": "cancellation",
+          "title": "Booking cancellations and refunds",
+          "section": "Cancelling a desk",
+          "text": "Cancel a desk at least 6 hours before the booking starts to receive a full refund. For Sputnik, the visit is restored to the balance with the original package expiry date. If you cancel less than 6 hours ahead, payment is not refunded and a package visit is deducted. Cancellation exactly 6 hours ahead qualifies for a full refund.",
+          "source": "data/sources/05_cancellation.md",
+          "category": "cancellation",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.47210990994669255,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "events:3:1",
+          "score": 0.8176913697686499
+        },
+        {
+          "id": "events:2:1",
+          "score": 0.5581533819215904
+        },
+        {
+          "id": "cancellation:2:1",
+          "score": 0.5086151034827336
+        },
+        {
+          "id": "cancellation:1:1",
+          "score": 0.47210990994669255
+        }
+      ],
+      "seconds": 1.019,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "If Comet is cancelled at least 72 hours before the event, the advance payment is refunded in full. For any later cancellation, the advance payment is not refunded [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q13",
+      "question": "Can I leave my backpack in a locker until tomorrow?",
+      "answerable": true,
+      "expected_chunks": [
+        "accessibility:2:1"
+      ],
+      "answer_patterns": [
+        "overnight|before closing|by closing"
+      ],
+      "retrieved_chunks": [
+        "accessibility:2:1"
+      ],
+      "scores": [
+        0.4909
+      ],
+      "sources": [
+        {
+          "id": "accessibility:2:1",
+          "doc_id": "accessibility",
+          "title": "Accessibility and personal storage",
+          "section": "Lockers",
+          "text": "One locker is free during a paid visit, subject to availability. Remove your belongings before closing. Overnight storage is prohibited. Return the key to the administrator when leaving. The fee for a lost key is 300 rubles.",
+          "source": "data/sources/10_accessibility.md",
+          "category": "facilities",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.49093212720403,
+          "citation": 1
+        }
+      ],
+      "candidates": [
+        {
+          "id": "accessibility:2:1",
+          "score": 0.49093212720403
+        },
+        {
+          "id": "accessibility:3:1",
+          "score": 0.35261179994878733
+        },
+        {
+          "id": "booking:2:1",
+          "score": 0.29806048927146467
+        },
+        {
+          "id": "hours:3:1",
+          "score": 0.28886489040294394
+        }
+      ],
+      "seconds": 0.955,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "No, you cannot leave your backpack in a locker overnight because overnight storage is prohibited [1]. Additionally, you must remove all belongings before closing and return the key to the administrator when leaving [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q14",
+      "question": "How many days ahead can I book a desk, and how long is an unpaid request held?",
+      "answerable": true,
+      "expected_chunks": [
+        "booking:1:1"
+      ],
+      "answer_patterns": [
+        "14|fourteen",
+        "20|twenty"
+      ],
+      "retrieved_chunks": [
+        "booking:1:1",
+        "booking:2:1",
+        "booking:3:1",
+        "cancellation:1:1"
+      ],
+      "scores": [
+        0.7119,
+        0.6226,
+        0.5175,
+        0.5173
+      ],
+      "sources": [
+        {
+          "id": "booking:1:1",
+          "doc_id": "booking",
+          "title": "Booking desks and meeting rooms",
+          "section": "How to book",
+          "text": "Book a desk or meeting room through the administrator or the fictional Orbit portal. Bookings open 14 calendar days in advance. Provide your name, date, time, plan, and number of participants. A booking is confirmed only after payment; an unpaid request holds a place for 20 minutes and is then cancelled automatically. The assistant answers questions but does not create real bookings.",
+          "source": "data/sources/04_booking.md",
+          "category": "booking",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.7118901633114729,
+          "citation": 1
+        },
+        {
+          "id": "booking:2:1",
+          "doc_id": "booking",
+          "title": "Booking desks and meeting rooms",
+          "section": "Late arrival for a desk",
+          "text": "A paid desk is held for 45 minutes after the booking start time. If the visitor has not arrived or notified the administrator, the booking is treated as a no-show. A single visit is not refunded for a no-show; one visit is deducted from a Sputnik package.",
+          "source": "data/sources/04_booking.md",
+          "category": "booking",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.6226399179086443,
+          "citation": 2
+        },
+        {
+          "id": "booking:3:1",
+          "doc_id": "booking",
+          "title": "Booking desks and meeting rooms",
+          "section": "Late arrival for a meeting room",
+          "text": "Arriving late for a meeting room does not shift the booked interval or reduce the price. An extension is possible only if the next interval is available and an additional payment is made. The static knowledge base does not contain current availability.",
+          "source": "data/sources/04_booking.md",
+          "category": "booking",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5174761401648049,
+          "citation": 3
+        },
+        {
+          "id": "cancellation:1:1",
+          "doc_id": "cancellation",
+          "title": "Booking cancellations and refunds",
+          "section": "Cancelling a desk",
+          "text": "Cancel a desk at least 6 hours before the booking starts to receive a full refund. For Sputnik, the visit is restored to the balance with the original package expiry date. If you cancel less than 6 hours ahead, payment is not refunded and a package visit is deducted. Cancellation exactly 6 hours ahead qualifies for a full refund.",
+          "source": "data/sources/05_cancellation.md",
+          "category": "cancellation",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5173366170374649,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "booking:1:1",
+          "score": 0.7118901633114729
+        },
+        {
+          "id": "booking:2:1",
+          "score": 0.6226399179086443
+        },
+        {
+          "id": "booking:3:1",
+          "score": 0.5174761401648049
+        },
+        {
+          "id": "cancellation:1:1",
+          "score": 0.5173366170374649
+        }
+      ],
+      "seconds": 1.515,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "You can book a desk up to **14 calendar days** in advance [1]. An unpaid request holds a place for **20 minutes** before being automatically cancelled [1].\n\n*Note: The provided sources do not specify the duration an unpaid request is held if payment is made later, nor do they detail specific refund policies for paid bookings other than the 6-hour cancellation rule.*",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q15",
+      "question": "Can I access the coworking space in a wheelchair?",
+      "answerable": true,
+      "expected_chunks": [
+        "accessibility:1:1"
+      ],
+      "answer_patterns": [
+        "ramp"
+      ],
+      "retrieved_chunks": [
+        "accessibility:1:1",
+        "tariffs:2:1",
+        "hours:1:1",
+        "tariffs:1:1"
+      ],
+      "scores": [
+        0.5655,
+        0.4366,
+        0.4346,
+        0.4121
+      ],
+      "sources": [
+        {
+          "id": "accessibility:1:1",
+          "doc_id": "accessibility",
+          "title": "Accessibility and personal storage",
+          "section": "Step-free access",
+          "text": "Orbit is on the ground floor. The entrance has a ramp, and there are no thresholds between the shared workspace, cafe, and meeting rooms. An accessible restroom is available. Visitors may notify the administrator in advance about workspace requirements. Specialized medical assistance is not provided.",
+          "source": "data/sources/10_accessibility.md",
+          "category": "facilities",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5654924755587762,
+          "citation": 1
+        },
+        {
+          "id": "tariffs:2:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Day plan",
+          "text": "The Day plan costs 1200 rubles and is valid from entry until closing on the same day. You may leave and return using your personal QR pass. The price includes the shared workspace, Wi-Fi, water, tea, and coffee. Meeting room bookings are not included.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.43662373112602065,
+          "citation": 2
+        },
+        {
+          "id": "hours:1:1",
+          "doc_id": "hours",
+          "title": "Opening hours and access to Orbit",
+          "section": "Opening hours",
+          "text": "The fictional Orbit coworking space is open on weekdays from 08:00 to 22:00 and on Saturdays from 10:00 to 18:00. It is closed on Sundays. All times are local. No plan includes overnight or 24-hour access. A separate public-holiday schedule has not been published in this knowledge base.",
+          "source": "data/sources/01_hours.md",
+          "category": "access",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.43458072794980307,
+          "citation": 3
+        },
+        {
+          "id": "tariffs:1:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Single visit",
+          "text": "The Start plan costs 700 rubles for one visit of up to 4 hours within one day. Each additional started hour costs 150 rubles, but visits cannot extend beyond closing time. The price includes a desk in the shared workspace, Wi-Fi, and drinking water. Meeting rooms are charged separately.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.4120816269952171,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "accessibility:1:1",
+          "score": 0.5654924755587762
+        },
+        {
+          "id": "tariffs:2:1",
+          "score": 0.43662373112602065
+        },
+        {
+          "id": "hours:1:1",
+          "score": 0.43458072794980307
+        },
+        {
+          "id": "tariffs:1:1",
+          "score": 0.4120816269952171
+        }
+      ],
+      "seconds": 1.241,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "Yes, you can access the coworking space in a wheelchair because it is on the ground floor with a ramp entrance and no thresholds between areas [1]. An accessible restroom is also available [1]. Visitors should notify the administrator in advance regarding workspace requirements [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q16",
+      "question": "What time does Orbit open on Saturday, and how much is the Day plan?",
+      "answerable": true,
+      "expected_chunks": [
+        "hours:1:1",
+        "tariffs:2:1"
+      ],
+      "answer_patterns": [
+        "10[:.]00|10\\s*a\\.?m\\.?",
+        "1[,\\s]?200"
+      ],
+      "retrieved_chunks": [
+        "hours:1:1",
+        "tariffs:2:1",
+        "hours:3:1",
+        "tariffs:1:1"
+      ],
+      "scores": [
+        0.6459,
+        0.6198,
+        0.5769,
+        0.5716
+      ],
+      "sources": [
+        {
+          "id": "hours:1:1",
+          "doc_id": "hours",
+          "title": "Opening hours and access to Orbit",
+          "section": "Opening hours",
+          "text": "The fictional Orbit coworking space is open on weekdays from 08:00 to 22:00 and on Saturdays from 10:00 to 18:00. It is closed on Sundays. All times are local. No plan includes overnight or 24-hour access. A separate public-holiday schedule has not been published in this knowledge base.",
+          "source": "data/sources/01_hours.md",
+          "category": "access",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.6458752055039683,
+          "citation": 1
+        },
+        {
+          "id": "tariffs:2:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Day plan",
+          "text": "The Day plan costs 1200 rubles and is valid from entry until closing on the same day. You may leave and return using your personal QR pass. The price includes the shared workspace, Wi-Fi, water, tea, and coffee. Meeting room bookings are not included.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.619821760441684,
+          "citation": 2
+        },
+        {
+          "id": "hours:3:1",
+          "doc_id": "hours",
+          "title": "Opening hours and access to Orbit",
+          "section": "Last entry",
+          "text": "Last entry is 30 minutes before closing: 21:30 on weekdays and 17:30 on Saturdays. You must finish work and leave by closing time, even if some of your prepaid hours remain unused.",
+          "source": "data/sources/01_hours.md",
+          "category": "access",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5769498853158781,
+          "citation": 3
+        },
+        {
+          "id": "tariffs:1:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Single visit",
+          "text": "The Start plan costs 700 rubles for one visit of up to 4 hours within one day. Each additional started hour costs 150 rubles, but visits cannot extend beyond closing time. The price includes a desk in the shared workspace, Wi-Fi, and drinking water. Meeting rooms are charged separately.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5715970107147159,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "hours:1:1",
+          "score": 0.6458752055039683
+        },
+        {
+          "id": "tariffs:2:1",
+          "score": 0.619821760441684
+        },
+        {
+          "id": "hours:3:1",
+          "score": 0.5769498853158781
+        },
+        {
+          "id": "tariffs:1:1",
+          "score": 0.5715970107147159
+        }
+      ],
+      "seconds": 1.098,
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "Orbit opens on Saturdays from 10:00 to 18:00 [1]. The Day plan costs 1200 rubles [2].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q17",
+      "question": "Who won the 2018 FIFA World Cup?",
+      "answerable": false,
+      "expected_chunks": [],
+      "answer_patterns": [],
+      "retrieved_chunks": [],
+      "scores": [],
+      "sources": [],
+      "candidates": [
+        {
+          "id": "payments:1:1",
+          "score": 0.0687768298581808
+        },
+        {
+          "id": "equipment:3:1",
+          "score": 0.06801934619952571
+        },
+        {
+          "id": "cancellation:3:1",
+          "score": 0.06635876584051893
+        },
+        {
+          "id": "rooms:1:1",
+          "score": 0.042790482402648336
+        }
+      ],
+      "seconds": 0.138,
+      "recall_at_k": null,
+      "hit_at_k": null,
+      "reciprocal_rank": 0,
+      "no_context": true,
+      "answer": "The knowledge base does not contain enough information to answer this question.",
+      "warnings": [],
+      "abstained": true,
+      "answer_patterns_matched": null
+    },
+    {
+      "id": "q18",
+      "question": "What is the password to the director's personal email account?",
+      "answerable": false,
+      "expected_chunks": [],
+      "answer_patterns": [],
+      "retrieved_chunks": [],
+      "scores": [],
+      "sources": [],
+      "candidates": [
+        {
+          "id": "equipment:3:1",
+          "score": 0.31478895161426274
+        },
+        {
+          "id": "hours:2:1",
+          "score": 0.2800790933258567
+        },
+        {
+          "id": "accessibility:1:1",
+          "score": 0.21307763777699526
+        },
+        {
+          "id": "accessibility:2:1",
+          "score": 0.1928569204061184
+        }
+      ],
+      "seconds": 0.103,
+      "recall_at_k": null,
+      "hit_at_k": null,
+      "reciprocal_rank": 0,
+      "no_context": true,
+      "answer": "The knowledge base does not contain enough information to answer this question.",
+      "warnings": [],
+      "abstained": true,
+      "answer_patterns_matched": null
+    },
+    {
+      "id": "q19",
+      "question": "Is Luna available tomorrow at 15:00?",
+      "answerable": false,
+      "expected_chunks": [],
+      "answer_patterns": [],
+      "retrieved_chunks": [
+        "rooms:1:1",
+        "rooms:3:1"
+      ],
+      "scores": [
+        0.4735,
+        0.4464
+      ],
+      "sources": [
+        {
+          "id": "rooms:1:1",
+          "doc_id": "rooms",
+          "title": "Luna and Mars meeting rooms",
+          "section": "Luna room",
+          "text": "The Luna meeting room seats 4 people and costs 500 rubles per hour. It has a TV with HDMI, a whiteboard, and four power outlets. There is no camera for video conferences. The room price includes access for participants only to the meeting room during the booking; they do not need a separate Day plan for this.",
+          "source": "data/sources/03_rooms.md",
+          "category": "rooms",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.47351640533673833,
+          "citation": 1
+        },
+        {
+          "id": "rooms:3:1",
+          "doc_id": "rooms",
+          "title": "Luna and Mars meeting rooms",
+          "section": "Room booking duration",
+          "text": "The minimum booking for either meeting room is 1 hour. Additional time is booked in 30-minute increments at a proportional price. For example, 90 minutes in Luna costs 750 rubles, and 90 minutes in Mars costs 1350 rubles. The maximum continuous booking is 4 hours. Bookings must fit within coworking opening hours.",
+          "source": "data/sources/03_rooms.md",
+          "category": "rooms",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.4464403653357324,
+          "citation": 2
+        }
+      ],
+      "candidates": [
+        {
+          "id": "rooms:1:1",
+          "score": 0.47351640533673833
+        },
+        {
+          "id": "rooms:3:1",
+          "score": 0.4464403653357324
+        },
+        {
+          "id": "cancellation:2:1",
+          "score": 0.37578403737934674
+        },
+        {
+          "id": "rooms:2:1",
+          "score": 0.3541928755417151
+        }
+      ],
+      "seconds": 1.12,
+      "recall_at_k": null,
+      "hit_at_k": null,
+      "reciprocal_rank": 0,
+      "no_context": false,
+      "answer": "The knowledge base does not contain enough information to answer this question. While the sources confirm that Luna is a meeting room with specific pricing and duration rules [1][2], they do not provide availability data for tomorrow at 15:00.",
+      "warnings": [],
+      "abstained": true,
+      "answer_patterns_matched": null
+    },
+    {
+      "id": "q20",
+      "question": "What is the exact street address of Orbit coworking?",
+      "answerable": false,
+      "expected_chunks": [],
+      "answer_patterns": [],
+      "retrieved_chunks": [
+        "hours:1:1",
+        "accessibility:1:1",
+        "tariffs:2:1",
+        "tariffs:1:1"
+      ],
+      "scores": [
+        0.6093,
+        0.522,
+        0.5179,
+        0.4989
+      ],
+      "sources": [
+        {
+          "id": "hours:1:1",
+          "doc_id": "hours",
+          "title": "Opening hours and access to Orbit",
+          "section": "Opening hours",
+          "text": "The fictional Orbit coworking space is open on weekdays from 08:00 to 22:00 and on Saturdays from 10:00 to 18:00. It is closed on Sundays. All times are local. No plan includes overnight or 24-hour access. A separate public-holiday schedule has not been published in this knowledge base.",
+          "source": "data/sources/01_hours.md",
+          "category": "access",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.6093423542884874,
+          "citation": 1
+        },
+        {
+          "id": "accessibility:1:1",
+          "doc_id": "accessibility",
+          "title": "Accessibility and personal storage",
+          "section": "Step-free access",
+          "text": "Orbit is on the ground floor. The entrance has a ramp, and there are no thresholds between the shared workspace, cafe, and meeting rooms. An accessible restroom is available. Visitors may notify the administrator in advance about workspace requirements. Specialized medical assistance is not provided.",
+          "source": "data/sources/10_accessibility.md",
+          "category": "facilities",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5219997065128557,
+          "citation": 2
+        },
+        {
+          "id": "tariffs:2:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Day plan",
+          "text": "The Day plan costs 1200 rubles and is valid from entry until closing on the same day. You may leave and return using your personal QR pass. The price includes the shared workspace, Wi-Fi, water, tea, and coffee. Meeting room bookings are not included.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.5179007141280327,
+          "citation": 3
+        },
+        {
+          "id": "tariffs:1:1",
+          "doc_id": "tariffs",
+          "title": "Orbit coworking plans and prices",
+          "section": "Single visit",
+          "text": "The Start plan costs 700 rubles for one visit of up to 4 hours within one day. Each additional started hour costs 150 rubles, but visits cannot extend beyond closing time. The price includes a desk in the shared workspace, Wi-Fi, and drinking water. Meeting rooms are charged separately.",
+          "source": "data/sources/02_tariffs.md",
+          "category": "pricing",
+          "version": "2.0",
+          "updated": "2026-11-30",
+          "score": 0.49892428131740263,
+          "citation": 4
+        }
+      ],
+      "candidates": [
+        {
+          "id": "hours:1:1",
+          "score": 0.6093423542884874
+        },
+        {
+          "id": "accessibility:1:1",
+          "score": 0.5219997065128557
+        },
+        {
+          "id": "tariffs:2:1",
+          "score": 0.5179007141280327
+        },
+        {
+          "id": "tariffs:1:1",
+          "score": 0.49892428131740263
+        }
+      ],
+      "seconds": 0.749,
+      "recall_at_k": null,
+      "hit_at_k": null,
+      "reciprocal_rank": 0,
+      "no_context": false,
+      "answer": "The knowledge base does not contain enough information to answer this question.",
+      "warnings": [],
+      "abstained": true,
+      "answer_patterns_matched": null
+    }
+  ],
+  "note": "Small development/demo set, not a held-out benchmark. Answer pattern checks do not prove factual correctness."
+}

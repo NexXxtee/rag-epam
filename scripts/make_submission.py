@@ -5,19 +5,19 @@ from urllib.parse import urlparse
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Создать файл сдачи Module_3_RAG")
+    parser = argparse.ArgumentParser(description="Create a Module_3_RAG submission file")
     for name in ("name", "last-name", "email", "repo", "video"):
         parser.add_argument(f"--{name}", required=True)
     args = parser.parse_args()
     for name in (args.name, args.last_name):
         if not re.fullmatch(r"[A-Za-z][A-Za-z-]*", name):
-            parser.error("Имя и фамилия должны содержать только латинские буквы и дефисы.")
+            parser.error("First and last names must contain only Latin letters and hyphens.")
     if not re.fullmatch(r"[^\s@]+@epam\.com", args.email, flags=re.IGNORECASE):
-        parser.error("Нужен email в домене epam.com.")
+        parser.error("An email address in the epam.com domain is required.")
     for url in (args.repo, args.video):
         parsed = urlparse(url)
         if parsed.scheme != "https" or not parsed.hostname or re.search(r"\s", url):
-            parser.error("Укажите корректные HTTPS-ссылки на репозиторий и видео.")
+            parser.error("Provide valid HTTPS links for the repository and video.")
     directory = Path(__file__).resolve().parents[1] / "submission"
     directory.mkdir(exist_ok=True)
     target = directory / f"Module_3_RAG_{args.name}_{args.last_name}.txt"

@@ -1,20 +1,26 @@
 +++
 id = "cancellation"
-title = "Отмена бронирования и возвраты"
+title = "Booking cancellations and refunds"
 category = "cancellation"
-version = "1.0"
-updated = "2026-11-01"
+version = "2.1"
+updated = "2026-11-30"
 source = "synthetic"
 license = "CC0-1.0"
-language = "ru"
+language = "en"
 +++
-# Отмена и возвраты
+# Cancellations and refunds
 
-## Отмена рабочего места
-При отмене рабочего места не менее чем за 6 часов до начала брони возвращается вся оплата. Для пакета «Спутник» посещение возвращается на баланс с исходным сроком действия пакета. При отмене менее чем за 6 часов оплата не возвращается, а посещение по пакету списывается. Граница ровно 6 часов считается своевременной отменой.
+## Cancelling a desk
+Cancel a desk at least 6 hours before the booking starts to receive a full refund. For Sputnik, the visit is restored to the balance with the original package expiry date. If you cancel less than 6 hours ahead, payment is not refunded and a package visit is deducted. Cancellation exactly 6 hours ahead qualifies for a full refund.
 
-## Отмена переговорной
-При отмене переговорной не менее чем за 12 часов до начала брони возвращается 100% оплаты. При отмене от 2 часов включительно до 12 часов не включительно возвращается 50%. При отмене менее чем за 2 часа возврата нет. Например, при отмене за 3 часа возвращается половина стоимости. Правило одинаково для «Луны» и «Марса».
+## Cancelling a meeting room
+These rules apply to the Luna and Mars meeting rooms. Choose the refund based on the time remaining before the booking starts:
 
-## Способ и срок возврата
-Возврат денег проводится тем же способом, которым оплачено бронирование, в течение 5 рабочих дней после подтверждения отмены. Обратиться за отменой нужно к администратору с номером бронирования. Компенсация на другую карту или наличными вместо карточного платежа не предусмотрена.
+- 12 hours or more: 100% refund (full payment).
+- At least 2 hours, but less than 12 hours: 50% refund (half the payment).
+- Less than 2 hours: 0% refund (no refund).
+
+Example: cancelling 3 hours before the start gives a 50% refund because 3 hours is in the 2-to-12-hour interval. Exactly 2 hours gives 50%; exactly 12 hours gives 100%. The Comet event hall has its own cancellation rules.
+
+## Refund method and timing
+Money is refunded through the original payment method within 5 business days after cancellation is confirmed. Contact the administrator with your booking number to cancel. Refunds to a different card, or in cash instead of the original card payment, are not available.

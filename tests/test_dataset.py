@@ -51,7 +51,7 @@ def test_content_change_changes_fingerprint(tmp_path):
     path = tmp_path / "one.md"
     path.write_text(source, encoding="utf-8")
     _, before, _ = load_dataset(tmp_path)
-    path.write_text(source + "\nНовое условие.\n", encoding="utf-8")
+    path.write_text(source + "\nA new condition.\n", encoding="utf-8")
     _, after, _ = load_dataset(tmp_path)
     assert before != after
 
@@ -67,5 +67,5 @@ def test_invalid_settings(monkeypatch):
 
 def test_dataset_absent(tmp_path):
     settings = replace(Settings(), data_dir=tmp_path)
-    with pytest.raises(AppError, match="нет исходных"):
+    with pytest.raises(AppError, match="No source Markdown"):
         load_dataset(settings.data_dir)

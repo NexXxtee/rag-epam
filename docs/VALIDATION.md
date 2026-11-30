@@ -1,132 +1,135 @@
-# Результаты проверки — 30 ноября 2026 года
+# Validation results — November 30, 2026
 
-Проверено на Windows с Python 3.12.13, Ollama и локальным persistent Qdrant.
-Версии из `uv.lock`: qdrant-client 1.20.0, httpx 0.29.0, Streamlit 1.67.0.
-Вычисления выполнены на реальных моделях; unit-тесты с mock описаны отдельно.
+Checked on Windows with Python 3.12.13, local Ollama, and persistent Qdrant.
+Pinned dependencies include qdrant-client 1.20.0, httpx 0.29.0, and Streamlit 1.67.0.
+Model evaluations below use real HTTP requests; unit tests with mocks are listed
+separately. These results apply to the English dataset and English instructions.
 
-## Выбранная конфигурация
+## Configuration
 
-- Embeddings: `embeddinggemma:300m`, 768 координат.
-- Генерация: `qwen3.5:4b`, temperature 0, seed 42, context 8192.
-- Qdrant: 10 исходных документов, 30 векторных записей, cosine similarity.
-- Retrieval: top-k 4, порог 0.40.
-- Digest embeddings: `85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1`.
-- Digest генератора: `2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd`.
+- Embeddings: `embeddinggemma:300m`, 768 dimensions.
+- Generator: `qwen3.5:4b`, temperature 0, seed 42, context 8192.
+- Qdrant: 10 source documents, 30 vectors, cosine similarity.
+- Retrieval: top-k 4, minimum score 0.40.
+- Embedding digest: `85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1`.
+- Generator digest: `2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd`.
+- Document versions: 2.0; cancellation document 2.1.
 
-## Итоговый прогон
+## Current English evaluation
 
-Источник: [полный отчёт](../reports/end_to_end.json). Метрики относятся только
-к открытому набору для разработки из 20 вопросов, а не к независимому тесту.
+Source: [full report](../reports/end_to_end.json). These metrics refer to a small,
+open development set of 20 questions, not a held-out benchmark.
 
-| Проверка | Наблюдаемый результат |
+| Check | Observed result |
 |---|---|
-| Hit@4 на 16 положительных вопросах | 16/16, 100% |
-| Mean Recall@4 | 100%, в том числе два нужных фрагмента у Q16 |
+| Hit@4 on 16 answerable questions | 16/16, 100% |
+| Mean Recall@4 | 100%, including both required chunks for Q16 |
 | MRR@4 | 0.9688 |
-| Пустой контекст на 4 отрицательных вопросах | 3/4, 75% |
-| Отказ на отрицательных вопросах | 4/4, 100% |
-| Ложный полный отказ на положительных | 0/16 |
-| Совпадение всех размеченных шаблонов ответа | 16/16, 100% |
-| Среднее время по 20 вопросам в этом прогоне | 1.27 с; не универсальная оценка скорости |
+| Empty context for unanswerable questions | 2/4, 50% |
+| Refusal for unanswerable questions | 4/4, 100% |
+| Full refusal for answerable questions | 0/16 |
+| All annotated answer patterns matched | 16/16, 100% |
+| Average latency over this run | 1.12 seconds; not a universal performance estimate |
 
-Q20 (точный уличный адрес) находит похожие документы, но адреса в них нет:
-модель корректно отказывается. Это показывает, почему один similarity-порог
-не решает задачу определения, существует ли ответ в источнике.
+Q19 (live room availability) and Q20 (exact street address) retrieve related
+text, but it does not contain the requested answer. The model refuses. This
+illustrates why similarity filtering alone cannot determine answerability.
 
-## Ручная сверка и оставшиеся ограничения
+The four separate [guest regressions](../reports/guest_regressions.json) all
+retrieve the expected source and pass their annotated checks, including the
+cafe restriction: 4/4. Their MRR@4 is 0.875 and mean Recall@4 is 1.0. These
+questions are not included in the main set's metrics.
 
-После исправления повторно проверены тексты всех 20 ответов и доступные
-исходники. В Q09 модель теперь явно указывает: **«Встреча должна проходить
-исключительно в зоне кафе [1]»**, а также перечисляет время, частоту,
-регистрацию и необходимость отдельной оплаты для работы в общей зоне.
+## Translation and regression handling
 
-Устранён пропуск условия в исходном правиле: в `07_guests.md` редакции 1.1
-оно вынесено в первое предложение и отдельный пункт списка. Остальные условия
-гостевого визита сохранены и тоже структурированы. Документ переиндексирован.
-Системная инструкция, модели, настройки поиска и исходные 20 вопросов с их
-проверками не изменены — их хеши сверены с предыдущим отчётом. Предыдущий
-результат 15/16 сохранён в `threshold_end_to_end.json` и истории Git.
+All ten policies were translated to English, preserving IDs, section order,
+prices, time limits, exceptions, and the structured cafe-only guest rule.
+Metadata declares English and new document versions. The 20 evaluation questions
+and four guest variants were translated with the same relevance labels. Answer
+patterns were translated before running the English evaluation.
 
-Дополнительно проверены 4 варианта гостевого вопроса из
-`data/guest_regressions.jsonl`: исходный вопрос, встреча с коллегой, тариф
-«Спутник» и запрет бесплатной работы гостя в общей зоне. Везде найден нужный
-источник, явно указана зона кафе и пройдены размеченные проверки (4/4).
-Сырые ответы и источники сохранены в `reports/guest_regressions.json`.
-В Streamlit также выполнен исходный гостевой вопрос: в ответе виден пункт
-«Место: Встреча должна проходить исключительно в зоне кафе [1]», а источник
-показывает редакцию 1.1.
+The first English run is preserved in [english_initial.json](../reports/english_initial.json).
+It retrieved every required source but passed 15/16 answer-pattern checks: Q05
+incorrectly treated a cancellation three hours ahead as less than two hours,
+returning no refund even though the source explicitly required 50%.
 
-В Q07 модель добавляет ненужное пояснение о собственном ноутбуке/источнике
-подключения. В Q04 и Q13 ссылки стоят у соседних утверждений, а не у каждого
-предложения отдельно. Проверка номеров ссылок гарантирует только существование
-номера в контексте, не точность его использования. Результат 100% по шаблонам
-нельзя называть точностью всех утверждений. В дополнительном вопросе guest02
-модель также сообщает незапрошенные сведения о цене тарифа. Полные тексты
-источников намеренно видны в UI.
+Cancellation revision 2.1 lists the three intervals separately, including the
+exact two-hour and twelve-hour boundaries and the existing three-hour example.
+The policy itself is unchanged. The English system prompt was also clarified
+to request only relevant information. All 24 questions were rerun with these
+changes; Q05 now returns 50%. No question, relevance label, or answer check was
+changed after inspecting those results.
 
-## Выбор порога и генератора
+Prior Russian raw reports were archived unchanged in the ignored local folder
+`.local/reports-before-english-20261130/` and remain in Git history. They are not
+presented as evidence for the English version. Current reports were generated
+again rather than translated.
 
-1. `initial_end_to_end.json`: порог 0.50, Hit@4 75%. Правильные фрагменты
-   по времени работы, мониторам, шкафчикам и доступности имели score ниже 0.50.
-2. `retrieval_candidates.json`: поиск с порогом 0. Нужные фрагменты присутствуют
-   в top-4; минимальный нужный score около 0.42. Выбран порог 0.40. Это настройка
-   **на том же development-наборе**, не независимая валидация.
-3. В синтетическом правиле про кабины уточнено, что короткие видеозвонки в них
-   разрешены: исходный общий термин «звонки» модель неверно сузила до аудио.
-   Также исправлены две аннотации: у Q02 убраны обязательные 8/30, которые не
-   запрашивались вопросом, а у Q08 обязательные 15% заменены проверкой исключения
-   для переговорных. Все сами вопросы и их retrieval-метки сохранены.
-4. `threshold_end_to_end.json`: предыдущий выбранный вариант, порог 0.40,
-   результат по шаблонам 15/16. Системная инструкция этого варианта сохранена
-   в текущей реализации, хеш проверен; гостевой документ позднее уточнён.
-5. `concise_end_to_end.json`: эксперимент с ограничением ответа до 1–4 предложений.
-   Regex-метрики не изменились, но в Q05 появилось неверное «12 часов включительно».
-   Вариант отклонён, более полная инструкция восстановлена.
-6. `qwen25_end_to_end.json`: сравнительный прогон уже установленной
-   `qwen2.5:7b-instruct`. Проверку ключевых фактов прошли 9/16 ответов, было
-   6/16 полных отказов. Эта модель не выбрана для демонстрации.
-7. `end_to_end.json`: повторный полный прогон после структурирования гостевого
-   правила, результат по шаблонам 16/16, ожидаемые отказы 4/4. Попытка требовать
-   общий блок «Условия» через system prompt вызывала лишние пересказы других
-   правил и не вошла в окончательное исправление.
+## Manual review and remaining limitations
 
-Исторические отчёты оставлены, чтобы было видно, что именно измерялось,
-какие варианты не подошли и почему выбран итоговый вариант.
+All current answers were read alongside their retrieved sources. The annotated
+facts and expected refusals pass, but the model still adds imperfect statements:
 
-## Код, хранилище и интерфейс
+- Q02 adds unrequested cancellation details, and Q03 adds an unhelpful comparison
+  with Comet and an unsupported caveat about partial-booking pricing.
+- Q09 preserves the cafe, duration, frequency, and registration conditions, but
+  its final sentence cites the Day-plan chunk for a guest-payment rule that is
+  actually stated in the guest-policy chunk.
+- Q10 infers that the phone booths are outside the quiet zone; their exact
+  location is not explicitly specified in the source.
+- Q14 adds an incorrect claim that unpaid meeting-room holds are unspecified,
+  although the booking source covers both desks and meeting rooms.
+- Q15 turns optional advance notification into a recommendation.
+- Guest02 lists the required guest conditions correctly, then adds an unsolicited
+  "Missing Information" section with misleading statements about the supplied
+  policies. Its pattern pass does not validate that extra paragraph.
 
-- `uv run pytest -q`: **23 passed**. Проверены разметка, полнота chunking,
-  прогресс при большом overlap, HTTP-контракт, отказ при некорректных embeddings,
-  тайминг публикации индекса, сохранение/переоткрытие реальной Qdrant,
-  проверка размерности, ссылки, отказ без контекста и Streamlit AppTest.
-- `uv run ruff check .`: все проверки пройдены.
-- `uv run ruff format --check .`: форматирование соответствует конфигурации.
-- Повторный `orbit ingest`: `reused: true`, 30 записей, без дублирования.
-- `uv sync --locked --offline`: окружение воспроизводится из имеющегося кеша.
-- В браузере открыто `http://127.0.0.1:8501`: проверен реальный ответ о пакете
-  «Спутник», полный текст источника, score, переключение без RAG и отказ на
-  вопрос о чемпионате мира. Без документов модель выдумала сведения о другом
-  «Спутнике»; с RAG назвала цену из датасета.
+Therefore, 100% pattern matching is not 100% factual accuracy. Citation validation
+only checks that source numbers exist. Keep the actual source text visible and
+review generated statements, especially when adapting this demo beyond its
+small educational dataset.
 
-В управляемой Windows-песочнице AppTest зависал на системном `socketpair`.
-Повторный запуск с доступом к локальным сокетам завершился успешно. Для
-обычного запуска тестов из вашего терминала специальная настройка не нужна.
+## Code, database, and interface
 
-Повторить обе проверки после изменения документов или модели:
+- **23 tests passed:** dataset annotations, chunk coverage, overlapping-window
+  progress, HTTP contracts, invalid embeddings, generation truncation, atomic
+  index publication, real Qdrant persistence, dimension checks, citation handling,
+  no-context refusal, and Streamlit AppTest.
+- Ruff lint and formatting checks pass.
+- A rebuilt English index contains 30 vectors of 768 dimensions. Model and data
+  fingerprints are recorded in the manifest and reports.
+- The local Streamlit server was restarted to reload imported prompt modules;
+  a hot UI refresh alone had retained the previous language in memory.
+- In the actual browser, the UI, guest answer, Sputnik answer, sources, no-RAG
+  response, and out-of-scope refusal were all verified in English after restart.
+- The guest example explicitly included the cafe restriction. Sputnik correctly
+  reported 6400 rubles and no freezing, with the full package terms in its source.
+- Without RAG, the same model produced an unrelated answer about other meanings
+  of Sputnik; it had no coworking sources. This is an observed example, not a
+  guarantee of the exact baseline behavior on every run.
+- The browser was left with RAG enabled and the demonstration chat cleared.
+
+The managed sandbox required access to local sockets for AppTest and Ollama.
+Validation used the project's existing virtual environment directly. A default
+uv cache path was not writable inside the sandbox; this did not affect the
+application or the checks run from the virtual environment.
+
+To reproduce:
 
 ```powershell
 uv run orbit ingest
 uv run orbit evaluate --with-answers --output reports/end_to_end.json
 uv run orbit evaluate --with-answers --questions data/guest_regressions.jsonl --output reports/guest_regressions.json
 uv run pytest -q
+uv run ruff check .
+uv run ruff format --check .
 ```
 
-## Что не проверялось и не завершено
+## Not tested or not completed
 
-Не проверялись нагрузка, другие компьютеры, другие версии весов и ответы на
-независимый закрытый набор вопросов. Проект опубликован в
-[публичном Git-репозитории](https://github.com/NexXxtee/rag-epam);
-30 ноября 2026 года подтверждены доступ без авторизации и совпадение коммита
-ветки `main` на GitHub с локальным. Запись видео с голосом владельца и отправка
-задания на платформу ещё не выполнены. Порядок сдачи описан в `docs/SUBMISSION.md`;
-для персонального файла подготовлен генератор.
+Load, other machines, other model revisions, and a private unseen question set
+have not been evaluated. The code is published in the
+[public repository](https://github.com/NexXxtee/rag-epam). The owner still needs
+to publish the video, add its link, and submit the assignment. See
+[submission instructions](SUBMISSION.md). Video preparation files and recordings
+are intentionally kept local and excluded from Git.

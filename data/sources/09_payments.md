@@ -1,20 +1,20 @@
 +++
 id = "payments"
-title = "Оплата, документы и скидки"
+title = "Payments, documents, and discounts"
 category = "payments"
-version = "1.0"
-updated = "2026-11-01"
+version = "2.0"
+updated = "2026-11-30"
 source = "synthetic"
 license = "CC0-1.0"
-language = "ru"
+language = "en"
 +++
-# Оплата
+# Payments
 
-## Способы оплаты
-В «Орбите» принимают банковские карты и оплату по QR через СБП. Наличные и криптовалюты не принимаются. Все цены учебного датасета указаны в рублях. Электронный чек отправляется на адрес, указанный при оплате.
+## Payment methods
+Orbit accepts bank cards and QR payments through the Faster Payments System (SBP). Cash and cryptocurrencies are not accepted. All prices in this educational dataset are in rubles. An electronic receipt is sent to the email address provided during payment.
 
-## Закрывающие документы для организации
-Для оплаты от юридического лица нужно заранее передать администратору название организации, ИНН и электронную почту для документов. Счёт готовится в течение 1 рабочего дня. Акт отправляется в течение 3 рабочих дней после оказания услуги. Работа по договору с отсрочкой платежа не предусмотрена.
+## Documents for organizations
+For payment by a legal entity, provide the administrator with the organization name, tax identification number (INN), and document email address in advance. An invoice is prepared within 1 business day. A service acceptance certificate is sent within 3 business days after the service is delivered. Deferred payment under a contract is not available.
 
-## Студенческая скидка
-При предъявлении действующего студенческого билета предоставляется скидка 15% только на тариф «День». Цена со скидкой — 1020 рублей вместо 1200. Скидка не действует на «Старт», пакет «Спутник», переговорные, оборудование и мероприятия. С другими акциями скидка не суммируется.
+## Student discount
+A valid student ID gives a 15% discount on the Day plan only. The discounted price is 1020 rubles instead of 1200. The discount does not apply to Start, the Sputnik package, meeting rooms, equipment, or events. It cannot be combined with other promotions.

@@ -1,29 +1,29 @@
 +++
 id = "guests"
-title = "Гости и правила общения"
+title = "Guests and community rules"
 category = "community"
-version = "1.1"
+version = "2.0"
 updated = "2026-11-30"
 source = "synthetic"
 license = "CC0-1.0"
-language = "ru"
+language = "en"
 +++
-# Гости и общение
+# Guests and community
 
-## Бесплатная встреча с гостем
-Бесплатный гостевой визит разрешён только в зоне кафе. Все условия действуют одновременно:
+## Free guest meeting
+A free guest visit is allowed only in the cafe area. All of the following conditions apply together:
 
-- Место встречи: только зона кафе.
-- Кто может пригласить: посетитель с оплаченным дневным тарифом «День» или посещением по пакету «Спутник».
-- Количество: один гость.
-- Длительность: до 30 минут.
-- Частота: один раз в день.
-- Регистрация: гость регистрируется у администратора.
-- Исключение: на тарифе «Старт» бесплатный гостевой визит недоступен.
-- Для более долгой встречи или работы в общей зоне гость оплачивает собственный тариф.
+- Location: the cafe area only.
+- Eligible host: a visitor with a paid Day plan or a visit under the Sputnik package.
+- Number of guests: one guest.
+- Duration: up to 30 minutes.
+- Frequency: once per day.
+- Registration: the guest must register with the administrator at reception.
+- Exception: the Start plan does not include a free guest visit.
+- For a longer meeting or work in the shared workspace, the guest must pay for their own plan.
 
-## Тихая зона и звонки
-В тихой зоне запрещены телефонные разговоры, видеозвонки и обсуждения вслух. Для коротких телефонных разговоров и видеозвонков доступны две телефонные кабины, бесплатно до 20 минут подряд при наличии свободной кабины. Короткие видеозвонки в этих кабинах разрешены. Кабины заранее не бронируются. Для длительных совещаний нужно забронировать переговорную.
+## Quiet zone and calls
+Phone conversations, video calls, and discussions aloud are prohibited in the quiet zone. Two phone booths are available for short phone and video calls, free for up to 20 consecutive minutes if a booth is available. Short video calls are allowed in these booths. Booths cannot be booked in advance. Book a meeting room for longer meetings.
 
-## Еда и животные
-Есть можно только в зоне кафе; закрытая бутылка воды разрешена у рабочего места. Домашних животных приводить нельзя, кроме собак-проводников. Курение и электронные сигареты внутри помещения запрещены.
+## Food and animals
+Eating is allowed only in the cafe area; a closed water bottle is permitted at your desk. Pets are not allowed, except guide dogs. Smoking and electronic cigarettes are prohibited indoors.

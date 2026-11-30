@@ -50,5 +50,5 @@ def test_failed_reindex_keeps_previous_active_index(tmp_path, monkeypatch):
 def test_dimension_mismatch_is_actionable(tmp_path):
     with IndexStore(tmp_path / "db") as store:
         manifest = sample_index(store)
-        with pytest.raises(AppError, match="размерность"):
+        with pytest.raises(AppError, match="dimensions"):
             store.search(manifest, [1.0, 0.0, 0.0], 1)

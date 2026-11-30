@@ -15,19 +15,19 @@ def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8")
-    parser = argparse.ArgumentParser(description="Орбита: полностью локальный RAG")
+    parser = argparse.ArgumentParser(description="Orbit: fully local RAG")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("doctor", help="Проверить Ollama, модели и исходные документы")
-    commands.add_parser("stats", help="Показать состояние персистентного индекса")
-    commands.add_parser("validate", help="Проверить исходные документы без Ollama")
-    ingestion = commands.add_parser("ingest", help="Заполнить Qdrant реальными embeddings")
+    commands.add_parser("doctor", help="Check Ollama, models, and source documents")
+    commands.add_parser("stats", help="Show the persistent index status")
+    commands.add_parser("validate", help="Validate source documents without Ollama")
+    ingestion = commands.add_parser("ingest", help="Populate Qdrant with real embeddings")
     ingestion.add_argument("--rebuild", action="store_true")
     for name in ("ask", "search"):
         question = commands.add_parser(name)
         question.add_argument("question")
         if name == "ask":
             question.add_argument("--no-rag", action="store_true")
-    evaluation = commands.add_parser("evaluate", help="Проверить поиск на размеченных вопросах")
+    evaluation = commands.add_parser("evaluate", help="Evaluate retrieval on annotated questions")
     evaluation.add_argument("--with-answers", action="store_true")
     evaluation.add_argument("--output", type=Path)
     evaluation.add_argument("--questions", type=Path, default=ROOT / "data" / "evaluation.jsonl")
@@ -68,7 +68,7 @@ def main() -> int:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except (AppError, OSError) as exc:
-        print(f"Ошибка: {exc}", file=sys.stderr)
+        print(f"Error: {exc}", file=sys.stderr)
         return 1
 
 
