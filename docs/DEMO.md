@@ -1,5 +1,7 @@
 # Сценарий видео на 2 минуты 50 секунд
 
+[English script with narration and screen actions](DEMO_EN.md).
+
 Запишите экран **со своим голосом**, как требует задание. Покажите работающие
 компоненты и полный путь от вопроса до ответа с источниками. Репозиторий:
 [NexXxtee/rag-epam](https://github.com/NexXxtee/rag-epam).
