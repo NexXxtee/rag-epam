@@ -5,9 +5,10 @@
 1. Запишите видео на 2–3 минуты по [сценарию](DEMO.md), с собственными голосовыми
    комментариями. Опубликуйте или предоставьте наставнику доступ.
 2. Добавьте рабочую ссылку в раздел «Видео демонстрации» файла `PROJECT.md`.
-3. Создайте публичный либо доступный наставнику Git-репозиторий и отправьте туда
-   коммит. В репозиторий должны попасть код, исходные данные, документация,
-   `uv.lock`, тесты и отчёт; не `.venv`, `.local` или веса моделей.
+3. Проект опубликован в [публичном репозитории](https://github.com/NexXxtee/rag-epam).
+   После добавления ссылки на видео закоммитьте и отправьте обновлённый `PROJECT.md`.
+   Код, исходные данные, документация, `uv.lock`, тесты и отчёты уже в Git;
+   `.venv`, `.local` и веса моделей остаются локально.
 4. Создайте персональный файл сдачи командой ниже. Имя и фамилия — латиницей.
    Скрипт создаёт файл ровно с тремя строками: email, Git URL, video URL.
 5. Проверьте доступность обеих ссылок и содержимое файла. На платформе сначала
@@ -15,7 +16,7 @@
    попытка загрузки. Если платформа отклоняет файл, в задании разрешён ZIP/PDF.
 
 ```powershell
-uv run python scripts/make_submission.py --name YOUR_NAME --last-name YOUR_LAST_NAME --email YOUR_EMAIL@epam.com --repo https://github.com/USER/REPO --video https://YOUR_VIDEO_URL
+uv run python scripts/make_submission.py --name YOUR_NAME --last-name YOUR_LAST_NAME --email YOUR_EMAIL@epam.com --repo https://github.com/NexXxtee/rag-epam --video https://YOUR_VIDEO_URL
 ```
 
 Результат появится в `submission/Module_3_RAG_NAME_LASTNAME.txt` и не будет
