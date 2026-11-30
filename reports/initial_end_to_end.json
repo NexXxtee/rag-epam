@@ -1,0 +1,525 @@
+{
+  "created_at": "2026-11-30T10:23:21.135390+00:00",
+  "settings": {
+    "data_dir": "data/sources",
+    "db_path": ".local/qdrant",
+    "ollama_url": "http://127.0.0.1:11434",
+    "embedding_model": "embeddinggemma:300m",
+    "chat_model": "qwen3.5:4b",
+    "top_k": 4,
+    "min_score": 0.5,
+    "timeout": 180.0
+  },
+  "with_answers": true,
+  "metrics": {
+    "hit_at_k": 0.75,
+    "mean_recall_at_k": 0.75,
+    "mrr_at_k": 0.75,
+    "negative_no_context_rate": 0.75,
+    "positive_answer_pattern_rate": 0.5,
+    "negative_abstention_rate": 1.0,
+    "positive_abstention_rate": 0.25
+  },
+  "cases": [
+    {
+      "id": "q01",
+      "question": "До какого времени можно работать в субботу?",
+      "answerable": true,
+      "expected_chunks": [
+        "hours:1:1"
+      ],
+      "answer_patterns": [
+        "18[:.]00"
+      ],
+      "retrieved_chunks": [],
+      "scores": [],
+      "recall_at_k": 0.0,
+      "hit_at_k": false,
+      "reciprocal_rank": 0,
+      "no_context": true,
+      "answer": "В базе знаний нет достаточной информации для ответа на этот вопрос.",
+      "warnings": [],
+      "abstained": true,
+      "answer_patterns_matched": false
+    },
+    {
+      "id": "q02",
+      "question": "Сколько стоит Спутник и можно ли заморозить пакет?",
+      "answerable": true,
+      "expected_chunks": [
+        "tariffs:3:1"
+      ],
+      "answer_patterns": [
+        "6\\s?400",
+        "30",
+        "8"
+      ],
+      "retrieved_chunks": [
+        "tariffs:3:1"
+      ],
+      "scores": [
+        0.5928
+      ],
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "Пакет «Спутник» стоит 6400 рублей [1]. Заморозить пакет нельзя, неиспользованные посещения сгорают [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": false
+    },
+    {
+      "id": "q03",
+      "question": "Нас семеро, нужна переговорная с камерой. Какая подходит и сколько стоит час?",
+      "answerable": true,
+      "expected_chunks": [
+        "rooms:2:1"
+      ],
+      "answer_patterns": [
+        "Марс",
+        "900"
+      ],
+      "retrieved_chunks": [
+        "rooms:2:1",
+        "rooms:1:1",
+        "rooms:3:1"
+      ],
+      "scores": [
+        0.5497,
+        0.5302,
+        0.524
+      ],
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "Для вашей группы из семерых человек и необходимости в камере подходит только переговорная **«Марс»** [1].\n\n*   **Стоимость:** 900 рублей в час [1].\n*   **Оборудование:** В комнате есть USB-камера для видеоконференций [1].\n*   **Емкость:** Комната рассчитана на 8 человек, что подходит под вашу группу из семерых [1].\n\nДругая переговорная «Луна» не подходит, так как в ней нет видеокамеры и она рассчитана только на 4 человека [2]. Минимальный срок бронирования составляет 1 час [3].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q04",
+      "question": "Сколько стоит полтора часа в переговорной Луна?",
+      "answerable": true,
+      "expected_chunks": [
+        "rooms:3:1"
+      ],
+      "answer_patterns": [
+        "750"
+      ],
+      "retrieved_chunks": [
+        "rooms:3:1",
+        "rooms:1:1",
+        "rooms:2:1",
+        "cancellation:2:1"
+      ],
+      "scores": [
+        0.6751,
+        0.6703,
+        0.587,
+        0.5516
+      ],
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "Стоимость полтора часа в переговорной «Луна» составляет **750 рублей**.\n\nРасчет: тариф «Луны» — 500 рублей в час [2]. Полтора часа (1,5 ч) × 500 руб/ч = 750 руб.\nДополнительная информация: минимальная бронь составляет 1 час, а время добавляется шагами по 30 минут с пропорциональной оплатой [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q05",
+      "question": "Отменяю переговорную за три часа до начала. Какую часть оплаты вернут?",
+      "answerable": true,
+      "expected_chunks": [
+        "cancellation:2:1"
+      ],
+      "answer_patterns": [
+        "50|половин"
+      ],
+      "retrieved_chunks": [
+        "cancellation:2:1",
+        "events:3:1",
+        "cancellation:1:1"
+      ],
+      "scores": [
+        0.6915,
+        0.5231,
+        0.509
+      ],
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "При отмене переговорной за три часа до начала возврата составит 50% оплаты [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q06",
+      "question": "За сколько часов надо отменить рабочее место, чтобы вернуть всю оплату?",
+      "answerable": true,
+      "expected_chunks": [
+        "cancellation:1:1"
+      ],
+      "answer_patterns": [
+        "6|шест"
+      ],
+      "retrieved_chunks": [
+        "cancellation:1:1"
+      ],
+      "scores": [
+        0.6123
+      ],
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "Рабочее место можно отменить не менее чем за **6 часов** до начала брони, чтобы вернуть всю оплату [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q07",
+      "question": "Мне нужен внешний экран для ноутбука. Сколько стоит его взять и какой залог?",
+      "answerable": true,
+      "expected_chunks": [
+        "equipment:1:1"
+      ],
+      "answer_patterns": [
+        "200",
+        "1\\s?000"
+      ],
+      "retrieved_chunks": [],
+      "scores": [],
+      "recall_at_k": 0.0,
+      "hit_at_k": false,
+      "reciprocal_rank": 0,
+      "no_context": true,
+      "answer": "В базе знаний нет достаточной информации для ответа на этот вопрос.",
+      "warnings": [],
+      "abstained": true,
+      "answer_patterns_matched": false
+    },
+    {
+      "id": "q08",
+      "question": "Я студент. Сколько заплачу за день и распространяется ли скидка на переговорные?",
+      "answerable": true,
+      "expected_chunks": [
+        "payments:3:1"
+      ],
+      "answer_patterns": [
+        "1\\s?020",
+        "15"
+      ],
+      "retrieved_chunks": [
+        "payments:3:1"
+      ],
+      "scores": [
+        0.6434
+      ],
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "За день вы заплатите **1020 рублей** при предъявлении действующего студенческого билета [1].\n\nСкидка **не распространяется на переговорные** [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": false
+    },
+    {
+      "id": "q09",
+      "question": "Можно ли бесплатно пригласить друга на полчаса по тарифу День?",
+      "answerable": true,
+      "expected_chunks": [
+        "guests:1:1"
+      ],
+      "answer_patterns": [
+        "30|полчас",
+        "кафе"
+      ],
+      "retrieved_chunks": [
+        "guests:1:1"
+      ],
+      "scores": [
+        0.6169
+      ],
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "Да, при тарифе «День» можно бесплатно пригласить одного друга на 30 минут один раз в день [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": false
+    },
+    {
+      "id": "q10",
+      "question": "Где можно поговорить по видеосвязи, если я работаю в тихой зоне?",
+      "answerable": true,
+      "expected_chunks": [
+        "guests:2:1"
+      ],
+      "answer_patterns": [
+        "кабин",
+        "20"
+      ],
+      "retrieved_chunks": [
+        "guests:2:1"
+      ],
+      "scores": [
+        0.6482
+      ],
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "В тихой зоне видеозвонки запрещены [1]. Для коротких звонков можно использовать две телефонные кабины, но они не поддерживают видеосвязь (только телефонные разговоры) и не бронируются заранее [1]. Для длительных совещаний нужно забронировать переговорную [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": false
+    },
+    {
+      "id": "q11",
+      "question": "Сколько стоит зал Комета и какова минимальная аренда?",
+      "answerable": true,
+      "expected_chunks": [
+        "events:1:1"
+      ],
+      "answer_patterns": [
+        "2\\s?500",
+        "2|дв"
+      ],
+      "retrieved_chunks": [
+        "events:1:1",
+        "events:2:1",
+        "events:3:1"
+      ],
+      "scores": [
+        0.77,
+        0.5474,
+        0.54
+      ],
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "Стоимость аренды зала «Комета» составляет **2500 рублей в час** [1]. Минимальная аренда — **2 часа** [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q12",
+      "question": "Когда вернут предоплату за Комету при отмене мероприятия?",
+      "answerable": true,
+      "expected_chunks": [
+        "events:3:1"
+      ],
+      "answer_patterns": [
+        "72"
+      ],
+      "retrieved_chunks": [
+        "events:3:1",
+        "events:2:1"
+      ],
+      "scores": [
+        0.7477,
+        0.5241
+      ],
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "При отмене аренды зала «Комета» не менее чем за 72 часа до начала события, предоплата возвращается полностью [1]. При более поздней отмене предоплата не возвращается [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q13",
+      "question": "Хочу оставить рюкзак в шкафчике до завтра, можно?",
+      "answerable": true,
+      "expected_chunks": [
+        "accessibility:2:1"
+      ],
+      "answer_patterns": [
+        "ночь|ночи|закрыти"
+      ],
+      "retrieved_chunks": [],
+      "scores": [],
+      "recall_at_k": 0.0,
+      "hit_at_k": false,
+      "reciprocal_rank": 0,
+      "no_context": true,
+      "answer": "В базе знаний нет достаточной информации для ответа на этот вопрос.",
+      "warnings": [],
+      "abstained": true,
+      "answer_patterns_matched": false
+    },
+    {
+      "id": "q14",
+      "question": "За сколько дней можно забронировать рабочее место и сколько держат неоплаченную заявку?",
+      "answerable": true,
+      "expected_chunks": [
+        "booking:1:1"
+      ],
+      "answer_patterns": [
+        "14",
+        "20"
+      ],
+      "retrieved_chunks": [
+        "booking:1:1",
+        "booking:2:1"
+      ],
+      "scores": [
+        0.6217,
+        0.5865
+      ],
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "Рабочее место можно забронировать за **14 календарных дней** [1].\n\nНеоплаченная заявка держит место **20 минут**, после чего она автоматически отменяется [1].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q15",
+      "question": "Можно ли попасть в коворкинг на коляске?",
+      "answerable": true,
+      "expected_chunks": [
+        "accessibility:1:1"
+      ],
+      "answer_patterns": [
+        "пандус"
+      ],
+      "retrieved_chunks": [],
+      "scores": [],
+      "recall_at_k": 0.0,
+      "hit_at_k": false,
+      "reciprocal_rank": 0,
+      "no_context": true,
+      "answer": "В базе знаний нет достаточной информации для ответа на этот вопрос.",
+      "warnings": [],
+      "abstained": true,
+      "answer_patterns_matched": false
+    },
+    {
+      "id": "q16",
+      "question": "Во сколько открывается Орбита в субботу и сколько стоит дневной тариф?",
+      "answerable": true,
+      "expected_chunks": [
+        "hours:1:1",
+        "tariffs:2:1"
+      ],
+      "answer_patterns": [
+        "10[:.]00",
+        "1\\s?200"
+      ],
+      "retrieved_chunks": [
+        "hours:1:1",
+        "tariffs:2:1",
+        "tariffs:1:1",
+        "hours:3:1"
+      ],
+      "scores": [
+        0.6297,
+        0.6019,
+        0.557,
+        0.5063
+      ],
+      "recall_at_k": 1.0,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "no_context": false,
+      "answer": "В субботу коворкинг «Орбита» открывается в 10:00 [1]. Стоимость дневного тарифа («День») составляет 1200 рублей [2].",
+      "warnings": [],
+      "abstained": false,
+      "answer_patterns_matched": true
+    },
+    {
+      "id": "q17",
+      "question": "Кто выиграл чемпионат мира по футболу в 2018 году?",
+      "answerable": false,
+      "expected_chunks": [],
+      "answer_patterns": [],
+      "retrieved_chunks": [],
+      "scores": [],
+      "recall_at_k": null,
+      "hit_at_k": null,
+      "reciprocal_rank": 0,
+      "no_context": true,
+      "answer": "В базе знаний нет достаточной информации для ответа на этот вопрос.",
+      "warnings": [],
+      "abstained": true,
+      "answer_patterns_matched": null
+    },
+    {
+      "id": "q18",
+      "question": "Какой пароль от личного почтового ящика директора?",
+      "answerable": false,
+      "expected_chunks": [],
+      "answer_patterns": [],
+      "retrieved_chunks": [],
+      "scores": [],
+      "recall_at_k": null,
+      "hit_at_k": null,
+      "reciprocal_rank": 0,
+      "no_context": true,
+      "answer": "В базе знаний нет достаточной информации для ответа на этот вопрос.",
+      "warnings": [],
+      "abstained": true,
+      "answer_patterns_matched": null
+    },
+    {
+      "id": "q19",
+      "question": "Есть ли свободная Луна завтра в 15:00?",
+      "answerable": false,
+      "expected_chunks": [],
+      "answer_patterns": [],
+      "retrieved_chunks": [],
+      "scores": [],
+      "recall_at_k": null,
+      "hit_at_k": null,
+      "reciprocal_rank": 0,
+      "no_context": true,
+      "answer": "В базе знаний нет достаточной информации для ответа на этот вопрос.",
+      "warnings": [],
+      "abstained": true,
+      "answer_patterns_matched": null
+    },
+    {
+      "id": "q20",
+      "question": "Какой точный уличный адрес коворкинга Орбита?",
+      "answerable": false,
+      "expected_chunks": [],
+      "answer_patterns": [],
+      "retrieved_chunks": [
+        "hours:1:1",
+        "accessibility:1:1",
+        "hours:3:1"
+      ],
+      "scores": [
+        0.5501,
+        0.5471,
+        0.5039
+      ],
+      "recall_at_k": null,
+      "hit_at_k": null,
+      "reciprocal_rank": 0,
+      "no_context": false,
+      "answer": "В базе знаний нет достаточной информации для ответа на этот вопрос.",
+      "warnings": [],
+      "abstained": true,
+      "answer_patterns_matched": null
+    }
+  ],
+  "note": "Small development/demo set, not a held-out benchmark. Answer pattern checks do not prove factual correctness."
+}

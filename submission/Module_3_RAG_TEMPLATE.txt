@@ -1,0 +1,3 @@
+YOUR_EMAIL@epam.com
+https://github.com/YOUR_ACCOUNT/YOUR_REPOSITORY
+https://YOUR_VIDEO_LINK

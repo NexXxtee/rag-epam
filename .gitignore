@@ -1,0 +1,16 @@
+.venv/
+.local/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.idea/
+.env
+*.log
+dist/
+build/
+*.egg-info/
+.streamlit/secrets.toml
+submission/Module_3_RAG_*.txt
+!submission/Module_3_RAG_TEMPLATE.txt

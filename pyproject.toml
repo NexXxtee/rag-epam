@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "orbit-rag"
+version = "0.1.0"
+description = "A fully local, inspectable RAG demo for a fictional coworking space"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "httpx>=0.28,<1",
+  "qdrant-client>=1.15,<2",
+  "streamlit>=1.50,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10", "ruff>=0.14,<1"]
+
+[project.scripts]
+orbit = "orbit_rag.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/orbit_rag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".uv-cache", ".local"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
