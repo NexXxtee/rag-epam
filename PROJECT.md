@@ -139,7 +139,7 @@ English results in [VALIDATION.md](docs/VALIDATION.md).
 | 6 | LLM request–response client | `src/orbit_rag/ollama.py`: `chat`; `orbit ask --no-rag` |
 | 7 | User interface | `app.py`, `src/orbit_rag/cli.py` |
 | 8 | Complete RAG workflow | `retrieve`, `messages_for`, `ask`, and real evaluation reports |
-| 9 | Video with the author's comments | Pending: add the published link below |
+| 9 | Video with the author's comments | [Demonstration video](#demonstration-video) |
 
 Database files and model weights are not committed. Source data, the dependency
 lock file, reproduction commands, and reports provide reviewable artifacts.
@@ -147,9 +147,7 @@ Video preparation materials and recordings remain local and are ignored by Git.
 
 ## Demonstration video
 
-**Link: not added yet.** Replace this line with a link accessible to the mentor.
-Step 9 allows 1–3 minutes, while the submission instructions request 2–3 minutes;
-a 2–3 minute recording satisfies both ranges. Do not submit with this placeholder.
+[Watch the demonstration on Google Drive](https://drive.google.com/file/d/1X1FRjwIrTQtCfSJ_1zMMWndL8DP1RuRD/view?usp=sharing).
 
 ## Primary technical references
 

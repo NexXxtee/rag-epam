@@ -129,7 +129,7 @@ uv run ruff format --check .
 
 Load, other machines, other model revisions, and a private unseen question set
 have not been evaluated. The code is published in the
-[public repository](https://github.com/NexXxtee/rag-epam). The owner still needs
-to publish the video, add its link, and submit the assignment. See
+[public repository](https://github.com/NexXxtee/rag-epam). The owner has supplied
+the video link in `PROJECT.md`; submission to the course platform remains. See
 [submission instructions](SUBMISSION.md). Video preparation files and recordings
 are intentionally kept local and excluded from Git.

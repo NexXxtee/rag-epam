@@ -44,8 +44,8 @@ uv run ruff check .
 - [Submission instructions](docs/SUBMISSION.md).
 
 The code is published in the [public repository](https://github.com/NexXxtee/rag-epam).
-The owner still needs to publish the demonstration video, add its link to
-`PROJECT.md`, and complete the personal submission file. Video scripts, recording
+The demonstration video is linked in `PROJECT.md`. Follow the submission
+instructions to upload the personal TXT file to the course platform. Video scripts, recording
 guides, and recordings are kept locally and excluded from Git.
 
 ## Configuration
