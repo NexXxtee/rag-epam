@@ -30,6 +30,7 @@ def main() -> int:
     evaluation = commands.add_parser("evaluate", help="Проверить поиск на размеченных вопросах")
     evaluation.add_argument("--with-answers", action="store_true")
     evaluation.add_argument("--output", type=Path)
+    evaluation.add_argument("--questions", type=Path, default=ROOT / "data" / "evaluation.jsonl")
     args = parser.parse_args()
     try:
         settings = Settings.from_env()
@@ -58,7 +59,7 @@ def main() -> int:
         elif args.command == "ask":
             result = ask(args.question, settings, use_rag=not args.no_rag)
         else:
-            result = evaluate(settings, ROOT / "data" / "evaluation.jsonl", args.with_answers)
+            result = evaluate(settings, args.questions, args.with_answers)
             if args.output:
                 args.output.parent.mkdir(parents=True, exist_ok=True)
                 args.output.write_text(

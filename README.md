@@ -30,6 +30,7 @@ uv run orbit ask "Сколько стоит Спутник в коворкинг
 uv run orbit stats
 uv run orbit evaluate --output reports/retrieval.json
 uv run orbit evaluate --with-answers --output reports/end_to_end.json
+uv run orbit evaluate --with-answers --questions data/guest_regressions.jsonl --output reports/guest_regressions.json
 uv run pytest
 uv run ruff check .
 ```

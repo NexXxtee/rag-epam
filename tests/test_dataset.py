@@ -15,10 +15,11 @@ def test_dataset_and_annotations_are_consistent():
     ids = {chunk.id for chunk in chunks}
     assert len(ids) == len(chunks)
     assert all(len(chunk.text) <= 1200 for chunk in chunks)
-    for line in (ROOT / "data/evaluation.jsonl").read_text(encoding="utf-8").splitlines():
-        case = json.loads(line)
-        assert set(case["expected_chunks"]) <= ids
-        assert bool(case["expected_chunks"]) == case["answerable"]
+    for path in (ROOT / "data").glob("*.jsonl"):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            case = json.loads(line)
+            assert set(case["expected_chunks"]) <= ids
+            assert bool(case["expected_chunks"]) == case["answerable"]
 
 
 def test_long_chunk_windows_preserve_all_text():

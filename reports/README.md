@@ -18,7 +18,12 @@
 
 ```powershell
 uv run orbit evaluate --with-answers --output reports/end_to_end.json
+uv run orbit evaluate --with-answers --questions data/guest_regressions.jsonl --output reports/guest_regressions.json
 ```
+
+`guest_regressions.json` содержит отдельный прогон четырёх вопросов про
+гостевые визиты после исправления пропуска условия «только в зоне кафе».
+Исходные 20 вопросов и их шаблоны проверки остались без изменений.
 
 `retrieval_candidates.json` получен с порогом 0 и предназначен для анализа
 оценок кандидатов, а не для оценки режима отказа. Исторические отчёты могут
