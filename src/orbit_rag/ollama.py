@@ -85,10 +85,7 @@ class OllamaClient:
         )
 
     def embed_query(self, text: str) -> list[float]:
-        return self.embed_queries([text])[0]
-
-    def embed_queries(self, texts: list[str]) -> list[list[float]]:
-        return self.embed([f"task: search result | query: {text}" for text in texts])
+        return self.embed([f"task: search result | query: {text}"])[0]
 
     def chat(self, messages: list[dict[str, str]]) -> str:
         result = self.request(

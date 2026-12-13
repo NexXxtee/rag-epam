@@ -1,24 +1,4 @@
-# Course submissions
-
-## Module 4 | Advanced RAG
-
-The [experiment report](../ADVANCED_RAG.md) and implementation are in the
-[public repository](https://github.com/NexXxtee/rag-epam). Use a new 2–3 minute
-demonstration of the improved system and report with spoken comments. Give the
-mentor access to the recording before creating the final file.
-
-```powershell
-uv run python scripts/make_submission.py --module 4 --name YOUR_NAME --last-name YOUR_LAST_NAME --email YOUR_EMAIL@epam.com --repo https://github.com/NexXxtee/rag-epam --video https://YOUR_MODULE_4_VIDEO_LINK
-```
-
-Replace all placeholders. Verify the three lines in
-`submission/Module_4_Advanced_RAG_NAME_LASTNAME.txt` and open both links with
-the same access as the mentor. The video in PROJECT.md belongs to Module 3.
-On the university platform use **Upload Your Assignment** and then **Submit**.
-There is one upload attempt. The course allows a ZIP or PDF if the platform
-rejects the text file. The template is for reference only.
-
-## Module 3 | Original RAG
+# Submission instructions
 
 The implementation and local demonstration do not replace the owner's final
 submission steps.

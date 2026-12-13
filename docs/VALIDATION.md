@@ -1,8 +1,5 @@
 # Validation results — November 30, 2026
 
-This is the historical Module 3 validation record. Use
-[Advanced RAG](../ADVANCED_RAG.md) for the current results.
-
 Checked on Windows with Python 3.12.13, local Ollama, and persistent Qdrant.
 Pinned dependencies include qdrant-client 1.20.0, httpx 0.29.0, and Streamlit 1.67.0.
 Model evaluations below use real HTTP requests; unit tests with mocks are listed
@@ -120,14 +117,12 @@ application or the checks run from the virtual environment.
 To reproduce:
 
 ```powershell
-$env:ORBIT_RETRIEVAL_MODE = "baseline"
 uv run orbit ingest
 uv run orbit evaluate --with-answers --output reports/end_to_end.json
 uv run orbit evaluate --with-answers --questions data/guest_regressions.jsonl --output reports/guest_regressions.json
 uv run pytest -q
 uv run ruff check .
 uv run ruff format --check .
-Remove-Item Env:ORBIT_RETRIEVAL_MODE
 ```
 
 ## Not tested or not completed
