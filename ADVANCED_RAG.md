@@ -101,3 +101,31 @@ The margin of 0.06 allows the observed 0.047 gap in that regression with some
 headroom. Yet in D07 the cancellation rule trails late arrival by 0.103.
 In D08 the cash policy misses the absolute floor entirely. Improve coverage by
 searching independently worded clauses as well as the whole request.
+
+## Milestone 2 · Focused retrieval selected on development
+
+The [focused selector](src/orbit_rag/selection.py) keeps the whole question and
+splits up to three independently worded English clauses at question boundaries
+or a conjunction followed by a question word. It embeds those strings in one
+local batch. Each vector searches the same collection for up to k candidates.
+
+Each clause reserves its best match if it meets the absolute floor. The full
+question contributes matches within 0.06 of its leader that also meet the floor.
+Deduplicate by chunk ID, prioritize clause winners in input order if space runs
+out, and cap the final context at k. Sort it by each chunk's best cosine across
+searches. The generator receives the original question and the selected passages.
+No extra LLM, remote service, or new index is required.
+
+[Paired results on development](reports/advanced/development.md) show precision
+rising from **49.31% to 90.28%** (+83.10% relative, paired 95% interval +50.88%
+to +125.21%). Recall rose from 97.92% to 100%. All nine compound questions
+received complete evidence. The price of greater coverage is more vector queries
+for compound inputs. Median retrieval time was 141.5 ms originally and 171 ms
+with focused selection. The unsupported empty-context rate stayed at 2/4.
+
+**Lock decision before confirmation.** Select focused retrieval with the 0.06
+margin, k = 4, and floor 0.40. Keep the original implementation as a control.
+Do not tune on the confirmation set. Even though k = 2 did well in development,
+the original budget allows more room for close ties. The small development set
+already exposes a limitation. Splitting Q03's generic question about hourly price
+introduces an unrelated single-visit tariff. Always inspect the evidence shown.

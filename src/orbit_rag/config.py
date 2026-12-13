@@ -31,6 +31,7 @@ class Settings:
                 embedding_model=os.getenv("ORBIT_EMBED_MODEL", cls.embedding_model),
                 chat_model=os.getenv("ORBIT_CHAT_MODEL", cls.chat_model),
                 top_k=int(os.getenv("ORBIT_TOP_K", str(cls.top_k))),
+                retrieval_mode=os.getenv("ORBIT_RETRIEVAL_MODE", cls.retrieval_mode),
                 min_score=float(os.getenv("ORBIT_MIN_SCORE", str(cls.min_score))),
                 timeout=float(os.getenv("ORBIT_TIMEOUT", str(cls.timeout))),
             )
@@ -42,4 +43,6 @@ class Settings:
             raise AppError(
                 "TOP_K must be 1–8, MIN_SCORE must be -1 to 1, and TIMEOUT must be positive."
             )
+        if value.retrieval_mode not in {"baseline", "focused"}:
+            raise AppError("ORBIT_RETRIEVAL_MODE must be baseline or focused.")
         return value

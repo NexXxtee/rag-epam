@@ -20,11 +20,25 @@ with st.sidebar:
     st.caption("Local knowledge assistant")
     use_rag = st.toggle("Enable knowledge base (RAG)", value=True)
     st.caption("Disable retrieval to compare the same model without documents.")
+    policy = st.radio(
+        "Retrieval strategy",
+        ["focused", "baseline"],
+        index=0 if settings.retrieval_mode == "focused" else 1,
+        format_func={"focused": "Focused", "baseline": "Original"}.get,
+        horizontal=True,
+        disabled=not use_rag,
+    )
+    if use_rag:
+        st.caption(
+            "Search each question and keep close matches within one context budget."
+            if policy == "focused"
+            else "Search the entire question once and keep matches at or above the threshold."
+        )
     with st.expander("Search settings"):
-        top_k = st.slider("Number of chunks", 1, 8, settings.top_k)
+        top_k = st.slider("Maximum context chunks", 1, 8, settings.top_k)
         min_score = st.slider("Similarity threshold", 0.0, 1.0, settings.min_score, 0.05)
         st.caption("Similarity is not the probability of a correct answer.")
-    settings = replace(settings, top_k=top_k, min_score=min_score)
+    settings = replace(settings, top_k=top_k, min_score=min_score, retrieval_mode=policy)
     with st.expander("Demo components"):
         st.text(
             f"LLM: {settings.chat_model}\nEmbeddings: {settings.embedding_model}\nDB: Qdrant Local"
@@ -67,7 +81,7 @@ if not use_rag:
 
 examples = [
     "How much does Sputnik cost, and can I freeze the package?",
-    "I am cancelling a meeting room three hours ahead. What is the refund?",
+    "How much is black-and-white printing? Can I pay with cash?",
     "Who won the 2018 FIFA World Cup?",
 ]
 selected = None
@@ -78,10 +92,10 @@ for column, example in zip(st.columns(3), examples, strict=True):
 
 def show_result(result):
     st.markdown(result["answer"])
-    st.caption(
-        f"{'RAG' if result['mode'] == 'rag' else 'Without RAG'} · "
-        f"{result['total_seconds']:.1f} s · sources: {len(result['sources'])}"
-    )
+    mode = "Without RAG"
+    if result["mode"] == "rag":
+        mode = "Focused RAG" if result.get("retrieval_mode") == "focused" else "Original RAG"
+    st.caption(f"{mode} · {result['total_seconds']:.1f} s · sources: {len(result['sources'])}")
     for warning in result["warnings"]:
         st.warning(warning)
     if result["sources"]:
@@ -99,6 +113,11 @@ def show_result(result):
                 f"Query vector: {result['dimensions']} dimensions. "
                 f"Retrieval: {result['retrieval_seconds']:.2f} s."
             )
+            queries = result.get("queries", [result["question"]])
+            if len(queries) > 1:
+                st.caption("Each score is the best cosine similarity across these searches.")
+                for number, query in enumerate(queries, 1):
+                    st.text(f"{number}. {query}")
             included = {source["id"] for source in result["sources"]}
             st.dataframe(
                 [
@@ -106,6 +125,7 @@ def show_result(result):
                         "Chunk": item["id"],
                         "Section": item["section"],
                         "Cosine": round(item["score"], 4),
+                        "Best query": item.get("query_index", 0) + 1,
                         "In context": item["id"] in included,
                     }
                     for item in result["candidates"]

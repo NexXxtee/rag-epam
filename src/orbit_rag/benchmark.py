@@ -22,7 +22,7 @@ SPLITS = {
 }
 # The first profile is the pre-registered primary comparison.
 PROFILES = [(4, 0.40, 3), (2, 0.40, 1), (6, 0.40, 1), (4, 0.50, 1)]
-POLICIES = ("baseline",)
+POLICIES = ("baseline", "focused")
 SEED = 42
 DRAWS = 10_000
 
@@ -186,8 +186,8 @@ def markdown(report, raw_name):
         if "gain_interval" in m:
             low, high = m["gain_interval"]
             lines += [
-                f"- **{policy}** changes precision by {100 * m['precision_change']:+.2f} percentage "
-                f"points and recall by {100 * m['recall_change']:+.2f} points. "
+                f"- **{policy}** changes precision by {100 * m['precision_change']:+.2f} "
+                f"percentage points and recall by {100 * m['recall_change']:+.2f} points. "
                 f"Relative precision gain is {m['relative_gain']:+.2%} "
                 f"(paired 95% interval {low:+.2%} to {high:+.2%})."
             ]

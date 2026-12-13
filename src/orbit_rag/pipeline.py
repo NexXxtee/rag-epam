@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from orbit_rag.config import AppError, Settings
 from orbit_rag.dataset import load_dataset
 from orbit_rag.ollama import OllamaClient
+from orbit_rag.selection import focus, query_parts
 from orbit_rag.store import IndexStore
 
 ABSTENTION = "The knowledge base does not contain enough information to answer this question."
@@ -80,16 +81,23 @@ def retrieve(question: str, settings: Settings) -> dict:
     with OllamaClient(settings) as ollama:
         if ollama.model_digest(settings.embedding_model) != manifest["embedding_digest"]:
             raise AppError("The embedding model weights have changed. Run uv run orbit ingest.")
-        vector = ollama.embed_query(question)
+        queries = query_parts(question) if settings.retrieval_mode == "focused" else [question]
+        vectors = ollama.embed_queries(queries)
     with IndexStore(settings.db_path) as store:
-        candidates = store.search(manifest, vector, settings.top_k)
-    sources = [item for item in candidates if item["score"] >= settings.min_score]
+        rankings = [store.search(manifest, vector, settings.top_k) for vector in vectors]
+    if settings.retrieval_mode == "focused":
+        candidates, sources = focus(rankings, settings.min_score, settings.top_k)
+    else:
+        candidates = rankings[0]
+        sources = [item for item in candidates if item["score"] >= settings.min_score]
     sources = [{**item, "citation": index} for index, item in enumerate(sources, 1)]
     return {
         "question": question,
         "sources": sources,
         "candidates": candidates,
-        "dimensions": len(vector),
+        "dimensions": len(vectors[0]),
+        "queries": queries,
+        "retrieval_mode": settings.retrieval_mode,
         "retrieval_seconds": round(time.perf_counter() - started, 3),
     }
 
