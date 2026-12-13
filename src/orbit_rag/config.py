@@ -19,7 +19,7 @@ class Settings:
     top_k: int = 4
     min_score: float = 0.40
     timeout: float = 180.0
-    retrieval_mode: str = "baseline"
+    retrieval_mode: str = "focused"
 
     @classmethod
     def from_env(cls) -> "Settings":

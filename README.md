@@ -5,6 +5,21 @@ Qdrant Local, Ollama (EmbeddingGemma + Qwen), Streamlit, and a CLI. After instal
 dependencies and downloading models, all requests run locally without API keys.
 The interface, dataset, model instructions, and project documentation are in English.
 
+## Module 4 | Advanced RAG
+
+Read the [experiment report](ADVANCED_RAG.md) for the research question,
+predefined metrics, baseline, rejected approaches and measured results.
+The default **Focused** strategy searches separate question clauses and trims
+weak matches from the combined context. Select **Original** in the sidebar
+to replay the Module 3 policy with the same models. Disabling RAG bypasses
+retrieval altogether.
+
+On the [50-question holdout](reports/advanced/holdout.md) context precision
+rose from 60.52% to 88.29%. On the [100-question replication](reports/advanced/replication.md)
+it rose from 51.49% to 86.51%, with a 1.79 percentage point loss in evidence
+recall. Both studies measure retrieved sources. See the report for uncertainty,
+failure cases and the separate answer checks.
+
 ## Quick start (PowerShell)
 
 Install Python 3.11–3.14, [uv](https://docs.astral.sh/uv/getting-started/installation/),
@@ -25,26 +40,30 @@ run. Already installed models do not need to be downloaded again.
 The CLI also works independently of Streamlit:
 
 ```powershell
+uv run orbit compare "How much is black-and-white printing? Can I pay with cash?"
 uv run orbit ask "How much does Sputnik cost, and can I freeze the package?"
 uv run orbit search "Can I cancel a meeting room three hours ahead?"
 uv run orbit ask "How much does Sputnik cost at Orbit coworking?" --no-rag
 uv run orbit stats
 uv run orbit evaluate --output reports/retrieval.json
-uv run orbit evaluate --with-answers --output reports/end_to_end.json
-uv run orbit evaluate --with-answers --questions data/guest_regressions.jsonl --output reports/guest_regressions.json
+uv run orbit evaluate --with-answers --output .local/current-answers.json
+uv run orbit evaluate --with-answers --questions data/guest_regressions.jsonl --output .local/current-guests.json
+uv run python -m orbit_rag.benchmark --split holdout --output .local/current-holdout
+uv run python scripts/verify_benchmark.py
 uv run pytest
 uv run ruff check .
 ```
 
 ## Project artifacts
 
-- [Project description and assignment mapping](PROJECT.md).
+- [Module 4 experiment](ADVANCED_RAG.md) and [paired measurements](reports/advanced/holdout.md).
+- [Module 3 project description and assignment mapping](PROJECT.md).
 - [Dataset card](data/DATASET_CARD.md) and [source documents](data/sources).
 - [Validation results](docs/VALIDATION.md) and [real model reports](reports/README.md).
 - [Submission instructions](docs/SUBMISSION.md).
 
 The code is published in the [public repository](https://github.com/NexXxtee/rag-epam).
-The demonstration video is linked in `PROJECT.md`. Follow the submission
+The Module 3 demonstration video is linked in `PROJECT.md`. Follow the submission
 instructions to upload the personal TXT file to the course platform. Video scripts, recording
 guides, and recordings are kept locally and excluded from Git.
 
@@ -57,7 +76,8 @@ Environment variables are read at startup; `.env` is not loaded automatically.
 | `ORBIT_OLLAMA_URL` | `http://127.0.0.1:11434` | Local Ollama URL |
 | `ORBIT_EMBED_MODEL` | `embeddinggemma:300m` | Embedding model |
 | `ORBIT_CHAT_MODEL` | `qwen3.5:4b` | Answer generation model |
-| `ORBIT_TOP_K` | `4` | Candidate count, from 1 to 8 |
+| `ORBIT_RETRIEVAL_MODE` | `focused` | Use `baseline` for the original whole-query search |
+| `ORBIT_TOP_K` | `4` | Candidates per search and maximum total context chunks, from 1 to 8 |
 | `ORBIT_MIN_SCORE` | `0.40` | Minimum cosine similarity |
 | `ORBIT_TIMEOUT` | `180` | Timeout per HTTP request, in seconds |
 | `ORBIT_DATA_DIR` | Project `data/sources` | Source Markdown documents |

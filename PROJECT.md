@@ -2,6 +2,10 @@
 
 Repository: [NexXxtee/rag-epam](https://github.com/NexXxtee/rag-epam), public.
 
+This document describes the original Module 3 system. The current application
+defaults to [Module 4 focused retrieval](ADVANCED_RAG.md). Choose **Original**
+in Streamlit or set `ORBIT_RETRIEVAL_MODE=baseline` to reproduce Module 3.
+
 ## Idea
 
 A local application answers questions about a fictional coworking space: prices,
@@ -116,10 +120,12 @@ telemetry is disabled and the UI binds to `127.0.0.1`.
 ## Evaluation
 
 ```powershell
+$env:ORBIT_RETRIEVAL_MODE = "baseline"
 uv run orbit doctor
 uv run orbit ingest
 uv run orbit evaluate --with-answers --output reports/end_to_end.json
 uv run orbit evaluate --with-answers --questions data/guest_regressions.jsonl --output reports/guest_regressions.json
+Remove-Item Env:ORBIT_RETRIEVAL_MODE
 ```
 
 Reports contain raw answers, complete sources, Hit@k, mean Recall@k, and MRR@k.

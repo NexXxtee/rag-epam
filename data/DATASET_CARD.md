@@ -79,3 +79,21 @@ for example `rooms:2:1`. Reordering sections changes IDs; update the evaluation
 
 Real materials would require separate review of usage rights, currency, and
 personal information. They are not needed for this synthetic demonstration.
+
+## Module 4 retrieval evaluation
+
+The [Advanced RAG experiment](../ADVANCED_RAG.md) keeps the 30 source sections
+unchanged. Files under [advanced](advanced) are evaluation inputs and never
+enter the vector index. Each JSON line has an ID, question, answerability,
+question kind and the IDs of the sections needed to answer it.
+
+| File | Single | Compound | Unsupported | Role |
+|---|---:|---:|---:|---|
+| [development.jsonl](advanced/development.jsonl) | 0 | 8 | 0 | Extends the original 20 development requests |
+| [holdout.jsonl](advanced/holdout.jsonl) | 30 | 12 | 8 | Initial confirmation after selecting the method |
+| [replication.jsonl](advanced/replication.jsonl) | 60 | 24 | 16 | Additional test of the same frozen method |
+
+The synthetic English questions reuse topics and policies. The holdout and
+replication contain distinct question texts. A single-source label identifies
+the section with the requested fact. A compound question needs two distinct
+sections. An unsupported question has an empty list of evidence IDs.

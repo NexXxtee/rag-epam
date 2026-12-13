@@ -29,11 +29,17 @@ def test_frozen_questions_cover_corpus_without_reusing_development_queries():
     path = Settings().data_dir
     dev = read_cases("development", path)
     holdout = read_cases("holdout", path)
+    replication = read_cases("replication", path)
     guests = (ROOT / "data/guest_regressions.jsonl").read_text(encoding="utf-8").splitlines()
     seen = {c["question"] for c in dev} | {json.loads(line)["question"] for line in guests}
     assert not seen.intersection(c["question"] for c in holdout)
+    seen.update(c["question"] for c in holdout)
+    assert not seen.intersection(c["question"] for c in replication)
     singles = [c["expected_chunks"][0] for c in holdout if c["kind"] == "single"]
     assert sorted(singles) == sorted(chunk.id for chunk in load_dataset(path)[0])
+    assert sorted(c["expected_chunks"][0] for c in replication if c["kind"] == "single") == sorted(
+        singles * 2
+    )
 
 
 def test_decomposition_retains_full_question_and_respects_lists_and_limits():

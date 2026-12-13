@@ -1,6 +1,7 @@
 import argparse
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 from orbit_rag.config import ROOT, AppError, Settings
@@ -9,6 +10,19 @@ from orbit_rag.evaluation import evaluate
 from orbit_rag.ollama import OllamaClient
 from orbit_rag.pipeline import ask, ingest, retrieve
 from orbit_rag.store import IndexStore
+
+
+def compare(question: str, settings: Settings) -> None:
+    """Run both live paths with identical models, prompts and context budgets."""
+    for mode in ("baseline", "focused"):
+        result = ask(question, replace(settings, retrieval_mode=mode))
+        count = len(result["sources"])
+        print(f"\n{mode.upper()}  |  {count} {'source' if count == 1 else 'sources'}")
+        for chunk in result["sources"]:
+            print(f"  [{chunk['citation']}] {chunk['section']}  ({chunk['score']:.3f})")
+        print(result["answer"], flush=True)
+        for warning in result["warnings"]:
+            print(warning, file=sys.stderr)
 
 
 def main() -> int:
@@ -22,6 +36,8 @@ def main() -> int:
     commands.add_parser("validate", help="Validate source documents without Ollama")
     ingestion = commands.add_parser("ingest", help="Populate Qdrant with real embeddings")
     ingestion.add_argument("--rebuild", action="store_true")
+    comparison = commands.add_parser("compare", help="Compare original and focused RAG answers")
+    comparison.add_argument("question")
     for name in ("ask", "search"):
         question = commands.add_parser(name)
         question.add_argument("question")
@@ -34,6 +50,9 @@ def main() -> int:
     args = parser.parse_args()
     try:
         settings = Settings.from_env()
+        if args.command == "compare":
+            compare(args.question, settings)
+            return 0
         if args.command == "doctor":
             chunks, _, documents = load_dataset(settings.data_dir)
             with OllamaClient(settings) as ollama:

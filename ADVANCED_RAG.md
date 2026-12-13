@@ -1,5 +1,23 @@
 # Orbit | Advanced RAG evaluation
 
+## Result at a glance
+
+Orbit now searches the full request and its individual questions, then removes
+weak matches. The same local models and 30 handbook sections serve both policies.
+These scores measure the **sources sent to the language model**. Generated
+answers have a separate, smaller set of checks.
+
+| Default setting, k = 4, cosine ≥ 0.40 | Original precision | Focused precision | Relative gain (paired 95% interval) | Recall, original → focused |
+|---|---:|---:|---:|---:|
+| [Development, 28 requests](reports/advanced/development.md) | 49.31% | 90.28% | +83.10% (+50.88 to +125.21%) | 97.92% → 100.00% |
+| [Initial holdout, 50](reports/advanced/holdout.md) | 60.52% | 88.29% | +45.90% (+26.95 to +70.00%) | 98.81% → 100.00% |
+| [Additional replication, 100](reports/advanced/replication.md) | 51.49% | 86.51% | +68.02% (+49.39 to +90.34%) | 95.24% → 93.45% |
+
+Both unseen query sets exceeded the 30% target by point estimate. Only the
+additional replication cleared the target at the lower end of the interval.
+Focused retrieval is now the default. **Original** remains available in
+Streamlit for comparisons and questions where a secondary policy may be missing.
+
 ## Kick-off · 13 December 2026
 
 **Decision to make.** Can Orbit send substantially more relevant evidence to Qwen
@@ -169,3 +187,102 @@ post-hoc replication separately, retain the original result regardless of the
 outcome and stop after this batch. Shared sections and authorship limit the
 independence of these questions. No tuning, filtering or replacement of cases
 is permitted after seeing their scores.
+
+## Milestone 4 · Replication and decision
+
+Commit `9c06cf9` froze the additional questions. The [full results](reports/advanced/replication.md)
+and [per-pass records](reports/advanced/replication.json) cover 100 requests,
+including 84 answerable ones. Mean precision gained **35.02 percentage points**
+or **68.02% relative**. Of 84 answerable requests, 52 improved, 30 tied and two
+got worse. Mean context size fell from 2.93 to 1.51 sections. Median retrieval
+time rose from 151 to 154 ms. Timing includes local model and index checks and
+varies with the machine and model warm-up.
+
+The paired 95% interval was **+49.39% to +90.34%**. The ordered source IDs
+were identical across all three passes of each policy. As a sensitivity check,
+resampling questions with identical required source sets together within each
+stratum gave **+47.32% to +94.14%**. This accounts for some repeated subject
+matter. These estimates are conditional on the synthetic question mix and the
+chosen labels. The second experiment was planned after the first result.
+The two studies are reported separately and share a handbook and an author.
+
+**Cost of filtering.** Recall lost **1.79 percentage points**, within the
+two-point budget by point estimate. Complete two-source answers became less
+likely at retrieval time, moving from 20/24 to 19/24. Both methods returned
+empty context for 11/16 unsupported questions. Neither the recall tolerance
+nor the frequency of correct refusals is guaranteed on future traffic.
+
+| Cases | What changed |
+|---|---|
+| r061, r065, r070 | Focused retrieval dropped closing time, the room refund bracket or the unpaid hold time while keeping the other rule. One correct passage can still score perfect precision. |
+| r080, r084 | Independent searches recovered the cash policy and Saturday admission respectively, completing two answers. |
+| r018 | The selected passage covers availability and payment for extensions. It lacks the requested 30-minute increment. Only the duration rule was labeled essential, which illustrates the limits of exact ID scoring. |
+| r046, r050 | Both policies missed the event balance deadline and the receipt delivery method. Filtering cannot recover candidates absent from every search. |
+
+**Decision.** Keep the focused policy for this demonstration. It improves the
+relevance of displayed citations while meeting the measured recall budget.
+Stop after the planned replication. A future experiment should collect questions
+from independent users, ask a second reviewer to label essential and optional
+evidence, and test whether keeping a second passage when clauses select the
+same winner recovers missing facts. Evaluate full answers for completeness too.
+
+### What changed in real answers
+
+In the local comparison for d08, both methods found the price of black-and-white
+A4 printing, 10 rubles per side. The original answer reported insufficient
+payment information. The focused answer also cited the payment rule, which
+allows cards and QR payments and excludes cash. In m08, focused retrieval found
+both the replacement pass policy and instructions for obtaining the Wi-Fi
+password. The original search only found the pass policy.
+
+With focused retrieval, Qwen matched the required answer patterns in
+[16/16 answerable cases and declined 4/4 unsupported requests](reports/advanced/answers.json).
+It passed [four guest-policy checks](reports/advanced/guests.json), including
+the cafe restriction. Manual inspection still found omissions. In q09 the
+answer mentioned the cafe, time limit and registration but omitted the
+once-per-day condition. In q08 it volunteered cancellation details. In q10
+it assumed a booth location. The precision improvement cannot be interpreted
+as an equivalent change in answer accuracy.
+
+## Reproduce the measurements
+
+From the repository root, install the locked environment and check the saved
+measurements offline. The audit verifies labels, corpus and case hashes, context
+budgets, metrics, intervals and Markdown summaries against the raw observations.
+
+```powershell
+uv sync --locked
+uv run pytest -q
+uv run python scripts/verify_benchmark.py
+uv run python scripts/context_ablation.py
+```
+
+For a new live run, start Ollama and use the [default configuration](README.md#configuration).
+Use the same model digests as the saved runs for an exact comparison. Download
+the models once if they are absent. Run the commands sequentially because
+Qdrant Local uses an exclusive directory lock. The benchmark fixes the search
+settings per comparison. It writes fresh Markdown and JSON files under `.local`
+and preserves the published observations.
+
+```powershell
+ollama pull embeddinggemma:300m
+ollama pull qwen3.5:4b
+uv run orbit doctor
+uv run orbit ingest
+uv run python -m orbit_rag.benchmark --split development --policies baseline --output .local/baseline
+uv run python -m orbit_rag.benchmark --split development --output .local/development
+uv run python -m orbit_rag.benchmark --split holdout --output .local/holdout
+uv run python -m orbit_rag.benchmark --split replication --output .local/replication
+```
+
+Compare two answers with a single command, repeat the generation checks, or
+open the UI. The CLI runs each policy on the same original question.
+
+```powershell
+$env:ORBIT_RETRIEVAL_MODE = "focused"
+uv run orbit compare "How much is black-and-white printing? Can I pay with cash?"
+uv run orbit compare "How do I replace a lost QR pass, and where can I get the Wi-Fi password?"
+uv run orbit evaluate --with-answers --output .local/answers.json
+uv run orbit evaluate --with-answers --questions data/guest_regressions.jsonl --output .local/guests.json
+uv run streamlit run app.py
+```

@@ -5,7 +5,8 @@ from urllib.parse import urlparse
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Create a Module_3_RAG submission file")
+    parser = argparse.ArgumentParser(description="Create a course submission file")
+    parser.add_argument("--module", type=int, choices=(3, 4), default=3)
     for name in ("name", "last-name", "email", "repo", "video"):
         parser.add_argument(f"--{name}", required=True)
     args = parser.parse_args()
@@ -20,7 +21,8 @@ def main():
             parser.error("Provide valid HTTPS links for the repository and video.")
     directory = Path(__file__).resolve().parents[1] / "submission"
     directory.mkdir(exist_ok=True)
-    target = directory / f"Module_3_RAG_{args.name}_{args.last_name}.txt"
+    prefix = "Module_4_Advanced_RAG" if args.module == 4 else "Module_3_RAG"
+    target = directory / f"{prefix}_{args.name}_{args.last_name}.txt"
     # Avoid silently replacing an already reviewed submission.
     with target.open("x", encoding="utf-8", newline="\n") as stream:
         stream.write(f"{args.email}\n{args.repo}\n{args.video}\n")
