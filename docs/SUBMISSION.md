@@ -2,13 +2,17 @@
 
 ## Module 4 | Advanced RAG
 
-The [experiment report](../ADVANCED_RAG.md) and implementation are in the
-[public repository](https://github.com/NexXxtee/rag-epam). Use a new 2–3 minute
+The [experiment report](../ADVANCED_RAG.md) and implementation are on the
+[advanced-rag branch](https://github.com/NexXxtee/rag-epam/tree/advanced-rag).
+Use this branch URL on the second line of the submission file. The repository
+root opens Module 3. Run the command below from the `advanced-rag` branch.
+
+Use a new 2–3 minute
 demonstration of the improved system and report with spoken comments. Give the
 mentor access to the recording before creating the final file.
 
 ```powershell
-uv run python scripts/make_submission.py --module 4 --name YOUR_NAME --last-name YOUR_LAST_NAME --email YOUR_EMAIL@epam.com --repo https://github.com/NexXxtee/rag-epam --video https://YOUR_MODULE_4_VIDEO_LINK
+uv run python scripts/make_submission.py --module 4 --name YOUR_NAME --last-name YOUR_LAST_NAME --email YOUR_EMAIL@epam.com --repo https://github.com/NexXxtee/rag-epam/tree/advanced-rag --video https://YOUR_MODULE_4_VIDEO_LINK
 ```
 
 Replace all placeholders. Verify the three lines in

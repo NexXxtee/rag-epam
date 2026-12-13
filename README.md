@@ -7,6 +7,11 @@ The interface, dataset, model instructions, and project documentation are in Eng
 
 ## Module 4 | Advanced RAG
 
+Use the [advanced-rag branch](https://github.com/NexXxtee/rag-epam/tree/advanced-rag)
+for Module 4. The [main branch](https://github.com/NexXxtee/rag-epam/tree/main)
+contains the original Module 3 submission. In an existing clone, run
+`git fetch origin` followed by `git switch advanced-rag` before the quick start.
+
 Read the [experiment report](ADVANCED_RAG.md) for the research question,
 predefined metrics, baseline, rejected approaches and measured results.
 The default **Focused** strategy searches separate question clauses and trims
@@ -62,7 +67,7 @@ uv run ruff check .
 - [Validation results](docs/VALIDATION.md) and [real model reports](reports/README.md).
 - [Submission instructions](docs/SUBMISSION.md).
 
-The code is published in the [public repository](https://github.com/NexXxtee/rag-epam).
+The [Module 4 code and reports](https://github.com/NexXxtee/rag-epam/tree/advanced-rag) are public.
 The Module 3 demonstration video is linked in `PROJECT.md`. Follow the submission
 instructions to upload the personal TXT file to the course platform. Video scripts, recording
 guides, and recordings are kept locally and excluded from Git.
