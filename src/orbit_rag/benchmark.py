@@ -19,6 +19,7 @@ from orbit_rag.store import IndexStore
 SPLITS = {
     "development": ("evaluation.jsonl", "advanced/development.jsonl"),
     "holdout": ("advanced/holdout.jsonl",),
+    "replication": ("advanced/replication.jsonl",),
 }
 # The first profile is the pre-registered primary comparison.
 PROFILES = [(4, 0.40, 3), (2, 0.40, 1), (6, 0.40, 1), (4, 0.50, 1)]
@@ -223,6 +224,7 @@ def main():
     cases = read_cases(args.split, settings.data_dir)
     with IndexStore(settings.db_path) as store:
         index = store.manifest()
+    profiles = PROFILES[:1] if args.split == "replication" else PROFILES
     report = {
         "split": args.split,
         "utc": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -230,7 +232,7 @@ def main():
         "case_hash": hashlib.sha256(json.dumps(cases, sort_keys=True).encode()).hexdigest(),
         "bootstrap": {"draws": DRAWS, "seed": SEED},
         "cases": cases,
-        "profiles": [measure(settings, cases, args.policies, profile) for profile in PROFILES],
+        "profiles": [measure(settings, cases, args.policies, profile) for profile in profiles],
     }
     with IndexStore(settings.db_path) as store:
         if store.manifest() != index:

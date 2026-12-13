@@ -129,3 +129,43 @@ Do not tune on the confirmation set. Even though k = 2 did well in development,
 the original budget allows more room for close ties. The small development set
 already exposes a limitation. Splitting Q03's generic question about hourly price
 introduces an unrelated single-visit tariff. Always inspect the evidence shown.
+
+## Milestone 3 · Confirmation on 50 frozen requests
+
+The selector was locked at `927f496`. The [confirmation report](reports/advanced/holdout.md)
+contains all questions and both selections. At k = 4 and 0.40, macro precision
+rose from **60.52% to 88.29%** (+27.78 percentage points, **+45.90% relative**).
+Recall rose from 98.81% to 100%. Compound coverage rose from 11/12 to 12/12.
+All three passes returned identical ordered IDs for both methods. Only 3/8
+unanswerable cases had empty context in either arm.
+
+**Interpretation.** The primary point estimate exceeds the assignment target
+and the paired 95% interval of **+26.95% to +70.00%** excludes zero. Its lower
+endpoint falls short of the stricter +30% criterion defined at kick-off. Stable
+repeats cannot address uncertainty from the small number of distinct requests.
+
+| k | Floor | Original precision | Focused precision | Relative change | Focused recall |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 0.40 | 60.52% | 88.29% | +45.90% | 100.00% |
+| 2 | 0.40 | 76.19% | 91.67% | +20.3% | 100.00% |
+| 6 | 0.40 | 57.78% | 88.17% | +52.6% | 100.00% |
+| 4 | 0.50 | 71.03% | 84.92% | +19.6% | 86.90% |
+
+A tighter budget already removes distractors from the original method. A high
+floor removes useful evidence from both methods. No universal 30% gain across
+operating conditions is claimed. At the original defaults, mean context size
+fell from 2.64 to 1.60 chunks. Median retrieval time rose from 148.5 to 166 ms.
+S15 illustrates a regression. Searching the second clause about business days
+on its own adds an unrelated organization policy to a refund question.
+
+### One further replication planned after observing the interval
+
+Make one additional measurement with the same locked selector and defaults.
+Freeze [100 additional requests](data/advanced/replication.jsonl) before scoring
+them. Keep the 60:24:16 mix of single, compound and unsupported requests.
+Test two more questions per section and 24 two-section questions. Use three
+passes at the primary setting and the same paired interval. Report this
+post-hoc replication separately, retain the original result regardless of the
+outcome and stop after this batch. Shared sections and authorship limit the
+independence of these questions. No tuning, filtering or replacement of cases
+is permitted after seeing their scores.
