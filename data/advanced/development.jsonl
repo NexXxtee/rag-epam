@@ -1,0 +1,8 @@
+{"id":"d01","kind":"compound","question":"What does Start cost, and how much is the Day plan?","answerable":true,"expected_chunks":["tariffs:1:1","tariffs:2:1"]}
+{"id":"d02","kind":"compound","question":"When do you open on weekdays? Is there a ramp at the entrance?","answerable":true,"expected_chunks":["hours:1:1","accessibility:1:1"]}
+{"id":"d03","kind":"compound","question":"What does Luna cost per hour, and what is the hourly price of Mars?","answerable":true,"expected_chunks":["rooms:1:1","rooms:2:1"]}
+{"id":"d04","kind":"compound","question":"When must I apply for Comet? How late can I cancel Comet and keep the deposit?","answerable":true,"expected_chunks":["events:2:1","events:3:1"]}
+{"id":"d05","kind":"compound","question":"Where can I bring a guest for free, and how long can I use a phone booth?","answerable":true,"expected_chunks":["guests:1:1","guests:2:1"]}
+{"id":"d06","kind":"compound","question":"How long is Sputnik valid? How much would a student pay for a Day pass?","answerable":true,"expected_chunks":["tariffs:3:1","payments:3:1"]}
+{"id":"d07","kind":"compound","question":"How long is a desk held if I am late, and what is the refund for cancelling a meeting room four hours early?","answerable":true,"expected_chunks":["booking:2:1","cancellation:2:1"]}
+{"id":"d08","kind":"compound","question":"How much is black-and-white printing? Can I pay with cash?","answerable":true,"expected_chunks":["equipment:2:1","payments:1:1"]}

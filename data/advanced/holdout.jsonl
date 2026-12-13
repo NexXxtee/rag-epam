@@ -1,0 +1,50 @@
+{"id":"s01","kind":"single","question":"Can I use a desk on Sunday, or stay overnight with a membership?","answerable":true,"expected_chunks":["hours:1:1"]}
+{"id":"s02","kind":"single","question":"What do I need to show at reception to get my first access pass?","answerable":true,"expected_chunks":["hours:2:1"]}
+{"id":"s03","kind":"single","question":"How late can I enter on a weekday evening?","answerable":true,"expected_chunks":["hours:3:1"]}
+{"id":"s04","kind":"single","question":"If I stay an extra hour on Start, what will the extension cost?","answerable":true,"expected_chunks":["tariffs:1:1"]}
+{"id":"s05","kind":"single","question":"Can I step out for lunch and come back on my Day pass?","answerable":true,"expected_chunks":["tariffs:2:1"]}
+{"id":"s06","kind":"single","question":"Can two coworkers split the eight visits on one Sputnik package?","answerable":true,"expected_chunks":["tariffs:3:1"]}
+{"id":"s07","kind":"single","question":"Does Luna have an HDMI television or a video conferencing camera?","answerable":true,"expected_chunks":["rooms:1:1"]}
+{"id":"s08","kind":"single","question":"What equipment is included when I rent the Mars room?","answerable":true,"expected_chunks":["rooms:2:1"]}
+{"id":"s09","kind":"single","question":"What is the longest continuous meeting room reservation I can make?","answerable":true,"expected_chunks":["rooms:3:1"]}
+{"id":"s10","kind":"single","question":"Which details do I need to submit when reserving a desk through the portal?","answerable":true,"expected_chunks":["booking:1:1"]}
+{"id":"s11","kind":"single","question":"How long will you hold my paid desk if I arrive late?","answerable":true,"expected_chunks":["booking:2:1"]}
+{"id":"s12","kind":"single","question":"If our meeting starts late, will the booked time shift automatically?","answerable":true,"expected_chunks":["booking:3:1"]}
+{"id":"s13","kind":"single","question":"Do I get my Sputnik visit back if I cancel my desk exactly six hours ahead?","answerable":true,"expected_chunks":["cancellation:1:1"]}
+{"id":"s14","kind":"single","question":"What percentage do I get back for cancelling Mars exactly two hours ahead?","answerable":true,"expected_chunks":["cancellation:2:1"]}
+{"id":"s15","kind":"single","question":"Can my refund go to a different card, and how many business days will it take?","answerable":true,"expected_chunks":["cancellation:3:1"]}
+{"id":"s16","kind":"single","question":"Do I need to bring a USB-C adapter when renting a monitor?","answerable":true,"expected_chunks":["equipment:1:1"]}
+{"id":"s17","kind":"single","question":"How many pages can I scan to PDF for free each day?","answerable":true,"expected_chunks":["equipment:2:1"]}
+{"id":"s18","kind":"single","question":"Where do visitors get the Wi-Fi password and how often does it change?","answerable":true,"expected_chunks":["equipment:3:1"]}
+{"id":"s19","kind":"single","question":"Does the Start plan include a complimentary guest visit?","answerable":true,"expected_chunks":["guests:1:1"]}
+{"id":"s20","kind":"single","question":"Can I book a phone booth in advance for a short call?","answerable":true,"expected_chunks":["guests:2:1"]}
+{"id":"s21","kind":"single","question":"Are guide dogs an exception to the pet policy?","answerable":true,"expected_chunks":["guests:3:1"]}
+{"id":"s22","kind":"single","question":"Which days and times can I rent Comet for a training session?","answerable":true,"expected_chunks":["events:1:1"]}
+{"id":"s23","kind":"single","question":"How far in advance must I apply for the event hall and what deposit confirms it?","answerable":true,"expected_chunks":["events:2:1"]}
+{"id":"s24","kind":"single","question":"Do I lose my Comet deposit if I cancel only two days before the event?","answerable":true,"expected_chunks":["events:3:1"]}
+{"id":"s25","kind":"single","question":"Do you accept cash or QR payments, and how do I get a receipt?","answerable":true,"expected_chunks":["payments:1:1"]}
+{"id":"s26","kind":"single","question":"What does our company need to provide to get an invoice?","answerable":true,"expected_chunks":["payments:2:1"]}
+{"id":"s27","kind":"single","question":"Can I combine the student discount with other promotions?","answerable":true,"expected_chunks":["payments:3:1"]}
+{"id":"s28","kind":"single","question":"Are there steps between the cafe and meeting rooms, and is there an accessible toilet?","answerable":true,"expected_chunks":["accessibility:1:1"]}
+{"id":"s29","kind":"single","question":"What is the charge for losing a locker key?","answerable":true,"expected_chunks":["accessibility:2:1"]}
+{"id":"s30","kind":"single","question":"How long do you keep lost items, and can you send them to me?","answerable":true,"expected_chunks":["accessibility:3:1"]}
+{"id":"m01","kind":"compound","question":"When does Orbit close on weekdays, and how much is a Start visit?","answerable":true,"expected_chunks":["hours:1:1","tariffs:1:1"]}
+{"id":"m02","kind":"compound","question":"How many people can Luna seat? How many people can Mars seat?","answerable":true,"expected_chunks":["rooms:1:1","rooms:2:1"]}
+{"id":"m03","kind":"compound","question":"What does the Day plan cost, and where may I meet a free guest?","answerable":true,"expected_chunks":["guests:1:1","tariffs:2:1"]}
+{"id":"m04","kind":"compound","question":"How much does a lost locker key cost? What deposit is needed to rent a monitor?","answerable":true,"expected_chunks":["accessibility:2:1","equipment:1:1"]}
+{"id":"m05","kind":"compound","question":"What is the hourly price of Comet, and when can I cancel Comet for a full refund?","answerable":true,"expected_chunks":["events:1:1","events:3:1"]}
+{"id":"m06","kind":"compound","question":"Can I pay by bank card, and what student discount is available?","answerable":true,"expected_chunks":["payments:1:1","payments:3:1"]}
+{"id":"m07","kind":"compound","question":"How far ahead can I reserve a desk? When must I cancel a desk for a full refund?","answerable":true,"expected_chunks":["booking:1:1","cancellation:1:1"]}
+{"id":"m08","kind":"compound","question":"How do I replace a lost QR pass, and where can I get the Wi-Fi password?","answerable":true,"expected_chunks":["hours:2:1","equipment:3:1"]}
+{"id":"m09","kind":"compound","question":"Are video calls permitted in the quiet zone? Where am I allowed to eat lunch?","answerable":true,"expected_chunks":["guests:2:1","guests:3:1"]}
+{"id":"m10","kind":"compound","question":"How much is color A4 printing, and how long are lost items kept?","answerable":true,"expected_chunks":["equipment:2:1","accessibility:3:1"]}
+{"id":"m11","kind":"compound","question":"How much is Mars per hour? What refund applies if I cancel a meeting room one hour ahead?","answerable":true,"expected_chunks":["rooms:2:1","cancellation:2:1"]}
+{"id":"m12","kind":"compound","question":"When do unused Sputnik visits expire, and what is the last entry time on Saturday?","answerable":true,"expected_chunks":["tariffs:3:1","hours:3:1"]}
+{"id":"n01","kind":"unsupported","question":"What is the current weather in Paris?","answerable":false,"expected_chunks":[]}
+{"id":"n02","kind":"unsupported","question":"Who painted the Mona Lisa?","answerable":false,"expected_chunks":[]}
+{"id":"n03","kind":"unsupported","question":"Which bus stops closest to Orbit?","answerable":false,"expected_chunks":[]}
+{"id":"n04","kind":"unsupported","question":"Is there an empty desk right now?","answerable":false,"expected_chunks":[]}
+{"id":"n05","kind":"unsupported","question":"What is the administrator's mobile number?","answerable":false,"expected_chunks":[]}
+{"id":"n06","kind":"unsupported","question":"What is the exact Wi-Fi password today?","answerable":false,"expected_chunks":[]}
+{"id":"n07","kind":"unsupported","question":"Can you tell me the price of an Orbit monthly parking permit?","answerable":false,"expected_chunks":[]}
+{"id":"n08","kind":"unsupported","question":"What is the next available slot for the Mars meeting room?","answerable":false,"expected_chunks":[]}
