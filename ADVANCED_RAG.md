@@ -73,3 +73,31 @@ additional model dependency.
 
 Keep a dated record of baseline, attempts, failures, final measurements and
 limitations below. Preserve raw measurements and a reproducible command in Git.
+
+## Milestone 1 · Baseline and two rejected cutoffs
+
+The [original measurements](reports/advanced/baseline.md) used the unchanged
+retrieval implementation from Module 3. At default settings, 24 answerable
+development requests received 78 chunks. A typical user saw 3.25 passages.
+The primary score averaged **49.31%** and recall reached **97.92%**. All three
+passes produced identical ordered source IDs. The stricter absolute floor of
+0.50 raised precision to 61.81% but reduced recall to 87.50%.
+
+Two offline ablations replayed the saved ordered results at the default floor.
+They use the same cases and do not involve new model calls. Reproduce them with
+`uv run python scripts/context_ablation.py`.
+
+| Development policy | Macro precision | Macro recall | Complete compound evidence |
+|---|---:|---:|---:|
+| Original | 49.31% | 97.92% | 8/9 |
+| First result only | 91.67% | 75.00% | 0/9 |
+| Within 0.06 cosine of the leader | 93.06% | 93.75% | 6/9 |
+
+**Decision.** Reject both cutoffs as standalone changes. A caller asking about
+a room and a cancellation needs both policies. With one answer slot this is
+impossible. A relative cutoff retains close alternatives such as the 90-minute
+Luna price in Q04 and the guest policy in the existing Sputnik regression.
+The margin of 0.06 allows the observed 0.047 gap in that regression with some
+headroom. Yet in D07 the cancellation rule trails late arrival by 0.103.
+In D08 the cash policy misses the absolute floor entirely. Improve coverage by
+searching independently worded clauses as well as the whole request.
